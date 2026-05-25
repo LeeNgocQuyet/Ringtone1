@@ -159,38 +159,56 @@ fun HomeScreen(
                         Spacer(modifier = Modifier.height(16.dp))
                     }
 
-                    items(
-                        count = pagingItems.itemCount,
-                        key = { index ->
-                            pagingItems[index]?.id ?: index
+                    if (pagingItems.loadState.refresh is LoadState.Loading) {
+                        item {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(top = 40.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                CircularProgressIndicator()
+                            }
                         }
-                    ) { index ->
-                        val ringtone = pagingItems[index] ?: return@items
-                        val isFavorite = ringtone.id in favoriteIds
+                    } else {
+                        items(
+                            count = pagingItems.itemCount,
+                            key = { index ->
+                                pagingItems[index]?.id ?: index
+                            }
+                        ) { index ->
+                            val ringtone = pagingItems[index] ?: return@items
+                            val isFavorite = ringtone.id in favoriteIds
 
-                        RingtoneItemRow(
-                            ringtone = ringtone,
-                            onPlayClick = {
-                                viewModel.togglePlaying(
-                                    ringtone.id
-                                )
-                            },
-                            isPlaying =
-                                currentPlayingId == ringtone.id
-                                        && isPlaying,
-                            onSetClick = {
-                                onOpenPlayer(ringtone.id)
-                            },
-                            onFavorite = {
-                                viewModel.toggleFavorite(
-                                    ringtone)
-                            },
-                            isFavorite = isFavorite
-                        )
+                            RingtoneItemRow(
+                                ringtone = ringtone,
+                                onPlayClick = {
+                                    viewModel.togglePlaying(
+                                        ringtone.id
+                                    )
+                                },
+                                isPlaying =
+                                    currentPlayingId == ringtone.id
+                                            && isPlaying,
+                                onSetClick = {
+                                    onOpenPlayer(ringtone.id)
+                                },
+                                onFavorite = {
+                                    viewModel.toggleFavorite(
+                                        ringtone)
+                                },
+                                isFavorite = isFavorite
+                            )
+                        }
                     }
                     if (pagingItems.loadState.append is LoadState.Loading) {
                         item {
-                            CircularProgressIndicator()
+                            Box(
+                                modifier = Modifier.fillMaxWidth(),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                CircularProgressIndicator()
+                            }
                         }
                     }
                 }
