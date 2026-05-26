@@ -22,6 +22,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -247,7 +248,6 @@ fun FeaturedBannerSection(
         ) {
 
             Column(modifier = Modifier
-                .fillMaxHeight()
                 .fillMaxWidth(0.6f))
                 {
 
@@ -279,7 +279,7 @@ fun FeaturedBannerSection(
                         color = Color(0xFFD6BEFF)
                     )
                 )
-            }
+
 
             Button(
                 onClick = {onOpenCategory("9")},
@@ -308,6 +308,7 @@ fun FeaturedBannerSection(
                         fontWeight = FontWeight.W600
                     )
                 )
+            }
             }
         }
     }
@@ -358,4 +359,9 @@ fun CategoryTabsSection(
             }
         }
     }
+}
+@Preview
+@Composable
+fun FeaturedBannerSectionPreview() {
+    FeaturedBannerSection()
 }
