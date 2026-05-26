@@ -10,9 +10,9 @@ import androidx.paging.PagingConfig
 import androidx.paging.cachedIn
 import com.example.ringtonev2.R
 import com.example.ringtonev2.data.remote.api.ApiService
+import com.example.ringtonev2.data.repository.RingtonePagingSource
 import com.example.ringtonev2.domain.Ringtone
 import com.example.ringtonev2.domain.RingtoneRepository
-import com.example.ringtonev2.ui.home.RingtonePagingSource
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
