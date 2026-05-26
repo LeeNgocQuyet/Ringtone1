@@ -60,7 +60,7 @@ import com.example.ringtonev2.components.BackNavigationIconButton
 import com.example.ringtonev2.components.SetRingtoneSuccessDialog
 import com.example.ringtonev2.ui.theme.AppTypography
 import com.example.ringtonev2.util.canWriteSettings
-import com.example.ringtonev2.util.formatDurationSecond
+import com.example.ringtonev2.util.formatDurationMillisecond
 import com.example.ringtonev2.util.requestWriteSettingsPermission
 
 
@@ -288,7 +288,7 @@ fun DownloadAudioPreviewScreen(
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Text(
-                        uiState.currentPosition.formatDurationSecond(),
+                        uiState.currentPosition.formatDurationMillisecond(),
                         style = AppTypography.bodySmall.copy(
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Medium,
@@ -297,7 +297,7 @@ fun DownloadAudioPreviewScreen(
                         color = ContentSubtlest
                     )
                     Text(
-                        duration.formatDurationSecond(),
+                        duration.formatDurationMillisecond(),
                         style = AppTypography.bodySmall.copy(
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Medium,
