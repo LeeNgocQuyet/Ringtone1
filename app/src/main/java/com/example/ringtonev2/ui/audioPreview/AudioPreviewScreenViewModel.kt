@@ -23,10 +23,6 @@ import java.io.File
 import java.io.FileInputStream
 import javax.inject.Inject
 
-//Todo Tách ra làm Class riêng
-
-
-
 @HiltViewModel
 class AudioPreviewScreenViewModel @Inject constructor(
     private val repository: RingtoneRepository,
@@ -64,10 +60,7 @@ class AudioPreviewScreenViewModel @Inject constructor(
         viewModelScope.launch {
             val ringtoneEntity = repository.getDownloadedRingtoneById(ringtoneId)
 
-            //Todo Lại If-Null return/break/... foldable to '?:'
-            if (ringtoneEntity == null) {
-                return@launch
-            }
+            ringtoneEntity ?: return@launch
 
             val ringtone = Ringtone(
                 id = ringtoneEntity.id,
@@ -95,7 +88,6 @@ class AudioPreviewScreenViewModel @Inject constructor(
 
     fun setAsSystemSound(context: Context, type: RingtoneType, onSuccess: () -> Unit) {
         val appContext = context.applicationContext
-        //  Todo Viết thành hàm dùng chung
         viewModelScope.launch(Dispatchers.IO) {
             try {
                 val path = _uiState.value.audioPath

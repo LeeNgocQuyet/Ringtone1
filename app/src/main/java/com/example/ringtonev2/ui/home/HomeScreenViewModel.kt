@@ -56,7 +56,6 @@ class HomeViewModel @Inject constructor(
     val favoriteIds =
         repository.observeFavorites()
             .map { list ->
-                //Todo
                 list.map {
                     it.id
                 }.toSet()
