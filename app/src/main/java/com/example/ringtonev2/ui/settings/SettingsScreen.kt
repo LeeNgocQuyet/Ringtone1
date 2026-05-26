@@ -10,7 +10,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -26,11 +25,10 @@ import com.example.ringtonev2.ui.theme.ContentDefault
 @Composable
 fun SettingsScreen(
     onBack: () -> Unit,
+    onOpenLanguage: () -> Unit,
     viewModel: LanguageViewModel = viewModel()
 ) {
-    val context = LocalContext.current
     val currentLanguage by viewModel.currentLanguage.collectAsState()
-    var showLanguageBottomSheet by remember { mutableStateOf(false) }
 
     Scaffold(
         containerColor = Color.Black,
@@ -69,8 +67,8 @@ fun SettingsScreen(
                 SettingItem(
                     painter = painterResource(R.drawable.ic_language),
                     title = stringResource(R.string.settings_language),
-                    subtitle = LanguageManager.getLanguageName(context, currentLanguage),
-                    onClick = { showLanguageBottomSheet = true }
+                    subtitle = LanguageManager.getLanguageName(currentLanguage),
+                    onClick = onOpenLanguage
                 )
                 SettingItem(
                     painter = painterResource(R.drawable.ic_rating_us),
@@ -119,18 +117,6 @@ fun SettingsScreen(
         }
     }
 
-    // Language Bottom Sheet (Modern UI)
-    if (showLanguageBottomSheet) {
-        LanguageBottomSheet(
-            currentLanguage = currentLanguage,
-            availableLanguages = viewModel.availableLanguages,
-            onLanguageSelected = { language ->
-                viewModel.changeLanguage(language.code)
-                showLanguageBottomSheet = false
-            },
-            onDismiss = { showLanguageBottomSheet = false }
-        )
-    }
 }
 
 @Composable

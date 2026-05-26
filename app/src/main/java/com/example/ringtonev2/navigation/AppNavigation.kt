@@ -22,6 +22,7 @@ import com.example.ringtonev2.ui.main.MainScreen
 import com.google.gson.Gson
 import com.example.ringtonev2.ui.onboarding.OnboardingScreen
 import com.example.ringtonev2.ui.search.SearchScreen
+import com.example.ringtonev2.ui.settings.LanguageScreen
 import com.example.ringtonev2.ui.settings.SettingsScreen
 import com.example.ringtonev2.ui.splash.SplashScreen
 
@@ -78,7 +79,13 @@ fun AppNavigation() {
 
             entry<Routes.SettingRoute> {
                 SettingsScreen(
+                    onBack = { backStack.removeLastOrNull() },
+                    onOpenLanguage = { backStack.add(Routes.LanguageRoute) }
+                )
+            }
 
+            entry<Routes.LanguageRoute> {
+                LanguageScreen(
                     onBack = { backStack.removeLastOrNull() }
                 )
             }
