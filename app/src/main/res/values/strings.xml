@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">RingTonev2</string>
+    <string name="app_name">RingTone</string>
     <string name="download_screen">Download</string>
     <string name="download_tik_audio">Download Tik Audio</string>
     <string name="paste_tik_link">Paste Tik video link to create high-quality ringtones.</string>
