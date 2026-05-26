@@ -4,6 +4,7 @@ import com.example.ringtonev2.ui.theme.*
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
@@ -20,6 +21,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -222,13 +224,19 @@ fun HomeScreen(
 fun FeaturedBannerSection(
     onOpenCategory: (String) -> Unit = {}
 ) {
+    val playLabel = stringResource(R.string.play)
 
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(170.dp)
+            .height(168.dp)
+            .clickable(
+                onClickLabel = playLabel,
+                role = Role.Button
+            ) {
+                onOpenCategory("9")
+            }
     ) {
-
         Image(
             painter = painterResource(R.drawable.bg_home),
             contentDescription = null,
@@ -239,24 +247,21 @@ fun FeaturedBannerSection(
         Column(
             modifier = Modifier
                 .fillMaxHeight()
+                .fillMaxWidth(0.62f)
                 .padding(
-                    start = 28.dp,
-                    top = 22.dp,
-                    bottom = 20.dp
+                    start = 24.dp,
+                    top = 20.dp,
+                    bottom = 18.dp
                 ),
             verticalArrangement = Arrangement.SpaceBetween
         ) {
-
-            Column(modifier = Modifier
-                .fillMaxWidth(0.6f))
-                {
-
+            Column {
                 Text(
-                    maxLines = 1,
-                    overflow = TextOverflow.Clip,
                     text = stringResource(R.string.top_ringtones),
-                    style = AppTypography.displayLarge.copy(
-                        fontSize = 30.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    style = AppTypography.headlineMedium.copy(
+                        fontSize = 28.sp,
                         fontWeight = FontWeight.W700,
                         brush = Brush.linearGradient(
                             colors = listOf(
@@ -270,45 +275,43 @@ fun FeaturedBannerSection(
                 Spacer(modifier = Modifier.height(4.dp))
 
                 Text(
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
                     text = stringResource(R.string.home_description),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                     style = AppTypography.labelLarge.copy(
                         fontSize = 16.sp,
                         fontWeight = FontWeight.W600,
                         color = Color(0xFFD6BEFF)
                     )
                 )
-
-
-            Button(
-                onClick = {onOpenCategory("9")},
-                //9 là hot and trending category
-                modifier = Modifier.height(52.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = BackgroundSecondary
-                ),
-                shape = RoundedCornerShape(100.dp),
-                contentPadding = PaddingValues(horizontal = 22.dp)
-            ) {
-
-                Image(
-                    painter = painterResource(R.drawable.ic_home_play),
-                    contentDescription = null,
-                    modifier = Modifier.size(24.dp)
-                )
-
-                Spacer(modifier = Modifier.width(6.dp))
-
-                Text(
-                    text = stringResource(R.string.play),
-                    style = AppTypography.labelLarge.copy(
-                        color = ContentOnBrand,
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.W600
-                    )
-                )
             }
+
+            Surface(
+                modifier = Modifier.height(44.dp),
+                color = BackgroundSecondary,
+                shape = RoundedCornerShape(100.dp)
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 20.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Image(
+                        painter = painterResource(R.drawable.ic_home_play),
+                        contentDescription = null,
+                        modifier = Modifier.size(22.dp)
+                    )
+
+                    Spacer(modifier = Modifier.width(6.dp))
+
+                    Text(
+                        text = playLabel,
+                        style = AppTypography.labelLarge.copy(
+                            color = ContentOnBrand,
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.W600
+                        )
+                    )
+                }
             }
         }
     }
