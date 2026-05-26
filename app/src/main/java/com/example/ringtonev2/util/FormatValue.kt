@@ -1,5 +1,7 @@
 package com.example.ringtonev2.util
 
+import java.util.Locale
+
 fun Long.formatDurationSecond(): String {
     if (this <= 0L) return "00:00"
 
@@ -17,4 +19,9 @@ fun Long.formatDurationMillisecond(): String {
     val secs = totalSeconds % 60
 
     return "%02d:%02d".format(minutes, secs)
+}
+
+fun Long.formatSize(): String {
+    val mb = this.toDouble() / (1024 * 1024)
+    return String.format(Locale.getDefault(), "%.2f MB", mb)
 }
