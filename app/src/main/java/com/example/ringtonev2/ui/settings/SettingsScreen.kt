@@ -5,14 +5,14 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -65,18 +65,18 @@ fun SettingsScreen(
             // General Settings Section
             SettingsSection {
                 SettingItem(
-                    icon = Icons.Outlined.Language,
+                    icon = painterResource(R.drawable.ic_language),
                     title = stringResource(R.string.settings_language),
                     subtitle = LanguageManager.getLanguageName(context, currentLanguage),
                     onClick = { showLanguageBottomSheet = true }
                 )
                 SettingItem(
-                    icon = Icons.Outlined.StarOutline,
+                    icon = painterResource(R.drawable.ic_rating_us),
                     title = stringResource(R.string.settings_rating_us),
                     onClick = { /* TODO: Open Play Store */ }
                 )
                 SettingItem(
-                    icon = Icons.Outlined.Feedback,
+                    icon = painterResource(R.drawable.ic_feedback),
                     title = stringResource(R.string.settings_feedback),
                     onClick = { /* TODO: Open feedback */ },
                     showDivider = false
@@ -88,17 +88,17 @@ fun SettingsScreen(
             // Other Settings Section
             SettingsSection {
                 SettingItem(
-                    icon = Icons.Outlined.Share,
+                    icon = painterResource(R.drawable.ic_share_app),
                     title = stringResource(R.string.settings_share_app),
                     onClick = { /* TODO: Share app */ }
                 )
                 SettingItem(
-                    icon = Icons.Outlined.Description,
+                    icon = painterResource(R.drawable.ic_term_of_use),
                     title = stringResource(R.string.settings_term_of_use),
                     onClick = { /* TODO: Open terms */ }
                 )
                 SettingItem(
-                    icon = Icons.Outlined.Policy,
+                    icon = painterResource(R.drawable.ic_privacy_policy),
                     title = stringResource(R.string.settings_privacy_policy),
                     onClick = { /* TODO: Open privacy */ },
                     showDivider = false
@@ -150,7 +150,7 @@ private fun SettingsSection(
 
 @Composable
 fun SettingItem(
-    icon: ImageVector,
+    icon: Painter,
     title: String,
     subtitle: String? = null,
     onClick: () -> Unit,
@@ -165,7 +165,7 @@ fun SettingItem(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
-                imageVector = icon,
+                painter = icon,
                 contentDescription = null,
                 tint = SoftPurple,
                 modifier = Modifier.size(24.dp)
