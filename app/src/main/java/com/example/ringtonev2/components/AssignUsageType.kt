@@ -30,6 +30,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
@@ -54,25 +55,24 @@ fun AssignUsageDialog(
                 containerColor = Color(0xFF1E1E1E)
             )
         ) {
+            Box(
+                modifier = Modifier.fillMaxWidth().height(20.dp)
+            ) {
+                IconButton(
+                    onClick = onDismiss,
+                    modifier = Modifier.align(Alignment.TopEnd)
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_cancel_01),
+                        contentDescription = null,
+                        tint = Color.Gray
+                    )
+                }
+            }
 
             Column(
-                modifier = Modifier.padding(20.dp)
+                modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 20.dp)
             ) {
-                Box(
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    IconButton(
-                        onClick = onDismiss,
-                        modifier = Modifier.align(Alignment.TopEnd)
-                    ) {
-                        Icon(
-                            painter = painterResource(R.drawable.cancel_01),
-                            contentDescription = null,
-                            tint = Color.Gray
-                        )
-                    }
-                }
-
                 Box(
                     modifier = Modifier.fillMaxWidth()
                 ) {
@@ -81,8 +81,8 @@ fun AssignUsageDialog(
                         text = stringResource(R.string.assign_usage_type),
 
                         style = AppTypography.labelLarge.copy(
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.W600
+                            fontSize = 18.sp,
+                            fontWeight = FontWeight.W700
                         ),
                         color = ContentDefault,
                         modifier = Modifier.align(Alignment.Center)
@@ -187,4 +187,14 @@ private fun UsageTypeItem(
             color = ContentDefault,
         )
     }
+}
+@Preview
+@Composable
+fun PreviewAssignUsageType(){
+    AssignUsageDialog(
+        onDismiss = {},
+        onRingtoneClick = {},
+        onNotifiClick = {},
+        onAlarmClick = {}
+    )
 }

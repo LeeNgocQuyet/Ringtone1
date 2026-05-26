@@ -354,7 +354,7 @@ private fun SearchField(
                             .background(Accent)
                     ) {
                         Icon(
-                            painter = painterResource(R.drawable.cancel_01),
+                            painter = painterResource(R.drawable.ic_cancel_01),
                             contentDescription = "Clear",
                             tint = Color.White,
                             modifier = Modifier.size(20.dp)
