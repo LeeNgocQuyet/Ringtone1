@@ -85,6 +85,10 @@
     <string name="settings_privacy_policy">Chính sách bảo mật</string>
     <string name="settings_select_language">Chọn ngôn ngữ</string>
     <string name="settings_app_version">Phiên bản ứng dụng 1.0.0</string>
+    <string name="rating_dialog_title">Having a great time? 💖</string>
+    <string name="rating_dialog_description">Hãy chia sẻ cảm nhận - điều đó rất ý nghĩa với chúng tôi!</string>
+    <string name="rating_dialog_later">Để sau</string>
+    <string name="rating_dialog_rate">Đánh giá</string>
     <string name="language_english">English</string>
     <string name="language_vietnamese">Tiếng Việt</string>
     <string name="close">Đóng</string>

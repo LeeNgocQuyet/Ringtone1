@@ -71,6 +71,10 @@
     <string name="settings_privacy_policy">Privacy Policy</string>
     <string name="settings_select_language">Select Language</string>
     <string name="settings_app_version">App Version 1.0.0</string>
+    <string name="rating_dialog_title">Having a great time? 💖</string>
+    <string name="rating_dialog_description">Tell us what you think - it means a lot!</string>
+    <string name="rating_dialog_later">Later</string>
+    <string name="rating_dialog_rate">Rate</string>
     <string name="language_english">English</string>
     <string name="language_vietnamese">Tiếng Việt</string>
     <string name="close">Close</string>

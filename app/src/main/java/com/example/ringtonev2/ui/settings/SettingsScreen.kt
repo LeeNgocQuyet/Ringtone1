@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -18,6 +19,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.ringtonev2.R
 import com.example.ringtonev2.components.BackNavigationIconButton
+import com.example.ringtonev2.components.RatingUsDialog
 import com.example.ringtonev2.ui.theme.AppTypography
 import com.example.ringtonev2.ui.theme.ContentDefault
 
@@ -29,6 +31,7 @@ fun SettingsScreen(
     viewModel: LanguageViewModel = viewModel()
 ) {
     val currentLanguage by viewModel.currentLanguage.collectAsState()
+    var showRatingDialog by rememberSaveable { mutableStateOf(false) }
 
     Scaffold(
         containerColor = Color.Black,
@@ -73,7 +76,7 @@ fun SettingsScreen(
                 SettingItem(
                     painter = painterResource(R.drawable.ic_rating_us),
                     title = stringResource(R.string.settings_rating_us),
-                    onClick = { /* TODO: Open Play Store */ }
+                    onClick = { showRatingDialog = true }
                 )
                 SettingItem(
                     painter = painterResource(R.drawable.ic_feedback),
@@ -117,6 +120,12 @@ fun SettingsScreen(
         }
     }
 
+    if (showRatingDialog) {
+        RatingUsDialog(
+            onDismiss = { showRatingDialog = false },
+            onRate = { showRatingDialog = false }
+        )
+    }
 }
 
 @Composable
