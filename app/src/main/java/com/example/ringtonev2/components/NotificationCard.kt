@@ -103,7 +103,7 @@ fun NoticeCard(
                         fontSize = 16.sp,
                         fontWeight = FontWeight.W600
                     ),
-                    color = ContentSubtle
+                    color = ContentOnSecondary
                 )
             }
         }
