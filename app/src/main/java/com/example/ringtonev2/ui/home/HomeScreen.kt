@@ -276,7 +276,7 @@ fun FeaturedBannerSection(
 
                 Text(
                     text = stringResource(R.string.home_description),
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                     style = AppTypography.labelLarge.copy(
                         fontSize = 16.sp,
