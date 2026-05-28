@@ -173,49 +173,47 @@ fun MainScreen(
             )
         },
         bottomBar = {
-            Box(
+            NavigationBar(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp))
             ) {
 
-                NavigationBar {
-                    tabs.forEach { entry ->
-                        NavigationBarItem(
-                            selected = currentTab == entry,
-                            onClick = {
-                                scope.launch {
-                                    pagerState.animateScrollToPage(entry.ordinal)
-                                }
-                            },
-                            icon = {
-                                Icon(
-                                    painter = painterResource(id = entry.icon),
-                                    contentDescription = entry.title
-                                )
-                            },
-                            label = {
-                                Text(
-                                    text = entry.title,
-                                    style = AppTypography.bodyMedium.copy(
-                                        fontSize = 12.sp,
-                                        fontWeight = FontWeight.W600
-                                    ),
-                                    color = if (currentTab == entry)
-                                        TextBarSelected
-                                    else
-                                        TextBarDefault
-                                )
-                            },
-                            colors = NavigationBarItemDefaults.colors(
-                                selectedIconColor = IconBarSelected,
-                                unselectedIconColor = IconBarDefault,
-                                selectedTextColor = TextBarSelected,
-                                unselectedTextColor = TextBarDefault,
-                                indicatorColor = Color.Transparent
+                tabs.forEach { entry ->
+                    NavigationBarItem(
+                        selected = currentTab == entry,
+                        onClick = {
+                            scope.launch {
+                                pagerState.animateScrollToPage(entry.ordinal)
+                            }
+                        },
+                        icon = {
+                            Icon(
+                                painter = painterResource(id = entry.icon),
+                                contentDescription = entry.title
                             )
+                        },
+                        label = {
+                            Text(
+                                text = entry.title,
+                                style = AppTypography.bodyMedium.copy(
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.W600
+                                ),
+                                color = if (currentTab == entry)
+                                    TextBarSelected
+                                else
+                                    TextBarDefault
+                            )
+                        },
+                        colors = NavigationBarItemDefaults.colors(
+                            selectedIconColor = IconBarSelected,
+                            unselectedIconColor = IconBarDefault,
+                            selectedTextColor = TextBarSelected,
+                            unselectedTextColor = TextBarDefault,
+                            indicatorColor = Color.Transparent
                         )
-                    }
+                    )
                 }
             }
 
@@ -235,11 +233,13 @@ fun MainScreen(
                         onOpenPlayer = onOpenPlayer,
                         onOpenCategory = onOpenCategory
                     )
+
                     MainTab.Download -> DownloadScreen(
                         onOpenDownload = onOpenDownload,
                         onOpenAudioInfo = onOpenAudioInfo,
                         onOpenErrorScreen = onOpenErrorInfo
                     )
+
                     MainTab.Category -> CategoryScreen(onOpenCategory = onOpenCategory)
                     MainTab.Playlist -> PlaylistScreen(
                         onOpenPlayer = onOpenPlayer,
