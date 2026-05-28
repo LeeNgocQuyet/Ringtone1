@@ -60,7 +60,7 @@ fun AppNavigation() {
                 MainScreen(
                     onOpenPlayer = { id -> backStack.add(Routes.RingtoneAudioPreviewRoute(id)) ; Log.d("AppNavigation", "RingtoneAudioPreviewRoute onOpenPlayer: $id")},
                     onOpenDownload = {id -> backStack.add(Routes.AudioPreviewRoute(id)) ; Log.d("AppNavigation", "AudioPreviewRoute onOpenDownload: $id")},
-                    onOpenCategory = {id -> backStack.add(Routes.CategoryListRoute(id)) ; Log.d("AppNavigation", "CategoryListRoute onOpenCategory: $id")},
+                    onOpenCategory = {id, name -> backStack.add(Routes.CategoryListRoute(id,name)) ; Log.d("AppNavigation", "CategoryListRoute onOpenCategory: $id")},
                     onOpenSearch = { backStack.add(Routes.SearchRoute) },
                     onOpenSetting = { backStack.add(Routes.SettingRoute)},
                     onOpenAudioInfo = { data ->
@@ -150,6 +150,7 @@ fun AppNavigation() {
                 route ->
                 CategoryListScreen(
                     categoryId = route.categoryId,
+                    categoryName = route.categoryName,
                     onBack = { backStack.removeLastOrNull() },
                     onOpenPlayer = { backStack.add(Routes.RingtoneAudioPreviewRoute(it)) },
                 )

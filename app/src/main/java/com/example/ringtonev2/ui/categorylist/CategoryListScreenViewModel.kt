@@ -11,6 +11,7 @@ import androidx.paging.cachedIn
 import com.example.ringtonev2.R
 import com.example.ringtonev2.data.remote.api.ApiService
 import com.example.ringtonev2.data.repository.RingtonePagingSource
+import com.example.ringtonev2.domain.Category
 import com.example.ringtonev2.domain.Ringtone
 import com.example.ringtonev2.domain.RingtoneRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -65,12 +66,13 @@ class CategoryListScreenViewModel @Inject constructor(
             )
     var categoryName by mutableStateOf("")
         private set
-
+    private var categories: List<Category> = emptyList()
     init {
         loadCategories()
     }
-    fun initCategory(categoryId: Int) {
+    fun initCategory(categoryId: Int, name: String) {
         selectedCategory.value = categoryId
+        categoryName = name
     }
 
     private fun loadCategories() {
@@ -85,10 +87,8 @@ class CategoryListScreenViewModel @Inject constructor(
                     return@launch
                 }
 
-                val categories = response.data
+                categories = response.data
                 val currentId = selectedCategory.value
-                 categoryName =
-                    categories.find { it.id == currentId }?.name ?: "Unknow"
 
                 _uiState.value = CategoryState.Success(
                     categories = categories,

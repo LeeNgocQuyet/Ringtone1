@@ -46,7 +46,7 @@ import com.example.ringtonev2.ui.theme.AppTypography
 @Composable
 fun CategoryScreen(
     viewModel: CategoryScreenViewModel = hiltViewModel(),
-    onOpenCategory: (String) -> Unit
+    onOpenCategory: (String,String) -> Unit
 ) {
     val state by viewModel.categoryState.collectAsState()
     val context = LocalContext.current
@@ -97,7 +97,7 @@ fun CategoryScreen(
                         title = category.name,
                         amount = 0,
                         onClick = {
-                            onOpenCategory(category.id.toString())
+                            onOpenCategory(category.id.toString(),category.name)
                         }
                     )
                 }

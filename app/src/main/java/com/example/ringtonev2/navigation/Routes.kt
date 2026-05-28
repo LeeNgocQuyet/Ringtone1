@@ -26,5 +26,5 @@ object Routes {
     @Serializable data class AudioDownloadRoute(val tikTokDataJson: String) : NavKey
     @Serializable data object AudioErrorRoute : NavKey
 
-    @Serializable data class CategoryListRoute(val categoryId: String) : NavKey
+    @Serializable data class CategoryListRoute(val categoryId: String,val categoryName: String) : NavKey
 }

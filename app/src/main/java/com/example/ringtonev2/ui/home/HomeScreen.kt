@@ -41,7 +41,7 @@ import com.example.ringtonev2.ui.theme.AppTypography
 @Composable
 fun HomeScreen(
     onOpenPlayer: (String) -> Unit,
-    onOpenCategory: (String) -> Unit,
+    onOpenCategory: (String, String) -> Unit,
     viewModel: HomeViewModel = hiltViewModel()
 ) {
 
@@ -222,7 +222,7 @@ fun HomeScreen(
 
 @Composable
 fun FeaturedBannerSection(
-    onOpenCategory: (String) -> Unit = {}
+    onOpenCategory: (String,String) -> Unit = {_,_ -> }
 ) {
     val playLabel = stringResource(R.string.play)
 
@@ -234,7 +234,7 @@ fun FeaturedBannerSection(
                 onClickLabel = playLabel,
                 role = Role.Button
             ) {
-                onOpenCategory("9")
+                onOpenCategory("9","Trending")
             }
     ) {
         Image(
