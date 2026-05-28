@@ -70,12 +70,9 @@ class CategoryListScreenViewModel @Inject constructor(
     init {
         loadCategories()
     }
-    fun initCategory(categoryId: Int) {
+    fun initCategory(categoryId: Int, name: String) {
         selectedCategory.value = categoryId
-        updateCategoryName(categoryId)
-    }
-    private fun updateCategoryName(categoryId: Int) {
-        categoryName = categories.find { it.id == categoryId }?.name ?: ""
+        categoryName = name
     }
 
     private fun loadCategories() {
@@ -92,8 +89,6 @@ class CategoryListScreenViewModel @Inject constructor(
 
                 categories = response.data
                 val currentId = selectedCategory.value
-                 categoryName =
-                    categories.find { it.id == currentId }?.name ?: "Unknow"
 
                 _uiState.value = CategoryState.Success(
                     categories = categories,

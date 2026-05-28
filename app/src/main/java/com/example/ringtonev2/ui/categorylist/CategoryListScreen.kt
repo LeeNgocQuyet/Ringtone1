@@ -48,6 +48,7 @@ fun CategoryListScreen(
     onOpenPlayer: (String) -> Unit,
     onBack: () -> Unit,
     categoryId: String,
+    categoryName: String
 ){
     val viewModel: CategoryListScreenViewModel = viewModel()
     val uiState by viewModel.uiState.collectAsState()
@@ -108,7 +109,7 @@ fun CategoryListScreen(
         }
     }
     LaunchedEffect(categoryId) {
-        viewModel.initCategory(categoryId.toInt())
+        viewModel.initCategory(categoryId.toInt(),categoryName)
     }
 
     Scaffold(

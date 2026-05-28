@@ -72,7 +72,7 @@ import kotlinx.coroutines.launch
 fun MainScreen(
     onOpenPlayer: (String) -> Unit,
     onOpenDownload: (String) -> Unit,
-    onOpenCategory: (String) -> Unit,
+    onOpenCategory: (String,String) -> Unit,
     onOpenSearch: () -> Unit,
     onOpenSetting: () -> Unit,
     onOpenAudioInfo: (TikTokData) -> Unit,
