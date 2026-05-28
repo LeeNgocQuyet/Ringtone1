@@ -8,6 +8,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.window.Dialog
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.example.ringtonev2.util.NetworkMonitor
 import com.example.ringtonev2.navigation.AppNavigation
@@ -27,15 +28,19 @@ class MainActivity : ComponentActivity() {
         setContent {
             RingtoneTheme {
                 val isOnline by networkMonitor.isOnline.collectAsState(initial = true)
-                AppNavigation()
-                if (!isOnline) {
-                    NoticeCard(
-                        title = stringResource(R.string.connection_timeout),
-                        description = stringResource(R.string.connection_timeout_description),
-                        buttonTitle = "OK",
-                        onClick = { },
-                        painter = painterResource(id = R.drawable.network_notification),
-                    )
+                    AppNavigation()
+                    if (!isOnline) {
+                        Dialog(
+                            onDismissRequest = { }
+                        ){
+                            NoticeCard(
+                                title = stringResource(R.string.connection_timeout),
+                                description = stringResource(R.string.connection_timeout_description),
+                                buttonTitle = stringResource(R.string.button_time_out),
+                                onClick = { },
+                                painter = painterResource(id = R.drawable.network_notification),
+                            )
+                        }
                 }
             }
         }

@@ -36,14 +36,14 @@ fun NoticeCard(
     description: String,
     buttonTitle: String,
     onClick: () -> Unit,
-
+    modifier: Modifier = Modifier
     ) {
     Card(
         shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFF1C1C1E)),
-        modifier = Modifier.wrapContentHeight().
-        padding(16.dp)
-
+        colors = CardDefaults.cardColors(
+            containerColor = Color(0xFF1C1C1E)
+        ),
+        modifier = modifier.padding(16.dp)
         ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
