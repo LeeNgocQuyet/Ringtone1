@@ -3,6 +3,7 @@ package com.example.ringtonev2.ui.download
 import com.example.ringtonev2.ui.theme.*
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -23,6 +24,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextFieldDefaults
@@ -185,6 +187,28 @@ fun DownloadScreen(
                                 contentDescription = null,
                             )
                         },
+                        trailingIcon = {
+                            if (link.isNotEmpty()) {
+                                IconButton(
+                                    onClick = { link = "" }
+                                ) {
+                                    Box(
+                                        modifier = Modifier
+                                            .size(24.dp)
+                                            .clip(CircleShape)
+                                            .background(BackgroundNeutralBolder),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        Icon(
+                                            painter = painterResource(R.drawable.ic_cancel_01),
+                                            contentDescription = stringResource(R.string.download_clear),
+                                            tint = Color.White,
+                                            modifier = Modifier.size(12.dp)
+                                        )
+                                    }
+                                }
+                            }
+                        },
                         value = link,
                         onValueChange = { link = it },
                         placeholder = {
@@ -198,8 +222,8 @@ fun DownloadScreen(
                             )
                         },
                         colors = TextFieldDefaults.colors(
-                            focusedContainerColor = BorderBold,
-                            unfocusedContainerColor = BorderBold,
+                            focusedContainerColor = BackgroundNeutral,
+                            unfocusedContainerColor = BackgroundNeutral,
                             focusedIndicatorColor = BorderBold,
                             unfocusedIndicatorColor = BorderBold,
                             focusedTextColor = ContentDefault,

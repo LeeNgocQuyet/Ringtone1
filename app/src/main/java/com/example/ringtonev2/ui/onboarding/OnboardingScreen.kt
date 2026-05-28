@@ -11,17 +11,19 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.ringtonev2.R
 import com.example.ringtonev2.data.datastore.DataStoreManager
-import com.example.ringtonev2.ui.theme.LimeGreen
-import com.example.ringtonev2.ui.theme.SoftPurple
+import com.example.ringtonev2.ui.theme.AppTypography
+import com.example.ringtonev2.ui.theme.BackgroundSecondary
+import com.example.ringtonev2.ui.theme.ContentBrand
+import com.example.ringtonev2.ui.theme.ContentSubtlest
 import kotlinx.coroutines.launch
 
 @Composable
@@ -32,7 +34,7 @@ fun OnboardingScreen(
     val scope = rememberCoroutineScope()
     val datastoreManager = remember { DataStoreManager(context) }
 
-    Column(
+    Box(
         modifier = Modifier
             .fillMaxSize()
             .background(Color.Black)
@@ -40,40 +42,38 @@ fun OnboardingScreen(
         Image(
             painter = painterResource(R.drawable.bg_ob),
             contentDescription = null,
-            modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f),
-            contentScale = androidx.compose.ui.layout.ContentScale.Crop
+            modifier = Modifier.fillMaxWidth(),
+            contentScale = ContentScale.Crop
         )
 
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(24.dp),
+                .align(Alignment.BottomCenter)
+                .navigationBarsPadding()
+                .padding(20.dp),
             horizontalAlignment = Alignment.Start
         ) {
             Text(
                 text = stringResource(R.string.slogan),
-                color = LimeGreen,
-                fontSize = 25.sp,
-                fontWeight = FontWeight.ExtraBold,
-                lineHeight = 35.sp,
-                modifier = Modifier.padding()
+                color = ContentBrand,
+                style = AppTypography.headlineSmall.copy(
+                    fontSize = 28.sp,
+                    fontWeight = FontWeight.W700
+                ),
             )
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(8.dp))
 
             Text(
                 text = stringResource(R.string.onboarding_text),
-                color = Color.White.copy(alpha = 0.8f),
-                fontSize = 18.sp,
-                fontWeight = FontWeight.Normal,
-                lineHeight = 24.sp,
-                textAlign = TextAlign.Start,
-                modifier = Modifier.padding(all = 8.dp)
+                color = ContentSubtlest,
+                style = AppTypography.bodyMedium.copy(
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.W500
+                ),
             )
-
-            Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(24.dp))
 
             Button(
                 onClick = {
@@ -84,19 +84,17 @@ fun OnboardingScreen(
                 },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(56.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = SoftPurple),
-                shape = RoundedCornerShape(28.dp)
+                    .height(48.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = BackgroundSecondary),
+                shape = RoundedCornerShape(100.dp)
             ) {
                 Text(
                     text = stringResource(R.string.get_started),
                     color = Color.Black,
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.Bold
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.W600
                 )
             }
-
-            Spacer(modifier = Modifier.height(24.dp))
         }
     }
 }

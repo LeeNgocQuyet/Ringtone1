@@ -15,9 +15,9 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
@@ -30,6 +30,7 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -78,6 +79,8 @@ fun SearchScreen(
             pagingItems.itemCount == 0
     val shouldShowSuggestions = state.submittedQuery.isBlank() || noResult
     val visibleItems = if (shouldShowSuggestions) suggestionItems else pagingItems
+    val shouldShowSearchResults = state.submittedQuery.isNotBlank() && !noResult
+    val sectionItems = if (shouldShowSearchResults) suggestionItems else visibleItems
 
     val context = LocalContext.current
     val currentPlayingId by viewModel.currentPlayingId.collectAsState()
@@ -133,27 +136,24 @@ fun SearchScreen(
             player.pause()
         }
     }
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Black)
-            .imePadding()
-            .padding(horizontal = 10.dp)
-    ) {
-        Spacer(modifier = Modifier.height(42.dp))
 
-        SearchTopBar(
-            query = state.query,
-            onQueryChange = viewModel::onQueryChange,
-            onBack = onBack,
-            onClear = viewModel::onClear,
-            onSearch = viewModel::submitSearch
-        )
-
-        Spacer(modifier = Modifier.height(14.dp))
-
+    Scaffold(
+        topBar = {
+            SearchTopBar(
+                query = state.query,
+                onQueryChange = viewModel::onQueryChange,
+                onBack = onBack,
+                onClear = viewModel::onClear,
+                onSearch = viewModel::submitSearch
+            )
+        },
+        containerColor = Black
+    ) { innerPadding ->
         LazyColumn(
-            modifier = Modifier.fillMaxSize()
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .padding(horizontal = 16.dp)
         ) {
             if (state.query.isBlank() && state.history.isNotEmpty()) {
                 item {
@@ -167,6 +167,78 @@ fun SearchScreen(
             if (noResult) {
                 item {
                     NoResultSearch()
+                }
+            }
+
+            if (shouldShowSearchResults) {
+                if (pagingItems.loadState.refresh is LoadState.Loading) {
+                    item {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(120.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            CircularProgressIndicator(color = BackgroundBrand)
+                        }
+                    }
+                } else if (pagingItems.loadState.refresh is LoadState.Error) {
+                    val error = pagingItems.loadState.refresh as LoadState.Error
+                    item {
+                        Text(
+                            text = error.error.message ?: stringResource(R.string.unknown_error),
+                            modifier = Modifier.padding(top = 24.dp),
+                            style = AppTypography.bodyMedium.copy(color = ContentError)
+                        )
+                    }
+                } else if (pagingItems.itemCount == 0) {
+                    item {
+                        Text(
+                            text = stringResource(R.string.no_ringtones_found),
+                            modifier = Modifier.padding(top = 24.dp),
+                            style = AppTypography.bodyMedium.copy(color = ContentSubtlest)
+                        )
+                    }
+                } else {
+                    items(
+                        count = pagingItems.itemCount,
+                        key = { index -> "search-${pagingItems[index]?.id ?: index}" }
+                    ) { index ->
+                        val ringtone = pagingItems[index] ?: return@items
+                        val isFavorite = ringtone.id in favoriteIds
+                        RingtoneItemRow(
+                            ringtone = ringtone,
+                            isPlaying = isPlaying && currentPlayingId == ringtone.id,
+                            onPlayClick = {
+                                viewModel.togglePlaying(
+                                    ringtone.id
+                                )
+                            },
+                            onSetClick = {
+                                onOpenPlayer(ringtone.id)
+                            },
+                            onFavorite = {
+                                viewModel.toggleFavorite(ringtone)
+                            },
+                            isFavorite = isFavorite
+                        )
+                    }
+
+                    if (pagingItems.loadState.append is LoadState.Loading) {
+                        item {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(64.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                CircularProgressIndicator(
+                                    modifier = Modifier.size(28.dp),
+                                    color = BackgroundBrand
+                                )
+                            }
+                        }
+                    }
                 }
             }
 
@@ -184,7 +256,7 @@ fun SearchScreen(
                 Spacer(modifier = Modifier.height(10.dp))
             }
 
-            if (visibleItems.loadState.refresh is LoadState.Loading) {
+            if (sectionItems.loadState.refresh is LoadState.Loading) {
                 item {
                     Box(
                         modifier = Modifier
@@ -195,8 +267,8 @@ fun SearchScreen(
                         CircularProgressIndicator(color = BackgroundBrand)
                     }
                 }
-            } else if (visibleItems.loadState.refresh is LoadState.Error) {
-                val error = visibleItems.loadState.refresh as LoadState.Error
+            } else if (sectionItems.loadState.refresh is LoadState.Error) {
+                val error = sectionItems.loadState.refresh as LoadState.Error
                 item {
                     Text(
                         text = error.error.message ?: stringResource(R.string.unknown_error),
@@ -204,7 +276,7 @@ fun SearchScreen(
                         style = AppTypography.bodyMedium.copy(color = ContentError)
                     )
                 }
-            } else if (visibleItems.itemCount == 0) {
+            } else if (sectionItems.itemCount == 0) {
                 item {
                     Text(
                         text = stringResource(R.string.no_ringtones_found),
@@ -214,10 +286,10 @@ fun SearchScreen(
                 }
             } else {
                 items(
-                    count = visibleItems.itemCount,
-                    key = { index -> visibleItems[index]?.id ?: index }
+                    count = sectionItems.itemCount,
+                    key = { index -> "section-${sectionItems[index]?.id ?: index}" }
                 ) { index ->
-                    val ringtone = visibleItems[index] ?: return@items
+                    val ringtone = sectionItems[index] ?: return@items
                     val isFavorite = ringtone.id in favoriteIds
                     RingtoneItemRow(
                         ringtone = ringtone,
@@ -237,7 +309,7 @@ fun SearchScreen(
                     )
                 }
 
-                if (visibleItems.loadState.append is LoadState.Loading) {
+                if (sectionItems.loadState.append is LoadState.Loading) {
                     item {
                         Box(
                             modifier = Modifier
@@ -266,7 +338,10 @@ private fun SearchTopBar(
     onSearch: () -> Unit
 ) {
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .statusBarsPadding()
+            .padding(top = 8.dp, bottom = 8.dp, end = 16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         BackNavigationIconButton(onClick = onBack)
