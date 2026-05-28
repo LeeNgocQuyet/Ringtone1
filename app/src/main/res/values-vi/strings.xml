@@ -6,6 +6,7 @@
     <string name="paste_tik_link">Dán liên kết video Tik để tạo nhạc chuông chất lượng cao.</string>
     <string name="paste_tik_link_here">Dán liên kết video Tik vào đây</string>
     <string name="download_audio">Tải âm thanh</string>
+    <string name="download_clear">Xóa đường link tải xuống</string>
 
     <string name="link_unavailable">Liên kết không khả dụng</string>
     <string name="try_another_link">Thử liên kết khác</string>

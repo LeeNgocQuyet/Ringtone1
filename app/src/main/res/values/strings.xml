@@ -5,6 +5,8 @@
     <string name="paste_tik_link">Paste Tik video link to create high-quality ringtones.</string>
     <string name="paste_tik_link_here">Paste Tik video link here</string>
     <string name="download_audio">Download Audio</string>
+    <string name="download_clear">Download link clear</string>
+
     <string name="link_unavailable">Link Unavailable"</string>
     <string name="try_another_link">Try Another Link</string>
     <string name="try_another_link_description">This link might be private or deleted. Please try another link.</string>
