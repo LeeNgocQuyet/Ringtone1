@@ -11,6 +11,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -33,7 +34,7 @@ fun OnboardingScreen(
     val scope = rememberCoroutineScope()
     val datastoreManager = remember { DataStoreManager(context) }
 
-    Column(
+    Box(
         modifier = Modifier
             .fillMaxSize()
             .background(Color.Black)
@@ -41,26 +42,25 @@ fun OnboardingScreen(
         Image(
             painter = painterResource(R.drawable.bg_ob),
             contentDescription = null,
-            modifier = Modifier.fillMaxWidth()
-                .height(624.dp)
-                .weight(1f),
-            contentScale = androidx.compose.ui.layout.ContentScale.Crop
+            modifier = Modifier.fillMaxWidth(),
+            contentScale = ContentScale.Crop
         )
 
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(bottom = 70.dp, start = 20.dp, end = 20.dp),
+                .align(Alignment.BottomCenter)
+                .navigationBarsPadding()
+                .padding(20.dp),
             horizontalAlignment = Alignment.Start
         ) {
             Text(
                 text = stringResource(R.string.slogan),
                 color = ContentBrand,
-                style = AppTypography.displayLarge.copy(
+                style = AppTypography.headlineSmall.copy(
                     fontSize = 28.sp,
-                    lineHeight = 34.sp,
                     fontWeight = FontWeight.W700
-                    ),
+                ),
             )
 
             Spacer(modifier = Modifier.height(8.dp))
@@ -70,7 +70,6 @@ fun OnboardingScreen(
                 color = ContentSubtlest,
                 style = AppTypography.bodyMedium.copy(
                     fontSize = 20.sp,
-                    lineHeight = 24.sp,
                     fontWeight = FontWeight.W500
                 ),
             )
@@ -84,16 +83,16 @@ fun OnboardingScreen(
                     }
                 },
                 modifier = Modifier
-                    .width(350.dp)
+                    .fillMaxWidth()
                     .height(48.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = BackgroundSecondary),
-                shape = RoundedCornerShape(28.dp)
+                shape = RoundedCornerShape(100.dp)
             ) {
                 Text(
                     text = stringResource(R.string.get_started),
                     color = Color.Black,
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.Bold
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.W600
                 )
             }
         }
