@@ -15,7 +15,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -30,6 +29,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -38,7 +38,6 @@ import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.paging.LoadState
 import androidx.paging.compose.collectAsLazyPagingItems
-import com.example.ringtonev2.R
 import com.example.ringtonev2.components.BackNavigationIconButton
 import com.example.ringtonev2.components.RingtoneItemRow
 import com.example.ringtonev2.ui.theme.AppTypography
@@ -52,14 +51,13 @@ fun CategoryListScreen(
 ){
     val viewModel: CategoryListScreenViewModel = viewModel()
     val uiState by viewModel.uiState.collectAsState()
-
+    val favoriteIds by viewModel.favoriteIds.collectAsState()
     val listState = rememberLazyListState()
     val pagingItems = viewModel.ringtones.collectAsLazyPagingItems()
 
     val context = LocalContext.current
     val currentPlayingId by viewModel.currentPlayingId.collectAsState()
     val isPlaying by viewModel.isPlaying.collectAsState()
-
     val player = remember {
         ExoPlayer.Builder(context).build()
     }
@@ -90,9 +88,8 @@ fun CategoryListScreen(
     }
     LaunchedEffect(currentPlayingId, isPlaying) {
 
-        //  Todo id là String rồi còn toString gì nữa ???
         val ringtone = pagingItems.itemSnapshotList.items
-            .find { it.id.toString() == currentPlayingId }
+            .find { it.id == currentPlayingId }
 
         val url = ringtone?.audioPath ?: return@LaunchedEffect
 
@@ -129,8 +126,7 @@ fun CategoryListScreen(
                 navigationIcon = {
                     BackNavigationIconButton(onClick = onBack)
                 },
-                //  Todo
-                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+                colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = Color.Black
                 )
             )
@@ -156,8 +152,13 @@ fun CategoryListScreen(
                         modifier = Modifier.fillMaxSize(),
                         contentAlignment = Alignment.Center
                     ) {
+                        val displayMessage = when (val msg = state.message) {
+                            is Int -> stringResource(id = msg)
+                            is String -> msg
+                            else -> msg.toString()
+                        }
                         Text(
-                            text = state.message,
+                            text = displayMessage,
                             color = Color.White
                         )
                     }
@@ -181,37 +182,26 @@ fun CategoryListScreen(
                             }
                         ) { index ->
                             val ringtone = pagingItems[index] ?: return@items
-                            //  Todo ????? đọc document Recomposition
-                            val favoriteIds by viewModel.favoriteIds.collectAsState()
-                            //  Todo id là String rồi còn toString gì nữa ???
-                            val isFavorite = ringtone.id.toString() in favoriteIds
+                            val isFavorite = ringtone.id in favoriteIds
 
                             RingtoneItemRow(
                                 ringtone = ringtone,
                                 onPlayClick = {
-                                    //  Todo id là String rồi còn toString gì nữa ???
                                     viewModel.togglePlaying(
-                                        ringtone.id.toString()
+                                        ringtone.id
                                     )
                                 },
-                                //  Todo id là String rồi còn toString gì nữa ???
                                 isPlaying =
-                                    currentPlayingId == ringtone.id.toString()
+                                    currentPlayingId == ringtone.id
                                             && isPlaying,
                                 onSetClick = {
-                                    onOpenPlayer(ringtone.id.toString())
+                                    onOpenPlayer(ringtone.id)
                                 },
                                 onFavorite = {
                                     viewModel.toggleFavorite(
                                         ringtone)
                                 },
                                 isFavorite = isFavorite
-                            )
-
-                            HorizontalDivider(
-                                modifier = Modifier.padding(vertical = 4.dp),
-                                thickness = 0.5.dp,
-                                color = BorderSubtlest
                             )
                         }
                         if (pagingItems.loadState.append is LoadState.Loading) {

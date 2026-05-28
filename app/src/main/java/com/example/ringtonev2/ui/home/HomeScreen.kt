@@ -4,6 +4,7 @@ import com.example.ringtonev2.ui.theme.*
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
@@ -20,6 +21,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -44,7 +46,7 @@ fun HomeScreen(
 ) {
 
     val uiState by viewModel.homeState.collectAsState()
-
+    val favoriteIds by viewModel.favoriteIds.collectAsState()
     val listState = rememberLazyListState()
     val pagingItems = viewModel.ringtones.collectAsLazyPagingItems()
 
@@ -54,6 +56,7 @@ fun HomeScreen(
     val player = remember {
         ExoPlayer.Builder(context).build()
     }
+
 
     DisposableEffect(Unit) {
         onDispose {
@@ -81,9 +84,8 @@ fun HomeScreen(
         }
     }
     LaunchedEffect(currentPlayingId, isPlaying) {
-        //Todo
         val ringtone = pagingItems.itemSnapshotList.items
-            .find { it.id.toString() == currentPlayingId }
+            .find { it.id == currentPlayingId }
 
         val url = ringtone?.audioPath ?: return@LaunchedEffect
 
@@ -120,8 +122,13 @@ fun HomeScreen(
                     modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.Center
                 ) {
+                    val displayMessage = when (val msg = state.message) {
+                        is Int -> stringResource(id = msg)
+                        is String -> msg
+                        else -> msg.toString()
+                    }
                     Text(
-                        text = state.message,
+                        text = displayMessage,
                         color = Color.White
                     )
                 }
@@ -155,47 +162,56 @@ fun HomeScreen(
                         Spacer(modifier = Modifier.height(16.dp))
                     }
 
-                    items(
-                        count = pagingItems.itemCount,
-                        key = { index ->
-                            pagingItems[index]?.id ?: index
+                    if (pagingItems.loadState.refresh is LoadState.Loading) {
+                        item {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(top = 40.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                CircularProgressIndicator()
+                            }
                         }
-                    ) { index ->
-                        val ringtone = pagingItems[index] ?: return@items
-                        //Todo Lại đây nữa
-                        val favoriteIds by viewModel.favoriteIds.collectAsState()
+                    } else {
+                        items(
+                            count = pagingItems.itemCount,
+                            key = { index ->
+                                pagingItems[index]?.id ?: index
+                            }
+                        ) { index ->
+                            val ringtone = pagingItems[index] ?: return@items
+                            val isFavorite = ringtone.id in favoriteIds
 
-                        val isFavorite = ringtone.id in favoriteIds
-
-                        RingtoneItemRow(
-                            ringtone = ringtone,
-                            onPlayClick = {
-                                viewModel.togglePlaying(
-                                    ringtone.id
-                                )
-                            },
-                            isPlaying =
-                                currentPlayingId == ringtone.id
-                                        && isPlaying,
-                            onSetClick = {
-                                onOpenPlayer(ringtone.id)
-                            },
-                            onFavorite = {
-                                viewModel.toggleFavorite(
-                                    ringtone)
-                            },
-                            isFavorite = isFavorite
-                        )
-
-                        HorizontalDivider(
-                            modifier = Modifier.padding(vertical = 4.dp),
-                            thickness = 0.5.dp,
-                            color = BorderSubtlest
-                        )
+                            RingtoneItemRow(
+                                ringtone = ringtone,
+                                onPlayClick = {
+                                    viewModel.togglePlaying(
+                                        ringtone.id
+                                    )
+                                },
+                                isPlaying =
+                                    currentPlayingId == ringtone.id
+                                            && isPlaying,
+                                onSetClick = {
+                                    onOpenPlayer(ringtone.id)
+                                },
+                                onFavorite = {
+                                    viewModel.toggleFavorite(
+                                        ringtone)
+                                },
+                                isFavorite = isFavorite
+                            )
+                        }
                     }
                     if (pagingItems.loadState.append is LoadState.Loading) {
                         item {
-                            CircularProgressIndicator()
+                            Box(
+                                modifier = Modifier.fillMaxWidth(),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                CircularProgressIndicator()
+                            }
                         }
                     }
                 }
@@ -208,13 +224,19 @@ fun HomeScreen(
 fun FeaturedBannerSection(
     onOpenCategory: (String) -> Unit = {}
 ) {
+    val playLabel = stringResource(R.string.play)
 
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(170.dp)
+            .height(168.dp)
+            .clickable(
+                onClickLabel = playLabel,
+                role = Role.Button
+            ) {
+                onOpenCategory("9")
+            }
     ) {
-
         Image(
             painter = painterResource(R.drawable.bg_home),
             contentDescription = null,
@@ -225,25 +247,21 @@ fun FeaturedBannerSection(
         Column(
             modifier = Modifier
                 .fillMaxHeight()
+                .fillMaxWidth(0.62f)
                 .padding(
-                    start = 28.dp,
-                    top = 22.dp,
-                    bottom = 20.dp
+                    start = 24.dp,
+                    top = 20.dp,
+                    bottom = 18.dp
                 ),
             verticalArrangement = Arrangement.SpaceBetween
         ) {
-
-            Column(modifier = Modifier
-                .fillMaxHeight()
-                .fillMaxWidth(0.6f))
-                {
-
+            Column {
                 Text(
-                    maxLines = 1,
-                    overflow = TextOverflow.Clip,
                     text = stringResource(R.string.top_ringtones),
-                    style = AppTypography.displayLarge.copy(
-                        fontSize = 30.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    style = AppTypography.headlineMedium.copy(
+                        fontSize = 28.sp,
                         fontWeight = FontWeight.W700,
                         brush = Brush.linearGradient(
                             colors = listOf(
@@ -257,9 +275,9 @@ fun FeaturedBannerSection(
                 Spacer(modifier = Modifier.height(4.dp))
 
                 Text(
+                    text = stringResource(R.string.home_description),
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
-                    text = stringResource(R.string.home_description),
                     style = AppTypography.labelLarge.copy(
                         fontSize = 16.sp,
                         fontWeight = FontWeight.W600,
@@ -268,33 +286,32 @@ fun FeaturedBannerSection(
                 )
             }
 
-            Button(
-                onClick = {onOpenCategory("9")},
-                //9 là hot and trending category
-                modifier = Modifier.height(52.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = BackgroundSecondary
-                ),
-                shape = RoundedCornerShape(100.dp),
-                contentPadding = PaddingValues(horizontal = 22.dp)
+            Surface(
+                modifier = Modifier.height(44.dp),
+                color = BackgroundSecondary,
+                shape = RoundedCornerShape(100.dp)
             ) {
-
-                Image(
-                    painter = painterResource(R.drawable.ic_home_play),
-                    contentDescription = null,
-                    modifier = Modifier.size(24.dp)
-                )
-
-                Spacer(modifier = Modifier.width(6.dp))
-
-                Text(
-                    text = stringResource(R.string.play),
-                    style = AppTypography.labelLarge.copy(
-                        color = ContentOnBrand,
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.W600
+                Row(
+                    modifier = Modifier.padding(horizontal = 20.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Image(
+                        painter = painterResource(R.drawable.ic_home_play),
+                        contentDescription = null,
+                        modifier = Modifier.size(22.dp)
                     )
-                )
+
+                    Spacer(modifier = Modifier.width(6.dp))
+
+                    Text(
+                        text = playLabel,
+                        style = AppTypography.labelLarge.copy(
+                            color = ContentOnBrand,
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.W600
+                        )
+                    )
+                }
             }
         }
     }
@@ -348,6 +365,6 @@ fun CategoryTabsSection(
 }
 @Preview
 @Composable
-fun PreviewFeaturedBannerSection(){
+fun FeaturedBannerSectionPreview() {
     FeaturedBannerSection()
 }

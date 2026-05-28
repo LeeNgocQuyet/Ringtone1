@@ -1,18 +1,17 @@
 package com.example.ringtonev2.ui.settings
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -20,22 +19,24 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.ringtonev2.R
 import com.example.ringtonev2.components.BackNavigationIconButton
-import com.example.ringtonev2.ui.theme.SoftPurple
+import com.example.ringtonev2.components.RatingUsDialog
+import com.example.ringtonev2.ui.theme.AppTypography
+import com.example.ringtonev2.ui.theme.ContentDefault
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(
     onBack: () -> Unit,
+    onOpenLanguage: () -> Unit,
     viewModel: LanguageViewModel = viewModel()
 ) {
-    val context = LocalContext.current
     val currentLanguage by viewModel.currentLanguage.collectAsState()
-    var showLanguageBottomSheet by remember { mutableStateOf(false) }
+    var showRatingDialog by rememberSaveable { mutableStateOf(false) }
 
     Scaffold(
         containerColor = Color.Black,
         topBar = {
-            TopAppBar(
+            CenterAlignedTopAppBar(
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = Color.Black
                 ),
@@ -45,9 +46,11 @@ fun SettingsScreen(
                 title = {
                     Text(
                         text = stringResource(R.string.settings_title),
-                        color = Color.White,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 20.sp
+                        style = AppTypography.titleMedium.copy(
+                            fontSize = 18.sp,
+                            fontWeight = FontWeight.W500,
+                        ),
+                        color = ContentDefault
                     )
                 }
             )
@@ -65,18 +68,18 @@ fun SettingsScreen(
             // General Settings Section
             SettingsSection {
                 SettingItem(
-                    icon = Icons.Outlined.Language,
+                    painter = painterResource(R.drawable.ic_language),
                     title = stringResource(R.string.settings_language),
-                    subtitle = LanguageManager.getLanguageName(context, currentLanguage),
-                    onClick = { showLanguageBottomSheet = true }
+                    subtitle = LanguageManager.getLanguageName(currentLanguage),
+                    onClick = onOpenLanguage
                 )
                 SettingItem(
-                    icon = Icons.Outlined.StarOutline,
+                    painter = painterResource(R.drawable.ic_rating_us),
                     title = stringResource(R.string.settings_rating_us),
-                    onClick = { /* TODO: Open Play Store */ }
+                    onClick = { showRatingDialog = true }
                 )
                 SettingItem(
-                    icon = Icons.Outlined.Feedback,
+                    painter = painterResource(R.drawable.ic_feedback),
                     title = stringResource(R.string.settings_feedback),
                     onClick = { /* TODO: Open feedback */ },
                     showDivider = false
@@ -88,24 +91,24 @@ fun SettingsScreen(
             // Other Settings Section
             SettingsSection {
                 SettingItem(
-                    icon = Icons.Outlined.Share,
+                    painter = painterResource(R.drawable.ic_share_app),
                     title = stringResource(R.string.settings_share_app),
                     onClick = { /* TODO: Share app */ }
                 )
                 SettingItem(
-                    icon = Icons.Outlined.Description,
+                    painter = painterResource(R.drawable.ic_term_of_use),
                     title = stringResource(R.string.settings_term_of_use),
                     onClick = { /* TODO: Open terms */ }
                 )
                 SettingItem(
-                    icon = Icons.Outlined.Policy,
+                    painter = painterResource(R.drawable.ic_privacy_policy),
                     title = stringResource(R.string.settings_privacy_policy),
                     onClick = { /* TODO: Open privacy */ },
                     showDivider = false
                 )
             }
 
-            Spacer(modifier = Modifier.weight(1f))
+            Spacer(modifier = Modifier.height(20.dp))
 
             // App Version
             Text(
@@ -117,16 +120,10 @@ fun SettingsScreen(
         }
     }
 
-    // Language Bottom Sheet (Modern UI)
-    if (showLanguageBottomSheet) {
-        LanguageBottomSheet(
-            currentLanguage = currentLanguage,
-            availableLanguages = viewModel.availableLanguages,
-            onLanguageSelected = { language ->
-                viewModel.changeLanguage(language.code)
-                showLanguageBottomSheet = false
-            },
-            onDismiss = { showLanguageBottomSheet = false }
+    if (showRatingDialog) {
+        RatingUsDialog(
+            onDismiss = { showRatingDialog = false },
+            onRate = { showRatingDialog = false }
         )
     }
 }
@@ -150,7 +147,7 @@ private fun SettingsSection(
 
 @Composable
 fun SettingItem(
-    icon: ImageVector,
+    painter: Painter,
     title: String,
     subtitle: String? = null,
     onClick: () -> Unit,
@@ -164,10 +161,9 @@ fun SettingItem(
                 .padding(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(
-                imageVector = icon,
+            Image(
+                painter = painter,
                 contentDescription = null,
-                tint = SoftPurple,
                 modifier = Modifier.size(24.dp)
             )
 
@@ -191,7 +187,7 @@ fun SettingItem(
             }
 
             Icon(
-                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                painter = painterResource(R.drawable.ic_arrow_left_right) ,
                 contentDescription = null,
                 tint = Color.Gray,
                 modifier = Modifier.size(20.dp)

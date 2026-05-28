@@ -2,7 +2,6 @@ package com.example.ringtonev2.ui.audioPreview
 
 import com.example.ringtonev2.ui.theme.*
 
-import android.net.Uri
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -24,6 +23,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.ProgressIndicatorDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
@@ -58,6 +58,10 @@ import com.example.ringtonev2.components.BackNavigationIconButton
 import com.example.ringtonev2.components.DeleteRingtoneDialog
 import com.example.ringtonev2.components.SetRingtoneSuccessDialog
 import com.example.ringtonev2.ui.theme.AppTypography
+import androidx.core.net.toUri
+import com.example.ringtonev2.util.canWriteSettings
+import com.example.ringtonev2.util.formatDurationMillisecond
+import com.example.ringtonev2.util.requestWriteSettingsPermission
 
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -72,8 +76,13 @@ fun RingtoneAudioPreviewScreen(
     LaunchedEffect(ringtoneId) {
         viewModel.load(ringtoneId)
     }
-    Box(modifier = Modifier.fillMaxSize()) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color.Black)
+    ) {
         when (val state = uiState) {
+            is RingtoneAudioPreviewState.Idle,
             is RingtoneAudioPreviewState.Loading -> {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     CircularProgressIndicator(color = BackgroundBrand)
@@ -91,11 +100,14 @@ fun RingtoneAudioPreviewScreen(
 
             is RingtoneAudioPreviewState.Error -> {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text(text = state.message, color = Color.Red)
+                    val displayMessage = when (val msg = state.message) {
+                        is Int -> stringResource(id = msg)
+                        is String -> msg
+                        else -> msg.toString()
+                    }
+                    Text(text = displayMessage, color = Color.Red)
                 }
             }
-
-            else -> Unit
         }
     }
     val successState = uiState as? RingtoneAudioPreviewState.Success
@@ -111,15 +123,17 @@ fun RingtoneAudioPreviewScreen(
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
 
                 CircularProgressIndicator(
-                    progress = data.downloadProgress / 100f,
-                    color = BackgroundBrand
+                progress = { data.downloadProgress / 100f },
+                    color = BackgroundBrand,
+                strokeWidth = ProgressIndicatorDefaults.CircularStrokeWidth,
+                trackColor = ProgressIndicatorDefaults.circularIndeterminateTrackColor,
+                strokeCap = ProgressIndicatorDefaults.CircularDeterminateStrokeCap,
                 )
 
                 Spacer(Modifier.height(8.dp))
 
-                //  Todo Dịch text đi
                 Text(
-                    text = "Downloading ${data.downloadProgress}%...",
+                    text = stringResource(R.string.downloading) + "${data.downloadProgress}%...",
                     style = AppTypography.bodyMedium.copy(
                         fontSize = 14.sp,
                         fontWeight = FontWeight.W500
@@ -206,8 +220,7 @@ fun AudioPreviewContent(
 
     LaunchedEffect(data.audioPath) {
         if (data.audioPath.isNotEmpty()) {
-            //  Todo Sửa lại nhé
-            val uri = Uri.parse(data.audioPath)
+            val uri = data.audioPath.toUri()
             val mediaItem = MediaItem.fromUri(uri)
             exoPlayer.setMediaItem(mediaItem)
             exoPlayer.prepare()
@@ -263,8 +276,7 @@ fun AudioPreviewContent(
                         }
                     }
                 },
-                //  Todo Sửa lại nhé
-                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor = Color.Black)
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Black)
             )
         },
         containerColor = Color.Black
@@ -281,7 +293,7 @@ fun AudioPreviewContent(
 
             Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                 Image(
-                    painter = painterResource(R.drawable.bg_removal),
+                    painter = painterResource(R.drawable.bg_ringtone),
                     contentDescription = null,
                     modifier = Modifier.size(280.dp)
                 )
@@ -332,12 +344,12 @@ fun AudioPreviewContent(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
-                    formatDurationMilisecond(data.currentPosition),
+                    data.currentPosition.formatDurationMillisecond(),
                     color = ContentSubtlest,
                     style = AppTypography.bodySmall
                 )
                 Text(
-                    formatDurationMilisecond(duration),
+                    duration.formatDurationMillisecond(),
                     color = ContentSubtlest,
                     style = AppTypography.bodySmall
                 )
@@ -358,7 +370,7 @@ fun AudioPreviewContent(
                     )
                 }) {
                     Icon(
-                        painter = painterResource(R.drawable.go_backward_10sec),
+                        painter = painterResource(R.drawable.ic_go_backward_10sec),
                         contentDescription = null,
                         tint = Color.White
                     )
@@ -387,7 +399,7 @@ fun AudioPreviewContent(
                     )
                 }) {
                     Icon(
-                        painter = painterResource(R.drawable.go_forward_10sec),
+                        painter = painterResource(R.drawable.ic_go_forward_10sec),
                         contentDescription = null,
                         tint = Color.White
                     )
@@ -399,9 +411,9 @@ fun AudioPreviewContent(
             Button(
                 onClick = {
                     if (data.isDownloaded) {
-                        showAssignDialog = true // Đã tải -> Hiện Dialog cài đặt
+                        showAssignDialog = true
                     } else {
-                        viewModel.downloadRingtone(context) // Chưa tải -> Bắt đầu tải
+                        viewModel.downloadRingtone(context)
                     }
                 },
                 modifier = Modifier.fillMaxWidth().height(56.dp),
@@ -412,7 +424,7 @@ fun AudioPreviewContent(
                 )
             ) {
                 Text(
-                    text = if (data.isDownloaded) stringResource(R.string.set_ring_tone) else "Download",
+                    text = if (data.isDownloaded) stringResource(R.string.set_ring_tone) else stringResource(R.string.download_screen),
                     color = Color.White,
                     fontWeight = FontWeight.Bold
                 )
@@ -421,15 +433,3 @@ fun AudioPreviewContent(
         }
     }
 }
-
-//  Todo Sửa lại nhé
-fun formatDurationMilisecond(miliseconds: Long?): String {
-    if (miliseconds == null || miliseconds <= 0L) return "00:00"
-
-    val totalSeconds = miliseconds / 1000
-    val minutes = totalSeconds / 60
-    val secs = totalSeconds % 60
-
-    return "%02d:%02d".format(minutes, secs)
-}
-

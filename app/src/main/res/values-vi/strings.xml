@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">RingTonev2</string>
+    <string name="app_name">RingTone</string>
 
     <string name="download_screen">Tải xuống</string>
     <string name="download_tik_audio">Tải âm thanh Tik</string>
@@ -28,8 +28,8 @@
     <string name="get_started">Bắt đầu</string>
     <string name="This_action_may_contain_ads">Hành động này có thể chứa quảng cáo</string>
 
-    <string name="top_ringtones">Nhạc chuông thịnh hành</string>
-    <string name="home_description">Điện thoại của bạn, phong cách của bạn</string>
+    <string name="top_ringtones">Nhạc chuông</string>
+    <string name="home_description">Điện thoại riêng, phong cách riêng</string>
     <string name="set_button">Đặt</string>
     <string name="play">Phát</string>
 
@@ -74,6 +74,7 @@
     <string name="no_results">Không có kết quả</string>
 
     <string name="download_history">Lịch sử tải xuống</string>
+    <string name="downloading">Đang tải</string>
 
     <string name="settings_title">Cài đặt</string>
     <string name="settings_language">Ngôn ngữ</string>
@@ -84,7 +85,28 @@
     <string name="settings_privacy_policy">Chính sách bảo mật</string>
     <string name="settings_select_language">Chọn ngôn ngữ</string>
     <string name="settings_app_version">Phiên bản ứng dụng 1.0.0</string>
+    <string name="rating_dialog_title">Having a great time? 💖</string>
+    <string name="rating_dialog_description">Hãy chia sẻ cảm nhận - điều đó rất ý nghĩa với chúng tôi!</string>
+    <string name="rating_dialog_later">Để sau</string>
+    <string name="rating_dialog_rate">Đánh giá</string>
     <string name="language_english">English</string>
     <string name="language_vietnamese">Tiếng Việt</string>
     <string name="close">Đóng</string>
+
+    <string name="audio_not_found">không tìm thấy âm thanh</string>
+    <string name="data_not_found">không tìm thấy dữ liệu</string>
+    <string name="unknown_error">Lỗi không xác định</string>
+    <string name="invalid_ringtone_id">ringtone id không hợp lệ</string>
+    <string name="invalid_audio_url">url âm thanh không hợp lệ</string>
+    <string name="load_category_failed">tải danh mục thất bại</string>
+    <string name="category_list_is_empty">danh sách danh mục rỗng</string>
+    <string name="category_not_found">không tìm thấy danh mục</string>
+    <string name="data_null">dữ liệu rỗng</string>
+
+    <string name="search_recommend">bạn có thể thích</string>
+    <string name="search_result">Kết quả tìm kiếm</string>
+    <string name="no_ringtones_found">không tìm thấy nhạc chuông</string>
+    <string name="search_ringtone">tìm nhạc chuông</string>
+    <string name="history">Lịch sử</string>
+    <string name="cd_save_language">Lưu ngôn ngữ</string>
 </resources>

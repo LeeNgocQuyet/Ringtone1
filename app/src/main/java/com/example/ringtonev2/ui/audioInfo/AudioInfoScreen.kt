@@ -29,8 +29,10 @@ import com.example.ringtonev2.R
 import com.example.ringtonev2.components.BackNavigationIconButton
 import com.example.ringtonev2.data.remote.dto.TikTokData
 import com.example.ringtonev2.ui.theme.AppTypography
-import java.util.Locale
+import com.example.ringtonev2.util.formatDurationSecond
+import com.example.ringtonev2.util.formatSize
 
+@androidx.annotation.OptIn(UnstableApi::class)
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AudioInfoScreen(
@@ -75,7 +77,7 @@ fun AudioInfoScreen(
                 navigationIcon = {
                     BackNavigationIconButton(onClick = onBack)
                 },
-                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+                colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = Color.Black
                 )
             )
@@ -171,7 +173,7 @@ fun AudioInfoScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = formatDuration(data.musicInfo?.duration),
+                    text = (data.musicInfo?.duration)?.formatDurationSecond() ?: "",
                     style = AppTypography.bodySmall.copy(
                         fontSize = 12.sp,
                         fontWeight = FontWeight.W500
@@ -180,7 +182,7 @@ fun AudioInfoScreen(
                 )
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
-                    text = formatSize(data.size),
+                    text = data.size?.formatSize() ?: "",
                     style = AppTypography.bodySmall.copy(
                         fontSize = 12.sp,
                         fontWeight = FontWeight.W500
@@ -213,19 +215,3 @@ fun AudioInfoScreen(
     }
 }
 
-// TODO Tạo Ra một hàm extend String để dùng Chung cái này (Tạo ra Floder Util)
-private fun formatDuration(seconds: Long?): String {
-    if (seconds == null || seconds <= 0L) return "—"
-    val s = seconds.toInt().coerceAtLeast(0)
-    val m = s / 60
-    val rem = s % 60
-    return "%d:%02d".format(m, rem)
-}
-
-// TODO Tạo Ra một hàm extend String để dùng Chung cái này (Tạo ra Floder Util)
-
-fun formatSize(size: Long?): String {
-    if (size == null) return "—"
-    val mb = size.toDouble() / (1024 * 1024)
-    return String.format(Locale.getDefault(), "%.2f MB", mb)
-}

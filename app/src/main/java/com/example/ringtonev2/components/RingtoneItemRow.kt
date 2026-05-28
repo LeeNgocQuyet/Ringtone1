@@ -2,11 +2,10 @@ package com.example.ringtonev2.components
 
 import com.example.ringtonev2.ui.theme.*
 
-import android.util.Log
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -24,18 +23,17 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -44,11 +42,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.ringtonev2.R
 import com.example.ringtonev2.domain.Ringtone
-import com.example.ringtonev2.ui.audioPreview.formatDurationMilisecond
 import com.example.ringtonev2.ui.theme.AppTypography
-import com.example.ringtonev2.ui.theme.White
-import kotlinx.coroutines.launch
-import okhttp3.internal.concurrent.formatDuration
+import com.example.ringtonev2.util.formatDurationMillisecond
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -64,6 +59,21 @@ fun RingtoneItemRow(
     Box(
         modifier = Modifier
             .fillMaxWidth()
+            .background(
+                if (isPlaying)
+                Brush.horizontalGradient(
+                    colors = listOf(
+                        ContentBrand.copy(alpha = 0.24f),
+                        Black
+                    )
+                )
+                else Brush.horizontalGradient(
+                    colors = listOf(
+                        Black,
+                        Black
+                    )
+                )
+            )
             .offset { IntOffset(offsetX.value.toInt(), 0) }
     ) {
 
@@ -74,6 +84,7 @@ fun RingtoneItemRow(
             verticalAlignment = Alignment.CenterVertically
         ) {
             // Thumbnail
+            Spacer(modifier = Modifier.width(8.dp))
             Box(
                 modifier = Modifier
                     .size(56.dp)
@@ -82,7 +93,7 @@ fun RingtoneItemRow(
                 contentAlignment = Alignment.Center
             ) {
                 Image(
-                    painter = painterResource(id = R.drawable.bg_removal),
+                    painter = painterResource(id = R.drawable.bg_ringtone),
                     contentDescription = null,
                     modifier = Modifier.fillMaxSize()
                 )
@@ -121,11 +132,12 @@ fun RingtoneItemRow(
                     style = AppTypography.labelLarge.copy(
                         fontSize = 16.sp,
                         fontWeight = FontWeight.W600,
-                        color = ContentDefault
+                        color = if (!isPlaying) ContentDefault
+                        else ContentBrand
                     )
                 )
                 Text(
-                    text = formatDurationMilisecond(ringtone.duration),
+                    text = ringtone.duration.formatDurationMillisecond(),
                     style = AppTypography.bodySmall.copy(
                         fontSize = 12.sp,
                         fontWeight = FontWeight.W500,
@@ -137,8 +149,6 @@ fun RingtoneItemRow(
             // Set button
             Button(
                 onClick = {
-                    Log.d("RingtoneItemRow", "BUTTON CLICK ${ringtone.id}")
-
                     onSetClick()
                 },
                 modifier = Modifier.height(32.dp),
@@ -158,17 +168,13 @@ fun RingtoneItemRow(
 
             Spacer(modifier = Modifier.width(12.dp))
 
-            IconButton(
-                onClick = onFavorite,
-                modifier = Modifier.size(30.dp).background(
-                    color = Color.White.copy(alpha = 0.12f),
-                    shape = CircleShape
-                ),
-
-                colors = IconButtonDefaults.iconButtonColors(
-                    containerColor = Color.Transparent
-
-                )
+            Box(
+                modifier = Modifier
+                    .size(40.dp)
+                    .clip(CircleShape)
+                    .background(Color.White.copy(alpha = 0.12f))
+                    .clickable { onFavorite() },
+                contentAlignment = Alignment.Center
             ) {
                 Icon(
                     modifier = Modifier.size(20.dp),
@@ -178,20 +184,14 @@ fun RingtoneItemRow(
                     ),
                     contentDescription = null,
                     tint = if (isFavorite) Color.Red else Color.White
-
                 )
             }
         }
+
+        HorizontalDivider(
+            modifier = Modifier.align(Alignment.BottomCenter),
+            thickness = 1.dp,
+            color = BorderBold.copy(alpha = 0.7f)
+        )
     }
-}
-
-// ToDo Không dùng thì xoá đi
-
-fun formatDuration(milisecond: Int?): String {
-    if (milisecond == null || milisecond <= 0L) return "00:00"
-    val seconds = milisecond / 1000L
-    val minutes = seconds / 60
-    val secs = seconds % 60
-
-    return "%02d:%02d".format(minutes, secs)
 }

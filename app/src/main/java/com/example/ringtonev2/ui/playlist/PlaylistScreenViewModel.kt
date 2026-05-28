@@ -60,8 +60,7 @@ class PlaylistScreenViewModel @Inject constructor(
     val favoriteIds =
         repository.observeFavorites()
             .map { list ->
-                //Todo
-                list.map { it.id.toString() }.toSet()
+                list.map { it.id }.toSet()
             }
             .stateIn(
                 viewModelScope,
@@ -81,20 +80,10 @@ class PlaylistScreenViewModel @Inject constructor(
             _isPlaying.value = true
         }
     }
-    //Todo
-    fun onPlaybackCompleted() {
-        _isPlaying.value = false
-    }
 
     fun toggleFavorite(ringtone: Ringtone) {
         viewModelScope.launch {
             repository.toggleFavorite(ringtone)
-        }
-    }
-    //Todo
-    fun deleteDownloadedRingtone(ringtone: Ringtone) {
-        viewModelScope.launch {
-            repository.deleteDownloadedRingtoneById(ringtone.id)
         }
     }
 }

@@ -4,14 +4,14 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.Pager
 import androidx.paging.PagingConfig
-import androidx.paging.PagingSource
-import androidx.paging.PagingState
 import androidx.paging.cachedIn
+import com.example.ringtonev2.R
 import com.example.ringtonev2.data.remote.api.ApiService
-import com.example.ringtonev2.data.repository.RetrofitInstance
+import com.example.ringtonev2.data.repository.RingtonePagingSource
 import com.example.ringtonev2.domain.Ringtone
 import com.example.ringtonev2.domain.RingtoneRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -33,6 +33,7 @@ class HomeViewModel @Inject constructor(
 
     private val selectedCategory = MutableStateFlow<Int?>(null)
 
+    @OptIn(ExperimentalCoroutinesApi::class)
     val ringtones = selectedCategory.flatMapLatest { categoryId ->
 
         Pager(
@@ -55,9 +56,8 @@ class HomeViewModel @Inject constructor(
     val favoriteIds =
         repository.observeFavorites()
             .map { list ->
-                //Todo
                 list.map {
-                    it.id.toString()
+                    it.id
                 }.toSet()
             }
             .stateIn(
@@ -74,11 +74,10 @@ class HomeViewModel @Inject constructor(
             try {
                 _homeState.value = HomeState.Loading
 
-                val response = RetrofitInstance.api.getCategories()
+                val response = api.getCategories()
 
                 if (!response.status || response.data.isEmpty()) {
-                    //Todo
-                    _homeState.value = HomeState.Error("Category not found")
+                    _homeState.value = HomeState.Error(R.string.category_not_found)
                     return@launch
                 }
 
@@ -93,8 +92,7 @@ class HomeViewModel @Inject constructor(
                 )
 
             } catch (e: Exception) {
-                //Todo
-                _homeState.value = HomeState.Error(e.message ?: "Unknown error")
+                _homeState.value = HomeState.Error(e.message ?: R.string.unknown_error)
             }
         }
     }
@@ -137,52 +135,5 @@ class HomeViewModel @Inject constructor(
 
         return repository
             .isFavorite(ringtoneId)
-    }
-}
-//Todo Tách ra đi và sử lý trong repository
-class RingtonePagingSource(
-    private val api: ApiService,
-    private val categoryId: Int?
-) : PagingSource<Int, Ringtone>() {
-
-    override fun getRefreshKey(state: PagingState<Int, Ringtone>): Int? {
-        return state.anchorPosition?.let { anchorPosition ->
-            val anchorPage = state.closestPageToPosition(anchorPosition)
-            anchorPage?.prevKey?.plus(1) ?: anchorPage?.nextKey?.minus(1)
-        }
-    }
-
-    override suspend fun load(
-        params: LoadParams<Int>
-    ): LoadResult<Int, Ringtone> {
-
-        return try {
-
-            val page = params.key ?: 1
-
-            val response = api.getRingtones(
-                page = page,
-                limit = params.loadSize,
-                categoryIds = categoryId?.toString()
-            )
-
-            if (!response.status) {
-                return LoadResult.Error(
-                    Throwable("API error: status=false")
-                )
-            }
-
-            val data = response.data
-
-            LoadResult.Page(
-                data = data,
-                prevKey = if (page == 1) null else page - 1,
-                nextKey = if (data.isEmpty()) null else page + 1
-            )
-
-        } catch (e: Exception) {
-
-            LoadResult.Error(e)
-        }
     }
 }

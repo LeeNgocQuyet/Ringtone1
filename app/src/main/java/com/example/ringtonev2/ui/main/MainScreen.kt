@@ -21,13 +21,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.core.content.ContextCompat
-import com.example.ringtonev2.components.EnableNotificationCard
+import com.example.ringtonev2.components.NoticeCard
 import com.example.ringtonev2.ui.category.CategoryScreen
 import com.example.ringtonev2.ui.download.DownloadScreen
 import com.example.ringtonev2.data.remote.dto.TikTokData
@@ -38,13 +37,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.window.Dialog
 import android.provider.Settings
-import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.IconButton
@@ -65,48 +66,42 @@ import com.example.ringtonev2.ui.playlist.PlaylistScreen
 import com.example.ringtonev2.ui.theme.AppTypography
 import kotlinx.coroutines.launch
 
-// Todo
-private enum class MainTab(val title: String, @DrawableRes val icon: Int) {
-    Home("Home", R.drawable.home),
-    Download("Download", R.drawable.download),
-    Category("Category", R.drawable.category),
-    Playlist("Playlist", R.drawable.playlist),
 
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3Api::class)
 @Composable
 fun MainScreen(
     onOpenPlayer: (String) -> Unit,
     onOpenDownload: (String) -> Unit,
     onOpenCategory: (String) -> Unit,
-    onOpenExtract: () -> Unit,
-    onOpenHistory: () -> Unit,
     onOpenSearch: () -> Unit,
     onOpenSetting: () -> Unit,
     onOpenAudioInfo: (TikTokData) -> Unit,
     onOpenErrorInfo: () -> Unit,
 ) {
     val context = LocalContext.current
-    var tab by rememberSaveable { mutableStateOf(MainTab.Home) }
     var showPermissionDialog by remember { mutableStateOf(false) }
     val settingsManager = remember { DataStoreManager(context) }
     val cardShownCount by settingsManager.notificationCardCountFlow.collectAsState(initial = -1)
     val scope = rememberCoroutineScope()
     var hasHandledThisState by remember { mutableStateOf(false) }
+    val tabs = MainTab.entries
+    val pagerState = rememberPagerState(pageCount = { tabs.size })
+    val currentTab = tabs[pagerState.currentPage.coerceIn(tabs.indices)]
     val activity = context as? Activity
     val permissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { isGranted ->
-        if (!isGranted && activity != null) {
-
-            // Todo
-            val shouldShow = ActivityCompat.shouldShowRequestPermissionRationale(
-                activity, Manifest.permission.POST_NOTIFICATIONS
-            )
-
-            if (shouldShow && cardShownCount < 2) {
-                showPermissionDialog = true
+        if (!isGranted) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                activity?.let { currentActivity ->
+                    val shouldShow = ActivityCompat.shouldShowRequestPermissionRationale(
+                        currentActivity,
+                        Manifest.permission.POST_NOTIFICATIONS
+                    )
+                    if (shouldShow && cardShownCount < 2) {
+                        showPermissionDialog = true
+                    }
+                }
             }
         }
     }
@@ -147,7 +142,7 @@ fun MainScreen(
                 settingsManager.incrementNotificationCardCount()
             }
         }) {
-            EnableNotificationCard(
+            NoticeCard(
                 painter = painterResource(id = R.drawable.enable_notification),
                 title = stringResource(id = R.string.enable_notifications),
                 description = stringResource(id = R.string.enable_notifications_description),
@@ -158,10 +153,6 @@ fun MainScreen(
                     }
                     context.startActivity(intent)
                     showPermissionDialog = false
-                },
-                onDismiss = {
-                    showPermissionDialog = false
-                    hasHandledThisState = false
                 }
             )
         }
@@ -175,7 +166,7 @@ fun MainScreen(
                     .height(56.dp)
             )
             MainTopBar(
-                isSearchIcon = (tab != MainTab.Home),
+                isSearchIcon = (currentTab != MainTab.Home),
                 title = stringResource(id = R.string.app_name),
                 onSearchClick = onOpenSearch,
                 onSettingsClick = onOpenSetting
@@ -190,39 +181,42 @@ fun MainScreen(
             ) {
 
                 NavigationBar {
-                    MainTab.entries
-                        .forEach { entry ->
-                            NavigationBarItem(
-                                selected = tab == entry,
-                                onClick = { tab = entry },
-                                icon = {
-                                    Icon(
-                                        painter = painterResource(id = entry.icon),
-                                        contentDescription = entry.title
-                                    )
-                                },
-                                label = {
-                                    Text(
-                                        text = entry.title,
-                                        style = AppTypography.bodyMedium.copy(
-                                            fontSize = 12.sp,
-                                            fontWeight = FontWeight.W600
-                                        ),
-                                        color = if (tab == entry)
-                                            TextBarSelected
-                                        else
-                                            TextBarDefault
-                                    )
-                                },
-                                colors = NavigationBarItemDefaults.colors(
-                                    selectedIconColor = IconBarSelected,
-                                    unselectedIconColor = IconBarDefault,
-                                    selectedTextColor = TextBarSelected,
-                                    unselectedTextColor = TextBarDefault,
-                                    indicatorColor = Color.Transparent
+                    tabs.forEach { entry ->
+                        NavigationBarItem(
+                            selected = currentTab == entry,
+                            onClick = {
+                                scope.launch {
+                                    pagerState.animateScrollToPage(entry.ordinal)
+                                }
+                            },
+                            icon = {
+                                Icon(
+                                    painter = painterResource(id = entry.icon),
+                                    contentDescription = entry.title
                                 )
+                            },
+                            label = {
+                                Text(
+                                    text = entry.title,
+                                    style = AppTypography.bodyMedium.copy(
+                                        fontSize = 12.sp,
+                                        fontWeight = FontWeight.W600
+                                    ),
+                                    color = if (currentTab == entry)
+                                        TextBarSelected
+                                    else
+                                        TextBarDefault
+                                )
+                            },
+                            colors = NavigationBarItemDefaults.colors(
+                                selectedIconColor = IconBarSelected,
+                                unselectedIconColor = IconBarDefault,
+                                selectedTextColor = TextBarSelected,
+                                unselectedTextColor = TextBarDefault,
+                                indicatorColor = Color.Transparent
                             )
-                        }
+                        )
+                    }
                 }
             }
 
@@ -233,26 +227,35 @@ fun MainScreen(
                 .fillMaxSize()
                 .padding(padding)
         ) {
-            when (tab) {
-                MainTab.Home -> HomeScreen(
-                    onOpenPlayer = onOpenPlayer,
-                    onOpenCategory = onOpenCategory
-                )
-                MainTab.Download -> DownloadScreen(
-                    onOpenDownload = onOpenDownload,
-                    onOpenAudioInfo = onOpenAudioInfo,
-                    onOpenErrorScreen = onOpenErrorInfo
-                )
-                MainTab.Category -> CategoryScreen(onOpenCategory = onOpenCategory)
-                MainTab.Playlist -> PlaylistScreen(
-                    onOpenPlayer = onOpenPlayer,
-                    onOpenDownloadScreen = {
-                        tab = MainTab.Download
-                    },
-                    onOpenCategoryScreen = {
-                        tab = MainTab.Category
-                    }
-                )
+            HorizontalPager(
+                state = pagerState,
+                modifier = Modifier.fillMaxSize()
+            ) { page ->
+                when (tabs[page]) {
+                    MainTab.Home -> HomeScreen(
+                        onOpenPlayer = onOpenPlayer,
+                        onOpenCategory = onOpenCategory
+                    )
+                    MainTab.Download -> DownloadScreen(
+                        onOpenDownload = onOpenDownload,
+                        onOpenAudioInfo = onOpenAudioInfo,
+                        onOpenErrorScreen = onOpenErrorInfo
+                    )
+                    MainTab.Category -> CategoryScreen(onOpenCategory = onOpenCategory)
+                    MainTab.Playlist -> PlaylistScreen(
+                        onOpenPlayer = onOpenPlayer,
+                        onOpenDownloadScreen = {
+                            scope.launch {
+                                pagerState.animateScrollToPage(MainTab.Download.ordinal)
+                            }
+                        },
+                        onOpenCategoryScreen = {
+                            scope.launch {
+                                pagerState.animateScrollToPage(MainTab.Category.ordinal)
+                            }
+                        }
+                    )
+                }
             }
         }
     }

@@ -16,19 +16,17 @@ interface FavoriteDao {
     @Delete
     suspend fun deleteFavorite(favorite: FavoriteEntity)
 
-    // ToDo Tại sao lại dùng """ AI Code à
 
-    @Query("""DELETE FROM favorites WHERE ringtoneId = :ringtoneId""")
+    @Query("DELETE FROM favorites WHERE ringtoneId = :ringtoneId")
     suspend fun deleteFavoriteById(ringtoneId: String)
 
-    // ToDo Tại sao lại dùng """ AI Code à
 
-    @Query(""" SELECT * FROM favorites ORDER BY title ASC""")
+    @Query(" SELECT * FROM favorites ORDER BY title ASC")
     fun getFavorites(): Flow<List<FavoriteEntity>>
 
-    @Query("""SELECT EXISTS(SELECT 1 FROM favorites WHERE ringtoneId = :ringtoneId)""")
+    @Query("SELECT EXISTS(SELECT 1 FROM favorites WHERE ringtoneId = :ringtoneId)")
     fun isFavorite(ringtoneId: String): Flow<Boolean>
 
-    @Query("""SELECT * FROM favorites WHERE ringtoneId = :ringtoneId LIMIT 1""")
+    @Query("SELECT * FROM favorites WHERE ringtoneId = :ringtoneId LIMIT 1")
     suspend fun getFavoriteById(ringtoneId: String): FavoriteEntity?
 }

@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import java.util.Locale
+import com.example.ringtonev2.R
 
 object LanguageManager {
 
@@ -39,18 +40,17 @@ object LanguageManager {
             code = "en",
             name = "English",
             nativeName = "English",
-            flag = "🇺🇸"
+            flagRes = R.drawable.ic_en
         ),
         Language(
             code = "vi",
             name = "Vietnamese",
             nativeName = "Tiếng Việt",
-            flag = "🇻🇳"
+            flagRes = R.drawable.ic_vi
         )
     )
 
-    fun getLanguageName(context: Context, code: String): String {
+    fun getLanguageName(code: String): String {
         return getAvailableLanguages().find { it.code == code }?.nativeName ?: "English"
     }
 }
-

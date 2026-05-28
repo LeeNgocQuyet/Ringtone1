@@ -9,11 +9,13 @@ import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
 import android.provider.Settings
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.ringtonev2.data.local.entity.DownloadedRingtoneEntity
 import com.example.ringtonev2.data.mapper.toAudioPreview
 import com.example.ringtonev2.data.mapper.toDomain
+import com.example.ringtonev2.data.remote.AudioFileDownloader
 import com.example.ringtonev2.data.remote.api.ApiService
 import com.example.ringtonev2.domain.Ringtone
 import com.example.ringtonev2.domain.RingtoneRepository
@@ -26,18 +28,18 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.io.BufferedInputStream
 import java.io.File
 import java.io.FileInputStream
-import java.io.FileOutputStream
-import java.net.URL
 import javax.inject.Inject
+import androidx.core.net.toUri
+import com.example.ringtonev2.R
 
 
 @HiltViewModel
 class RingtoneAudioPreviewScreenViewModel @Inject constructor(
     private val repository: RingtoneRepository,
-    private val api: ApiService
+    private val api: ApiService,
+    private val audioFileDownloader: AudioFileDownloader
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow<RingtoneAudioPreviewState>(RingtoneAudioPreviewState.Idle)
@@ -53,10 +55,6 @@ class RingtoneAudioPreviewScreenViewModel @Inject constructor(
                 emptySet()
             )
 
-    //  Todo Sửa lại nhé
-    fun resetState() {
-        _uiState.value = RingtoneAudioPreviewState.Idle
-    }
     fun load(audioId: String) {
         viewModelScope.launch {
             _uiState.value = RingtoneAudioPreviewState.Loading
@@ -76,8 +74,7 @@ class RingtoneAudioPreviewScreenViewModel @Inject constructor(
                     if (response.status && response.data.isNotEmpty()) {
                         val remoteAudio = response.data.first()
                         if (remoteAudio.audioPath.isNullOrBlank()) {
-                            //  Todo Thông báo lỗi chưa có dịch
-                            _uiState.value = RingtoneAudioPreviewState.Error("Audio path not found")
+                            _uiState.value = RingtoneAudioPreviewState.Error(R.string.audio_not_found)
                             return@launch
                         }
                         _uiState.value = RingtoneAudioPreviewState.Success(
@@ -86,12 +83,10 @@ class RingtoneAudioPreviewScreenViewModel @Inject constructor(
                             )
                         )
                     } else {
-                        //  Todo Thông báo lỗi chưa có dịch
-                        _uiState.value = RingtoneAudioPreviewState.Error("Data not found")
+                        _uiState.value = RingtoneAudioPreviewState.Error(R.string.data_not_found)
                     }
                 } catch (e: Exception) {
-                    //  Todo Thông báo lỗi chưa có dịch
-                    _uiState.value = RingtoneAudioPreviewState.Error(e.message ?: "Unknown Error")
+                    _uiState.value = RingtoneAudioPreviewState.Error(e.message ?: R.string.unknown_error)
                 }
             }
         }
@@ -100,10 +95,8 @@ class RingtoneAudioPreviewScreenViewModel @Inject constructor(
     fun toggleFavorite(ringtoneId: String) {
         viewModelScope.launch {
             val ringtoneEntity = repository.getDownloadedRingtoneById(ringtoneId)
-         //  Todo Sửa lại nhé
-            if (ringtoneEntity == null) {
-                return@launch
-            }
+
+            ringtoneEntity ?: return@launch
 
             val ringtone = Ringtone(
                 id = ringtoneEntity.id,
@@ -166,8 +159,7 @@ class RingtoneAudioPreviewScreenViewModel @Inject constructor(
             ?.takeIf { it.isNotBlank() }
             ?.let { path ->
                 if (path.startsWith("file://")) {
-                    //  Todo Sửa lại nhé
-                    Uri.parse(path).lastPathSegment
+                    path.toUri().lastPathSegment
                 } else {
                     File(path).name
                 }
@@ -238,48 +230,31 @@ class RingtoneAudioPreviewScreenViewModel @Inject constructor(
 
         val previewData = currentState.data
         if (previewData.ringtoneId.isBlank()) {
-            //  Todo chưa dịch
-            _uiState.value = RingtoneAudioPreviewState.Error("Invalid ringtone id")
+            _uiState.value = RingtoneAudioPreviewState.Error(R.string.invalid_ringtone_id)
             return
         }
         val url = previewData.audioPath
         if (url.isBlank() || !url.startsWith("http")) {
-            //  Todo chưa dịch
-            _uiState.value = RingtoneAudioPreviewState.Error("Invalid audio url")
+            _uiState.value = RingtoneAudioPreviewState.Error(R.string.invalid_audio_url)
             return
         }
 
 
-        viewModelScope.launch(Dispatchers.IO) {
+        viewModelScope.launch {
             try {
                 _uiState.value = currentState.copy(data = previewData.copy(isDownloading = true, downloadProgress = 0))
 
                 val fileName = "ringtone_${previewData.ringtoneId}.mp3"
-                val file = File(context.filesDir, fileName)
+                val file = File(context.applicationContext.filesDir, fileName)
 
-                val connection = URL(url).openConnection()
-                connection.connect()
-                val fileLength = connection.contentLength
-                val input = BufferedInputStream(connection.getInputStream())
-                val output = FileOutputStream(file)
-
-                val data = ByteArray(1024)
-                var total: Long = 0
-                var count: Int
-                while (input.read(data).also { count = it } != -1) {
-                    total += count
-                    val progress = if (fileLength > 0) (total * 100 / fileLength).toInt() else 0
-
-                    // Cập nhật %
+                audioFileDownloader.download(url, file) { progress ->
                     val updatedState = _uiState.value
                     if (updatedState is RingtoneAudioPreviewState.Success) {
-                        _uiState.value = updatedState.copy(data = updatedState.data.copy(downloadProgress = progress))
+                        _uiState.value = updatedState.copy(
+                            data = updatedState.data.copy(downloadProgress = (progress * 100).toInt())
+                        )
                     }
-                    output.write(data, 0, count)
                 }
-
-                output.close()
-                input.close()
 
                 val ringtoneDomain = DownloadedRingtoneEntity(
                     position = 0,
@@ -302,15 +277,13 @@ class RingtoneAudioPreviewScreenViewModel @Inject constructor(
                     file.absolutePath
                 )
 
-                withContext(Dispatchers.Main) {
-                    val finalState = _uiState.value
-                    if (finalState is RingtoneAudioPreviewState.Success) {
-                        _uiState.value = finalState.copy(data = finalState.data.copy(
-                            isDownloading = false,
-                            isDownloaded = true,
-                            audioPath = file.absolutePath)
-                        )
-                    }
+                val finalState = _uiState.value
+                if (finalState is RingtoneAudioPreviewState.Success) {
+                    _uiState.value = finalState.copy(data = finalState.data.copy(
+                        isDownloading = false,
+                        isDownloaded = true,
+                        audioPath = file.absolutePath)
+                    )
                 }
             } catch (e: Exception) {
                 e.printStackTrace()
@@ -326,15 +299,13 @@ class RingtoneAudioPreviewScreenViewModel @Inject constructor(
         val currentState = _uiState.value
         if (currentState !is RingtoneAudioPreviewState.Success) return
         val appContext = context.applicationContext
-        //  Todo dùng chung
         viewModelScope.launch(Dispatchers.IO) {
             try {
                 val path = currentState.data.audioPath
                 if (path.isEmpty() || path.startsWith("http")) return@launch
 
                 val internalFile = if (path.startsWith("file://")) {
-                    //  Todo sửa lại nhé
-                    File(Uri.parse(path).path ?: return@launch)
+                    File(path.toUri().path ?: return@launch)
                 } else {
                     File(path)
                 }

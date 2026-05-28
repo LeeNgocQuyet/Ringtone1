@@ -2,8 +2,6 @@ package com.example.ringtonev2.ui.download
 
 import com.example.ringtonev2.ui.theme.*
 
-import android.annotation.SuppressLint
-import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -24,7 +22,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -65,7 +62,6 @@ fun DownloadScreen(
     onOpenAudioInfo: (TikTokData) -> Unit,
     onOpenErrorScreen: () -> Unit
 ) {
-    var error by remember { mutableStateOf<String?>(null) }
     var link by remember { mutableStateOf("") }
     val context = LocalContext.current
     val state by viewModel.audioState.collectAsState()
@@ -221,12 +217,7 @@ fun DownloadScreen(
                                 return@Button
                             }
                             if (!link.isBlank())
-                                viewModel.getInfoAudio(context, link)
-                            else {
-                                error = "Please enter a link"
-                                Log.d("DOWNLOAD", "error = $error")
-                            }
-
+                                viewModel.getInfoAudio(link)
                         },
                         modifier = Modifier
                             .fillMaxWidth()
@@ -282,15 +273,6 @@ fun DownloadScreen(
                         color = ContentDefault
                     )
                 )
-                //Todo Xoá đi
-//                Text(
-//                    text = "More  >",
-//                    style = AppTypography.labelMedium.copy(
-//                        fontSize = 13.sp,
-//                        fontWeight = FontWeight.W600,
-//                        color = ContentBrand
-//                    )
-//                )
             }
                 }
 
@@ -316,12 +298,6 @@ fun DownloadScreen(
                     viewModel.toggleFavorite(ringtone)
                 },
                 isFavorite = ringtoneId in favoriteIds
-            )
-
-            HorizontalDivider(
-                modifier = Modifier.padding(vertical = 4.dp),
-                thickness = 0.5.dp,
-                color = BorderBold
             )
         }
 

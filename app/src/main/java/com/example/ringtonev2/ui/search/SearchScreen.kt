@@ -2,7 +2,6 @@ package com.example.ringtonev2.ui.search
 
 import com.example.ringtonev2.ui.theme.*
 
-import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -29,7 +28,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -64,7 +62,6 @@ import com.example.ringtonev2.R
 import com.example.ringtonev2.components.BackNavigationIconButton
 import com.example.ringtonev2.components.RingtoneItemRow
 import com.example.ringtonev2.ui.theme.AppTypography
-import com.example.ringtonev2.util.keyboardAsState
 
 @Composable
 fun SearchScreen(
@@ -76,16 +73,15 @@ fun SearchScreen(
     val favoriteIds by viewModel.favoriteIds.collectAsState()
     val pagingItems = viewModel.ringtones.collectAsLazyPagingItems()
     val suggestionItems = viewModel.suggestions.collectAsLazyPagingItems()
-    val noResult = state.query.isNotBlank() &&
+    val noResult = state.submittedQuery.isNotBlank() &&
             pagingItems.loadState.refresh is LoadState.NotLoading &&
             pagingItems.itemCount == 0
-    val shouldShowSuggestions = state.query.isBlank() || noResult
+    val shouldShowSuggestions = state.submittedQuery.isBlank() || noResult
     val visibleItems = if (shouldShowSuggestions) suggestionItems else pagingItems
 
     val context = LocalContext.current
     val currentPlayingId by viewModel.currentPlayingId.collectAsState()
     val isPlaying by viewModel.isPlaying.collectAsState()
-    val keyboardState by keyboardAsState()
 
     val player = remember {
         ExoPlayer.Builder(context).build()
@@ -176,9 +172,9 @@ fun SearchScreen(
 
             item {
                 Spacer(modifier = Modifier.height(if (state.query.isBlank()) 18.dp else 4.dp))
-                // Todo Chưa dịch
                 Text(
-                    text = if (shouldShowSuggestions) "You might like these" else "Search results",
+                    text = if (shouldShowSuggestions) stringResource(R.string.search_recommend)
+                    else stringResource(R.string.search_recommend),
                     style = AppTypography.labelLarge.copy(
                         fontSize = 16.sp,
                         fontWeight = FontWeight.W700,
@@ -202,18 +198,16 @@ fun SearchScreen(
             } else if (visibleItems.loadState.refresh is LoadState.Error) {
                 val error = visibleItems.loadState.refresh as LoadState.Error
                 item {
-                    // Todo Chưa dịch
                     Text(
-                        text = error.error.message ?: "Unknown error",
+                        text = error.error.message ?: stringResource(R.string.unknown_error),
                         modifier = Modifier.padding(top = 24.dp),
                         style = AppTypography.bodyMedium.copy(color = ContentError)
                     )
                 }
             } else if (visibleItems.itemCount == 0) {
                 item {
-                    // Todo Chưa dịch
                     Text(
-                        text = "No ringtones found",
+                        text = stringResource(R.string.no_ringtones_found),
                         modifier = Modifier.padding(top = 24.dp),
                         style = AppTypography.bodyMedium.copy(color = ContentSubtlest)
                     )
@@ -225,12 +219,10 @@ fun SearchScreen(
                 ) { index ->
                     val ringtone = visibleItems[index] ?: return@items
                     val isFavorite = ringtone.id in favoriteIds
-                    // Todo Chưa dịch
                     RingtoneItemRow(
                         ringtone = ringtone,
                         isPlaying = isPlaying && currentPlayingId == ringtone.id,
                         onPlayClick = {
-                            Log.d("SearchScreen", "preview play requested: ${ringtone.id}")
                             viewModel.togglePlaying(
                                 ringtone.id
                             )
@@ -242,12 +234,6 @@ fun SearchScreen(
                             viewModel.toggleFavorite(ringtone)
                         },
                         isFavorite = isFavorite
-                    )
-
-                    HorizontalDivider(
-                        modifier = Modifier.padding(vertical = 4.dp),
-                        thickness = 0.5.dp,
-                        color = BorderBold
                     )
                 }
 
@@ -348,7 +334,7 @@ private fun SearchField(
                 Box(modifier = Modifier.weight(1f)) {
                     if (query.isEmpty()) {
                         Text(
-                            text = "Search ringtones...",
+                            text = stringResource(R.string.search_ringtone),
                             style = AppTypography.bodySmall.copy(
                                 fontSize = 13.sp,
                                 color = ContentSubtlest
@@ -368,7 +354,7 @@ private fun SearchField(
                             .background(Accent)
                     ) {
                         Icon(
-                            painter = painterResource(R.drawable.cancel_01),
+                            painter = painterResource(R.drawable.ic_cancel_01),
                             contentDescription = "Clear",
                             tint = Color.White,
                             modifier = Modifier.size(20.dp)
@@ -389,7 +375,7 @@ private fun SearchHistorySection(
 ) {
     Column {
         Text(
-            text = "History",
+            text = stringResource(R.string.history),
             style = AppTypography.labelLarge.copy(
                 fontSize = 16.sp,
                 fontWeight = FontWeight.W700,
