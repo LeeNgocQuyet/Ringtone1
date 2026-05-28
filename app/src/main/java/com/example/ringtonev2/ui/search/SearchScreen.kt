@@ -15,10 +15,9 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
@@ -31,6 +30,7 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -134,27 +134,24 @@ fun SearchScreen(
             player.pause()
         }
     }
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Black)
-            .imePadding()
-            .padding(horizontal = 10.dp)
-    ) {
-        Spacer(modifier = Modifier.height(42.dp))
 
-        SearchTopBar(
-            query = state.query,
-            onQueryChange = viewModel::onQueryChange,
-            onBack = onBack,
-            onClear = viewModel::onClear,
-            onSearch = viewModel::submitSearch
-        )
-
-        Spacer(modifier = Modifier.height(14.dp))
-
+    Scaffold(
+        topBar = {
+            SearchTopBar(
+                query = state.query,
+                onQueryChange = viewModel::onQueryChange,
+                onBack = onBack,
+                onClear = viewModel::onClear,
+                onSearch = viewModel::submitSearch
+            )
+        },
+        containerColor = Black
+    ) { innerPadding ->
         LazyColumn(
-            modifier = Modifier.fillMaxSize().safeDrawingPadding()
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .padding(horizontal = 16.dp)
         ) {
             if (state.query.isBlank() && state.history.isNotEmpty()) {
                 item {
@@ -267,7 +264,10 @@ private fun SearchTopBar(
     onSearch: () -> Unit
 ) {
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .statusBarsPadding()
+            .padding(top = 8.dp, bottom = 8.dp, end = 16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         BackNavigationIconButton(onClick = onBack)
