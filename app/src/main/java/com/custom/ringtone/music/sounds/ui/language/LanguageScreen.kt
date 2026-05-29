@@ -2,6 +2,9 @@ package com.custom.ringtone.music.sounds.ui.language
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -29,6 +32,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -68,7 +72,7 @@ fun LanguageScreen(
                 },
                 title = {
                     Text(
-                        text = stringResource(R.string.settings_language),
+                        text = stringResource(R.string.settings_select_language),
                         style = AppTypography.titleMedium.copy(
                             fontSize = 16.sp,
                             fontWeight = FontWeight.SemiBold
@@ -98,6 +102,7 @@ fun LanguageScreen(
             modifier = Modifier
                 .padding(innerPadding)
                 .fillMaxSize()
+                .verticalScroll(rememberScrollState())
                 .padding(horizontal = 10.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
@@ -135,8 +140,10 @@ private fun LanguageOptionItem(
         ) {
             Image(
                 painter = painterResource(language.flagRes),
-                contentDescription = null,
-                modifier = Modifier.size(24.dp)
+                contentDescription = language.nativeName,
+                modifier = Modifier
+                    .size(24.dp)
+                    .clip(CircleShape),
             )
             Spacer(modifier = Modifier.width(12.dp))
             Text(
