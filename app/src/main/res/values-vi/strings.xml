@@ -39,7 +39,7 @@
 
     <string name="connection_timeout">Hết thời gian kết nối</string>
     <string name="connection_timeout_description">Máy chủ phản hồi quá lâu. Vui lòng kiểm tra kết nối và thử lại.</string>
-    <string name="button_time_out">Thử lại</string>"
+    <string name="button_time_out">Thử lại</string>
 
     <string name="audio_info_title">Thông tin âm thanh</string>
     <string name="audio_info_video_title">Tiêu đề video</string>
@@ -87,7 +87,7 @@
     <string name="settings_privacy_policy">Chính sách bảo mật</string>
     <string name="settings_select_language">Chọn ngôn ngữ</string>
     <string name="settings_app_version">Phiên bản ứng dụng %1$s</string>
-    <string name="rating_dialog_title">Having a great time? 💖</string>
+    <string name="rating_dialog_title">Bạn có thích ứng dụng không? 💖</string>
     <string name="rating_dialog_description">Hãy chia sẻ cảm nhận - điều đó rất ý nghĩa với chúng tôi!</string>
     <string name="rating_dialog_later">Để sau</string>
     <string name="rating_dialog_rate">Đánh giá</string>
