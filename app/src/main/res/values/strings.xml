@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">RingTone</string>
+    <string name="app_name">Ringtone Music</string>
     <string name="download_screen">Download</string>
     <string name="download_tik_audio">Download Tik Audio</string>
     <string name="paste_tik_link">Paste Tik video link to create high-quality ringtones.</string>
@@ -73,7 +73,7 @@
     <string name="settings_term_of_use">Term Of Use</string>
     <string name="settings_privacy_policy">Privacy Policy</string>
     <string name="settings_select_language">Select Language</string>
-    <string name="settings_app_version">App Version 1.0.0</string>
+    <string name="settings_app_version">App Version %1$s</string>
     <string name="rating_dialog_title">Having a great time? 💖</string>
     <string name="rating_dialog_description">Tell us what you think - it means a lot!</string>
     <string name="rating_dialog_later">Later</string>

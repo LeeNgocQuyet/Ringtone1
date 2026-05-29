@@ -5,14 +5,17 @@
         <item name="colorPrimary">@color/content_brand</item>
         <item name="android:statusBarColor">@color/Black</item>
         <item name="android:navigationBarColor">@color/Black</item>
-        
+        <item name="android:windowBackground">@color/Black</item>
+        <item name="android:colorBackground">@color/Black</item>
+
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
     </style>
 
     <style name="Theme.RingtoneV2.Starting" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/Black</item>
-        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_app_icon</item>
+        <item name="windowSplashScreenIconBackgroundColor">@color/Black</item>
         <item name="windowSplashScreenAnimationDuration">0</item>
         
         <item name="postSplashScreenTheme">@style/Theme.RingtoneV2</item>
