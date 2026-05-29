@@ -1,6 +1,5 @@
-package com.custom.ringtone.music.sounds.ui.audioPreview
+package com.custom.ringtone.music.sounds.ui.ringtone_preview
 
-import android.content.ContentValues
 import android.content.ContentUris
 import android.content.Context
 import android.media.RingtoneManager
@@ -9,7 +8,6 @@ import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
 import android.provider.Settings
-import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.custom.ringtone.music.sounds.data.local.entity.DownloadedRingtoneEntity
@@ -29,10 +27,11 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
-import java.io.FileInputStream
 import javax.inject.Inject
 import androidx.core.net.toUri
 import com.custom.ringtone.music.sounds.R
+import com.custom.ringtone.music.sounds.util.RingtoneType
+import com.custom.ringtone.music.sounds.util.SystemRingtoneHelper
 
 
 @HiltViewModel
@@ -298,48 +297,15 @@ class RingtoneAudioPreviewScreenViewModel @Inject constructor(
     fun setAsSystemSound(context: Context, type: RingtoneType, onSuccess: () -> Unit) {
         val currentState = _uiState.value
         if (currentState !is RingtoneAudioPreviewState.Success) return
-        val appContext = context.applicationContext
-        viewModelScope.launch(Dispatchers.IO) {
-            try {
-                val path = currentState.data.audioPath
-                if (path.isEmpty() || path.startsWith("http")) return@launch
 
-                val internalFile = if (path.startsWith("file://")) {
-                    File(path.toUri().path ?: return@launch)
-                } else {
-                    File(path)
-                }
-                if (!internalFile.exists()) return@launch
-
-                val resolver = appContext.contentResolver
-                val audioUri = MediaStore.Audio.Media.EXTERNAL_CONTENT_URI
-
-                val values = ContentValues().apply {
-                    put(MediaStore.MediaColumns.DISPLAY_NAME, internalFile.name)
-                    put(MediaStore.MediaColumns.TITLE, currentState.data.title)
-                    put(MediaStore.MediaColumns.MIME_TYPE, "audio/mpeg")
-                    val folder = when (type) {
-                        RingtoneType.ALARM -> Environment.DIRECTORY_ALARMS
-                        RingtoneType.NOTIFICATION -> Environment.DIRECTORY_NOTIFICATIONS
-                        else -> Environment.DIRECTORY_RINGTONES
-                    }
-                    put(MediaStore.MediaColumns.RELATIVE_PATH, folder)
-                    put(MediaStore.Audio.Media.IS_RINGTONE, type == RingtoneType.RINGTONE)
-                    put(MediaStore.Audio.Media.IS_NOTIFICATION, type == RingtoneType.NOTIFICATION)
-                    put(MediaStore.Audio.Media.IS_ALARM, type == RingtoneType.ALARM)
-                }
-
-                val newUri = resolver.insert(audioUri, values)
-                if (newUri != null) {
-                    resolver.openOutputStream(newUri)?.use { output ->
-                        FileInputStream(internalFile).use { input -> input.copyTo(output) }
-                    }
-                    RingtoneManager.setActualDefaultRingtoneUri(appContext, type.value, newUri)
-                    withContext(Dispatchers.Main) { onSuccess() }
-                }
-            } catch (e: Exception) {
-                e.printStackTrace()
-            }
+        viewModelScope.launch {
+            val success = SystemRingtoneHelper.setAsSystemSound(
+                context = context,
+                audioPath = currentState.data.audioPath,
+                title = currentState.data.title,
+                type = type,
+            )
+            if (success) onSuccess()
         }
     }
 }

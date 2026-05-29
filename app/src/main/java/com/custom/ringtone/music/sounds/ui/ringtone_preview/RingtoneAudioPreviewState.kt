@@ -1,4 +1,4 @@
-package com.custom.ringtone.music.sounds.ui.audioPreview
+package com.custom.ringtone.music.sounds.ui.ringtone_preview
 
 import com.custom.ringtone.music.sounds.domain.RingtoneAudioPreview
 

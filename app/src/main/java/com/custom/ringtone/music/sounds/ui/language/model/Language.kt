@@ -1,4 +1,4 @@
-package com.custom.ringtone.music.sounds.ui.settings
+package com.custom.ringtone.music.sounds.ui.language.model
 
 import androidx.annotation.DrawableRes
 
@@ -6,5 +6,5 @@ data class Language(
     val code: String,
     val name: String,
     val nativeName: String,
-    @DrawableRes val flagRes: Int
+    @param:DrawableRes val flagRes: Int
 )

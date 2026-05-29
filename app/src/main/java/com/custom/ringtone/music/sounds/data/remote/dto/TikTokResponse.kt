@@ -2,31 +2,6 @@ package com.custom.ringtone.music.sounds.data.remote.dto
 
 import com.google.gson.annotations.SerializedName
 
-/**
- * Response wrapper trả về từ API:
- *   GET https://api-project2.h5cdn.com/api/ringtone/tiktok?url=<link>
- *
- * JSON mẫu:
- * {
- *   "status": true,
- *   "data": {
- *     "code": 0,
- *     "msg": "success",
- *     "processed_time": 0.29,
- *     "data": {
- *       "id": "...",
- *       "title": "...",
- *       "music": "https://.../audio.mp3",
- *       "play": "...",
- *       "music_info": { ... },
- *       "author": { ... },
- *       ...
- *     }
- *   }
- * }
- *
- * URL audio = response.data.data.music
- */
 data class TikTokResponse(
     @SerializedName("status") val status: Boolean? = null,
     @SerializedName("data") val data: TikTokWrapper? = null

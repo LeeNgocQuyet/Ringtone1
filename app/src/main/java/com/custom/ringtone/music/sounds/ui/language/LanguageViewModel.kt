@@ -1,8 +1,9 @@
-package com.custom.ringtone.music.sounds.ui.settings
+package com.custom.ringtone.music.sounds.ui.language
 
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.custom.ringtone.music.sounds.ui.language.model.Language
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.SharingStarted

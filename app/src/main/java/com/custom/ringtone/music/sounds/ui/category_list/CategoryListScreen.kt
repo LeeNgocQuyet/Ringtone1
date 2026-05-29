@@ -1,4 +1,4 @@
-package com.custom.ringtone.music.sounds.ui.categorylist
+package com.custom.ringtone.music.sounds.ui.category_list
 
 import com.custom.ringtone.music.sounds.ui.theme.*
 
@@ -29,7 +29,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -45,13 +44,10 @@ import com.custom.ringtone.music.sounds.ui.theme.AppTypography
 @Composable
 @OptIn(ExperimentalMaterial3Api::class)
 fun CategoryListScreen(
+    viewModel: CategoryListScreenViewModel = viewModel(),
     onOpenPlayer: (String) -> Unit,
     onBack: () -> Unit,
-    categoryId: String,
-    categoryName: String
-){
-    val viewModel: CategoryListScreenViewModel = viewModel()
-    val uiState by viewModel.uiState.collectAsState()
+) {
     val favoriteIds by viewModel.favoriteIds.collectAsState()
     val listState = rememberLazyListState()
     val pagingItems = viewModel.ringtones.collectAsLazyPagingItems()
@@ -59,57 +55,38 @@ fun CategoryListScreen(
     val context = LocalContext.current
     val currentPlayingId by viewModel.currentPlayingId.collectAsState()
     val isPlaying by viewModel.isPlaying.collectAsState()
+
     val player = remember {
         ExoPlayer.Builder(context).build()
     }
-    DisposableEffect(Unit) {
-        onDispose {
-            player.release()
-        }
-    }
+
     DisposableEffect(player) {
-
         val listener = object : Player.Listener {
-
             override fun onPlaybackStateChanged(playbackState: Int) {
-
                 if (playbackState == Player.STATE_ENDED) {
-
                     viewModel.onPlaybackCompleted()
                 }
             }
         }
-
         player.addListener(listener)
-
         onDispose {
             player.removeListener(listener)
             player.release()
         }
     }
-    LaunchedEffect(currentPlayingId, isPlaying) {
 
+    LaunchedEffect(currentPlayingId, isPlaying) {
         val ringtone = pagingItems.itemSnapshotList.items
             .find { it.id == currentPlayingId }
-
         val url = ringtone?.audioPath ?: return@LaunchedEffect
 
         if (isPlaying) {
-
-            player.setMediaItem(
-                MediaItem.fromUri(url)
-            )
-
+            player.setMediaItem(MediaItem.fromUri(url))
             player.prepare()
             player.play()
-
         } else {
-
             player.pause()
         }
-    }
-    LaunchedEffect(categoryId) {
-        viewModel.initCategory(categoryId.toInt(),categoryName)
     }
 
     Scaffold(
@@ -118,9 +95,7 @@ fun CategoryListScreen(
                 title = {
                     Text(
                         text = viewModel.categoryName,
-                        style = AppTypography.titleMedium.copy(
-                            fontSize = 18.sp
-                        ),
+                        style = AppTypography.titleMedium.copy(fontSize = 18.sp),
                         color = ContentDefault
                     )
                 },
@@ -140,32 +115,25 @@ fun CategoryListScreen(
                 .padding(padding)
                 .background(Black)
         ) {
-            when (val state = uiState) {
-                CategoryState.Idle -> {}
-                CategoryState.Loading -> {
-                    LinearProgressIndicator(
-                        modifier = Modifier.fillMaxWidth()
-                    )
+
+            when (val refreshState = pagingItems.loadState.refresh) {
+                is LoadState.Loading -> {
+                    LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
                 }
 
-                is CategoryState.Error -> {
+                is LoadState.Error -> {
                     Box(
                         modifier = Modifier.fillMaxSize(),
                         contentAlignment = Alignment.Center
                     ) {
-                        val displayMessage = when (val msg = state.message) {
-                            is Int -> stringResource(id = msg)
-                            is String -> msg
-                            else -> msg.toString()
-                        }
                         Text(
-                            text = displayMessage,
+                            text = refreshState.error.message ?: "Đã có lỗi xảy ra",
                             color = Color.White
                         )
                     }
                 }
 
-                is CategoryState.Success -> {
+                is LoadState.NotLoading -> {
                     LazyColumn(
                         state = listState,
                         modifier = Modifier
@@ -178,36 +146,31 @@ fun CategoryListScreen(
 
                         items(
                             count = pagingItems.itemCount,
-                            key = { index ->
-                                pagingItems[index]?.id ?: index
-                            }
+                            key = { index -> pagingItems[index]?.id ?: index }
                         ) { index ->
                             val ringtone = pagingItems[index] ?: return@items
                             val isFavorite = ringtone.id in favoriteIds
 
                             RingtoneItemRow(
                                 ringtone = ringtone,
-                                onPlayClick = {
-                                    viewModel.togglePlaying(
-                                        ringtone.id
-                                    )
-                                },
-                                isPlaying =
-                                    currentPlayingId == ringtone.id
-                                            && isPlaying,
-                                onSetClick = {
-                                    onOpenPlayer(ringtone.id)
-                                },
-                                onFavorite = {
-                                    viewModel.toggleFavorite(
-                                        ringtone)
-                                },
+                                onPlayClick = { viewModel.togglePlaying(ringtone.id) },
+                                isPlaying = currentPlayingId == ringtone.id && isPlaying,
+                                onSetClick = { onOpenPlayer(ringtone.id) },
+                                onFavorite = { viewModel.toggleFavorite(ringtone) },
                                 isFavorite = isFavorite
                             )
                         }
+
                         if (pagingItems.loadState.append is LoadState.Loading) {
                             item {
-                                CircularProgressIndicator()
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(16.dp),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    CircularProgressIndicator()
+                                }
                             }
                         }
                     }

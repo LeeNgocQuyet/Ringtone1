@@ -1,4 +1,4 @@
-package com.custom.ringtone.music.sounds.ui.categorylist
+package com.custom.ringtone.music.sounds.ui.category_list
 
 import com.custom.ringtone.music.sounds.domain.Category
 

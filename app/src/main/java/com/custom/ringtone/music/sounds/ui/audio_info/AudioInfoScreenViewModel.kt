@@ -1,4 +1,4 @@
-package com.custom.ringtone.music.sounds.ui.audioInfo
+package com.custom.ringtone.music.sounds.ui.audio_info
 
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.State

@@ -7,46 +7,42 @@ import com.custom.ringtone.music.sounds.domain.Ringtone
 
 class RingtonePagingSource(
     private val api: ApiService,
-    private val categoryId: Int?
+    private val query: String? = null,
+    private val categoryId: String? = null
 ) : PagingSource<Int, Ringtone>() {
 
-    override fun getRefreshKey(state: PagingState<Int, Ringtone>): Int? {
-        return state.anchorPosition?.let { anchorPosition ->
-            val anchorPage = state.closestPageToPosition(anchorPosition)
-            anchorPage?.prevKey?.plus(1) ?: anchorPage?.nextKey?.minus(1)
+    override fun getRefreshKey(state: PagingState<Int, Ringtone>): Int? =
+        state.anchorPosition?.let { anchor ->
+            state.closestPageToPosition(anchor)?.run {
+                prevKey?.plus(1) ?: nextKey?.minus(1)
+            }
         }
-    }
 
-    override suspend fun load(
-        params: LoadParams<Int>
-    ): LoadResult<Int, Ringtone> {
+    override suspend fun load(params: LoadParams<Int>): LoadResult<Int, Ringtone> {
+        if (query != null && query.isBlank()) {
+            return LoadResult.Page(data = emptyList(), prevKey = null, nextKey = null)
+        }
+
+        val page = params.key ?: 1
 
         return try {
-
-            val page = params.key ?: 1
-
             val response = api.getRingtones(
                 page = page,
                 limit = params.loadSize,
-                categoryIds = categoryId?.toString()
+                search = query,
+                categoryIds = categoryId
             )
 
             if (!response.status) {
-                return LoadResult.Error(
-                    Throwable("API error: status=false")
-                )
+                return LoadResult.Error(Throwable("API error"))
             }
 
-            val data = response.data
-
             LoadResult.Page(
-                data = data,
+                data = response.data,
                 prevKey = if (page == 1) null else page - 1,
-                nextKey = if (data.isEmpty()) null else page + 1
+                nextKey = if (response.data.isEmpty()) null else page + 1
             )
-
         } catch (e: Exception) {
-
             LoadResult.Error(e)
         }
     }

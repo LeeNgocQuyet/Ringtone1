@@ -27,6 +27,8 @@ import com.custom.ringtone.music.sounds.util.openTermsOfUse
 import com.custom.ringtone.music.sounds.util.shareApp
 import com.custom.ringtone.music.sounds.components.BackNavigationIconButton
 import com.custom.ringtone.music.sounds.components.RatingUsDialog
+import com.custom.ringtone.music.sounds.ui.language.LanguageManager
+import com.custom.ringtone.music.sounds.ui.language.LanguageViewModel
 import com.custom.ringtone.music.sounds.ui.theme.AppTypography
 import com.custom.ringtone.music.sounds.ui.theme.ContentDefault
 

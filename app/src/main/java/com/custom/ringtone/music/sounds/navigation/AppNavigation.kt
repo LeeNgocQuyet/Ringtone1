@@ -12,8 +12,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
+import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.custom.ringtone.music.sounds.navigation.Routes.SplashRoute
 import com.custom.ringtone.music.sounds.navigation.Routes.OnboardingRoute
@@ -21,17 +24,18 @@ import com.custom.ringtone.music.sounds.navigation.Routes.MainRoute
 import com.custom.ringtone.music.sounds.navigation.Routes.AudioInfoRoute
 import com.custom.ringtone.music.sounds.navigation.Routes.AudioDownloadRoute
 import com.custom.ringtone.music.sounds.data.remote.dto.TikTokData
-import com.custom.ringtone.music.sounds.ui.audioInfo.AudioErrorScreen
-import com.custom.ringtone.music.sounds.ui.audioInfo.AudioDownloadScreen
-import com.custom.ringtone.music.sounds.ui.audioInfo.AudioInfoScreen
-import com.custom.ringtone.music.sounds.ui.audioPreview.DownloadAudioPreviewScreen
-import com.custom.ringtone.music.sounds.ui.audioPreview.RingtoneAudioPreviewScreen
-import com.custom.ringtone.music.sounds.ui.categorylist.CategoryListScreen
+import com.custom.ringtone.music.sounds.ui.audio_info.AudioErrorScreen
+import com.custom.ringtone.music.sounds.ui.audio_info.AudioDownloadScreen
+import com.custom.ringtone.music.sounds.ui.audio_info.AudioInfoScreen
+import com.custom.ringtone.music.sounds.ui.audio_preview.DownloadAudioPreviewScreen
+import com.custom.ringtone.music.sounds.ui.ringtone_preview.RingtoneAudioPreviewScreen
+import com.custom.ringtone.music.sounds.ui.category_list.CategoryListScreen
+import com.custom.ringtone.music.sounds.ui.category_list.CategoryListScreenViewModel
 import com.custom.ringtone.music.sounds.ui.main.MainScreen
 import com.google.gson.Gson
 import com.custom.ringtone.music.sounds.ui.onboarding.OnboardingScreen
 import com.custom.ringtone.music.sounds.ui.search.SearchScreen
-import com.custom.ringtone.music.sounds.ui.settings.LanguageScreen
+import com.custom.ringtone.music.sounds.ui.language.LanguageScreen
 import com.custom.ringtone.music.sounds.ui.settings.SettingsScreen
 import com.custom.ringtone.music.sounds.ui.splash.SplashScreen
 
@@ -49,6 +53,10 @@ fun AppNavigation() {
         NavDisplay(
             modifier = Modifier.fillMaxSize(),
             backStack = backStack,
+            entryDecorators = listOf(
+                rememberSaveableStateHolderNavEntryDecorator(),
+                rememberViewModelStoreNavEntryDecorator()
+            ),
             onBack = { backStack.removeLastOrNull() },
             transitionSpec = {
                 slideInHorizontally(
@@ -78,126 +86,147 @@ fun AppNavigation() {
                 )
             },
             entryProvider = entryProvider {
-            entry<SplashRoute> {
-                SplashScreen(
-                    onOnboarding = {
-                        backStack.clear()
-                        backStack.add(OnboardingRoute)
-                    },
-                    onMain = {
-                        backStack.clear()
-                        backStack.add(MainRoute)
-                    },
-                )
-            }
-            entry<OnboardingRoute> {
-                OnboardingScreen(
-                    onDone = {
-                        backStack.clear()
-                        backStack.add(MainRoute)
-                    },
-                )
-            }
-
-            entry<MainRoute> {
-                MainScreen(
-                    onOpenPlayer = { id -> backStack.add(Routes.RingtoneAudioPreviewRoute(id)) ; Log.d("AppNavigation", "RingtoneAudioPreviewRoute onOpenPlayer: $id")},
-                    onOpenDownload = {id -> backStack.add(Routes.AudioPreviewRoute(id)) ; Log.d("AppNavigation", "AudioPreviewRoute onOpenDownload: $id")},
-                    onOpenCategory = {id, name -> backStack.add(Routes.CategoryListRoute(id,name)) ; Log.d("AppNavigation", "CategoryListRoute onOpenCategory: $id")},
-                    onOpenSearch = { backStack.add(Routes.SearchRoute) },
-                    onOpenSetting = { backStack.add(Routes.SettingRoute)},
-                    onOpenAudioInfo = { data ->
-                        backStack.add(AudioInfoRoute(Gson().toJson(data)))
-                    },
-                    onOpenErrorInfo = { backStack.add(Routes.AudioErrorRoute) }
-                )
-            }
-
-            entry<Routes.SearchRoute> {
-                SearchScreen(
-                    onBack = { backStack.removeLastOrNull() },
-                    onOpenPlayer = { backStack.add(Routes.RingtoneAudioPreviewRoute(it)) }
-                )
-            }
-
-            entry<Routes.SettingRoute> {
-                SettingsScreen(
-                    onBack = { backStack.removeLastOrNull() },
-                    onOpenLanguage = { backStack.add(Routes.LanguageRoute) }
-                )
-            }
-
-            entry<Routes.LanguageRoute> {
-                LanguageScreen(
-                    onBack = { backStack.removeLastOrNull() }
-                )
-            }
-
-            entry<AudioInfoRoute> { route ->
-
-                val gson = remember { Gson() }
-                val data = remember(route.tikTokDataJson) {
-                    gson.fromJson(route.tikTokDataJson, TikTokData::class.java)
+                entry<SplashRoute> {
+                    SplashScreen(
+                        onOnboarding = {
+                            backStack.clear()
+                            backStack.add(OnboardingRoute)
+                        },
+                        onMain = {
+                            backStack.clear()
+                            backStack.add(MainRoute)
+                        },
+                    )
                 }
-                AudioInfoScreen(
-                    data = data,
-                    onBack = { backStack.removeLastOrNull() },
-                    onStartDownload = {
-                        backStack.add(AudioDownloadRoute(Gson().toJson(it)))
-                    },
-                )
-            }
-            entry<AudioDownloadRoute> { route ->
-                val gson = remember { Gson() }
-                val downloadData = remember(route.tikTokDataJson) {
-                    gson.fromJson(route.tikTokDataJson, TikTokData::class.java)
+                entry<OnboardingRoute> {
+                    OnboardingScreen(
+                        onDone = {
+                            backStack.clear()
+                            backStack.add(MainRoute)
+                        },
+                    )
                 }
-                val ringtoneId = downloadData.id
-                AudioDownloadScreen(
-                    data = downloadData,
-                    onContinue = { ringtoneId?.let {
-                        backStack.add(
-                            Routes.AudioPreviewRoute(it)
+
+                entry<MainRoute> {
+                    MainScreen(
+                        onOpenPlayer = { id ->
+                            backStack.add(Routes.RingtoneAudioPreviewRoute(id)); Log.d(
+                            "AppNavigation",
+                            "RingtoneAudioPreviewRoute onOpenPlayer: $id"
                         )
-                    } },
-                    onBack = { backStack.removeLastOrNull() },
-                )
-            }
-            entry<Routes.AudioErrorRoute> {
-                AudioErrorScreen(
-                    onBack = { backStack.removeLastOrNull() }
-                )
-            }
-            entry<Routes.AudioPreviewRoute> {
-                route ->
-                DownloadAudioPreviewScreen(
-                    ringtoneId = route.ringtoneId,
-                    onBack = {
-                    while (backStack.size > 1) {
-                        backStack.removeLastOrNull() }
+                        },
+                        onOpenDownload = { id ->
+                            backStack.add(Routes.AudioPreviewRoute(id)); Log.d(
+                            "AppNavigation",
+                            "AudioPreviewRoute onOpenDownload: $id"
+                        )
+                        },
+                        onOpenCategory = { id, name ->
+                            backStack.add(
+                                Routes.CategoryListRoute(
+                                    id,
+                                    name
+                                )
+                            ); Log.d("AppNavigation", "CategoryListRoute onOpenCategory: $id")
+                        },
+                        onOpenSearch = { backStack.add(Routes.SearchRoute) },
+                        onOpenSetting = { backStack.add(Routes.SettingRoute) },
+                        onOpenAudioInfo = { data ->
+                            backStack.add(AudioInfoRoute(Gson().toJson(data)))
+                        },
+                        onOpenErrorInfo = { backStack.add(Routes.AudioErrorRoute) }
+                    )
+                }
+
+                entry<Routes.SearchRoute> {
+                    SearchScreen(
+                        onBack = { backStack.removeLastOrNull() },
+                        onOpenPlayer = { backStack.add(Routes.RingtoneAudioPreviewRoute(it)) }
+                    )
+                }
+
+                entry<Routes.SettingRoute> {
+                    SettingsScreen(
+                        onBack = { backStack.removeLastOrNull() },
+                        onOpenLanguage = { backStack.add(Routes.LanguageRoute) }
+                    )
+                }
+
+                entry<Routes.LanguageRoute> {
+                    LanguageScreen(
+                        onBack = { backStack.removeLastOrNull() }
+                    )
+                }
+
+                entry<AudioInfoRoute> { route ->
+
+                    val gson = remember { Gson() }
+                    val data = remember(route.tikTokDataJson) {
+                        gson.fromJson(route.tikTokDataJson, TikTokData::class.java)
                     }
-                )
-            }
-            entry<Routes.RingtoneAudioPreviewRoute> {
-                route ->
-                RingtoneAudioPreviewScreen(
-                    ringtoneId = route.ringtoneId,
-                    onBack = { backStack.removeLastOrNull()
-                    },
-                    onDeleted = {
-                        backStack.removeLastOrNull()
+                    AudioInfoScreen(
+                        data = data,
+                        onBack = { backStack.removeLastOrNull() },
+                        onStartDownload = {
+                            backStack.add(AudioDownloadRoute(Gson().toJson(it)))
+                        },
+                    )
+                }
+                entry<AudioDownloadRoute> { route ->
+                    val gson = remember { Gson() }
+                    val downloadData = remember(route.tikTokDataJson) {
+                        gson.fromJson(route.tikTokDataJson, TikTokData::class.java)
                     }
-                )
-            }
-            entry<Routes.CategoryListRoute>{
-                route ->
-                CategoryListScreen(
-                    categoryId = route.categoryId,
-                    categoryName = route.categoryName,
-                    onBack = { backStack.removeLastOrNull() },
-                    onOpenPlayer = { backStack.add(Routes.RingtoneAudioPreviewRoute(it)) },
-                )
-            }
+                    val ringtoneId = downloadData.id
+                    AudioDownloadScreen(
+                        data = downloadData,
+                        onContinue = {
+                            ringtoneId?.let {
+                                backStack.add(
+                                    Routes.AudioPreviewRoute(it)
+                                )
+                            }
+                        },
+                        onBack = { backStack.removeLastOrNull() },
+                    )
+                }
+                entry<Routes.AudioErrorRoute> {
+                    AudioErrorScreen(
+                        onBack = { backStack.removeLastOrNull() }
+                    )
+                }
+                entry<Routes.AudioPreviewRoute> { route ->
+                    DownloadAudioPreviewScreen(
+                        ringtoneId = route.ringtoneId,
+                        onBack = {
+                            while (backStack.size > 1) {
+                                backStack.removeLastOrNull()
+                            }
+                        }
+                    )
+                }
+                entry<Routes.RingtoneAudioPreviewRoute> { route ->
+                    RingtoneAudioPreviewScreen(
+                        ringtoneId = route.ringtoneId,
+                        onBack = {
+                            backStack.removeLastOrNull()
+                        },
+                        onDeleted = {
+                            backStack.removeLastOrNull()
+                        }
+                    )
+                }
+                entry<Routes.CategoryListRoute> { route ->
+                    val viewModel =
+                        hiltViewModel<CategoryListScreenViewModel, CategoryListScreenViewModel.Factory>(
+                            creationCallback = { factory -> factory.create(route) }
+                        )
+                    CategoryListScreen(
+                        viewModel = viewModel,
+                        onBack = { backStack.removeLastOrNull() },
+                        onOpenPlayer = { backStack.add(Routes.RingtoneAudioPreviewRoute(it)) },
+                    )
+                }
             },
         )
     }

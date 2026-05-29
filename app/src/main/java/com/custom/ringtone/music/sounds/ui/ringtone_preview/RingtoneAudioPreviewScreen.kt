@@ -1,4 +1,4 @@
-package com.custom.ringtone.music.sounds.ui.audioPreview
+package com.custom.ringtone.music.sounds.ui.ringtone_preview
 
 import com.custom.ringtone.music.sounds.ui.theme.*
 
@@ -26,6 +26,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.ProgressIndicatorDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -59,6 +60,7 @@ import com.custom.ringtone.music.sounds.components.DeleteRingtoneDialog
 import com.custom.ringtone.music.sounds.components.SetRingtoneSuccessDialog
 import com.custom.ringtone.music.sounds.ui.theme.AppTypography
 import androidx.core.net.toUri
+import com.custom.ringtone.music.sounds.util.RingtoneType
 import com.custom.ringtone.music.sounds.util.canWriteSettings
 import com.custom.ringtone.music.sounds.util.formatDurationMillisecond
 import com.custom.ringtone.music.sounds.util.requestWriteSettingsPermission
@@ -326,7 +328,7 @@ fun AudioPreviewContent(
             Spacer(Modifier.height(20.dp))
             Slider(
                 value = progress,
-                colors = androidx.compose.material3.SliderDefaults.colors(
+                colors = SliderDefaults.colors(
                     thumbColor = BackgroundBrand,
                     activeTrackColor = BackgroundBrand,
                     inactiveTrackColor = BackgroundNeutral

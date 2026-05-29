@@ -1,4 +1,4 @@
-package com.custom.ringtone.music.sounds.ui.settings
+package com.custom.ringtone.music.sounds.ui.language
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.custom.ringtone.music.sounds.R
 import com.custom.ringtone.music.sounds.components.BackNavigationIconButton
+import com.custom.ringtone.music.sounds.ui.language.model.Language
 import com.custom.ringtone.music.sounds.ui.theme.AppTypography
 import com.custom.ringtone.music.sounds.ui.theme.BackgroundSecondary
 import com.custom.ringtone.music.sounds.ui.theme.ContentDefault

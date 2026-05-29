@@ -1,4 +1,4 @@
-package com.custom.ringtone.music.sounds.ui.audioPreview
+package com.custom.ringtone.music.sounds.ui.audio_preview
 
 data class AudioPreviewUiState(
     val title: String = "",

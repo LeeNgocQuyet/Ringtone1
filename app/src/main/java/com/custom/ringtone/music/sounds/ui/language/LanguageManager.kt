@@ -1,4 +1,4 @@
-package com.custom.ringtone.music.sounds.ui.settings
+package com.custom.ringtone.music.sounds.ui.language
 
 import android.app.LocaleManager
 import android.content.Context
@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import java.util.Locale
 import com.custom.ringtone.music.sounds.R
+import com.custom.ringtone.music.sounds.ui.language.model.Language
 
 object LanguageManager {
 
