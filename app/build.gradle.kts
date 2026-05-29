@@ -10,15 +10,28 @@ plugins {
 }
 
 android {
-    namespace = "com.example.ringtonev2"
+    namespace = "com.custom.ringtone.music.sounds"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.example.ringtonev2"
+        applicationId = "com.custom.ringtone.music.sounds"
         minSdk = 24
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
+
+        buildConfigField("String", "STORE_NAME", "\"Ringtones: Music Tune & Sounds\"")
+        buildConfigField("String", "SUPPORT_EMAIL", "\"support@osteam.us\"")
+        buildConfigField(
+            "String",
+            "PRIVACY_POLICY_URL",
+            "\"https://sites.google.com/view/ringtones-policy/trang-chủ\""
+        )
+        buildConfigField(
+            "String",
+            "TERMS_URL",
+            "\"https://sites.google.com/view/ringtones-policy/trang-chủ\""
+        )
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
