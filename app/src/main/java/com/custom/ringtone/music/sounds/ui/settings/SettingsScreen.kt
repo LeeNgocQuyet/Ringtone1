@@ -136,9 +136,13 @@ fun SettingsScreen(
     if (showRatingDialog) {
         RatingUsDialog(
             onDismiss = { showRatingDialog = false },
-            onRate = {
+            onRate = { rating ->
                 showRatingDialog = false
-                openPlayStoreListing(context)
+                if (rating >= 4) {
+                    openPlayStoreListing(context)
+                } else {
+                    openFeedbackEmail(context)
+                }
             }
         )
     }
