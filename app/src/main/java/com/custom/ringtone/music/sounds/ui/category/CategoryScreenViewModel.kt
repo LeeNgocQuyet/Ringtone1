@@ -22,6 +22,7 @@ class CategoryScreenViewModel @Inject constructor(
     init {
         loadCategories()
     }
+
     fun resetCategoryState() {
         _categoryState.value = CategoryState.Idle
     }

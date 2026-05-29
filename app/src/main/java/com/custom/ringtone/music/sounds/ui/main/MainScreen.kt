@@ -19,8 +19,10 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -32,29 +34,24 @@ import com.custom.ringtone.music.sounds.ui.download.DownloadScreen
 import com.custom.ringtone.music.sounds.data.remote.dto.TikTokData
 import com.custom.ringtone.music.sounds.R
 import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.remember
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.window.Dialog
-import android.provider.Settings
 import androidx.compose.foundation.background
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
-import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.window.Dialog
+import android.provider.Settings
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -67,7 +64,7 @@ import com.custom.ringtone.music.sounds.ui.theme.AppTypography
 import kotlinx.coroutines.launch
 
 
-@OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MainScreen(
     onOpenPlayer: (String) -> Unit,
@@ -82,11 +79,9 @@ fun MainScreen(
     var showPermissionDialog by remember { mutableStateOf(false) }
     val settingsManager = remember { DataStoreManager(context) }
     val cardShownCount by settingsManager.notificationCardCountFlow.collectAsState(initial = -1)
-    val scope = rememberCoroutineScope()
     var hasHandledThisState by remember { mutableStateOf(false) }
-    val tabs = MainTab.entries
-    val pagerState = rememberPagerState(pageCount = { tabs.size })
-    val currentTab = tabs[pagerState.currentPage.coerceIn(tabs.indices)]
+    var selectedTab by remember { mutableStateOf(MainTab.Home) }
+    val scope = rememberCoroutineScope()
     val activity = context as? Activity
     val permissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -136,7 +131,6 @@ fun MainScreen(
 
     if (showPermissionDialog) {
         Dialog(onDismissRequest = {
-
             showPermissionDialog = false
             scope.launch {
                 settingsManager.incrementNotificationCardCount()
@@ -166,7 +160,7 @@ fun MainScreen(
                     .height(56.dp)
             )
             MainTopBar(
-                isSearchIcon = (currentTab != MainTab.Home),
+                isSearchIcon = (selectedTab != MainTab.Home),
                 title = stringResource(id = R.string.app_name),
                 onSearchClick = onOpenSearch,
                 onSettingsClick = onOpenSetting
@@ -178,15 +172,10 @@ fun MainScreen(
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp))
             ) {
-
-                tabs.forEach { entry ->
+                MainTab.entries.forEach { entry ->
                     NavigationBarItem(
-                        selected = currentTab == entry,
-                        onClick = {
-                            scope.launch {
-                                pagerState.animateScrollToPage(entry.ordinal)
-                            }
-                        },
+                        selected = selectedTab == entry,
+                        onClick = { selectedTab = entry },
                         icon = {
                             Icon(
                                 painter = painterResource(id = entry.icon),
@@ -200,7 +189,7 @@ fun MainScreen(
                                     fontSize = 12.sp,
                                     fontWeight = FontWeight.W600
                                 ),
-                                color = if (currentTab == entry)
+                                color = if (selectedTab == entry)
                                     TextBarSelected
                                 else
                                     TextBarDefault
@@ -224,37 +213,24 @@ fun MainScreen(
                 .fillMaxSize()
                 .padding(padding)
         ) {
-            HorizontalPager(
-                state = pagerState,
-                modifier = Modifier.fillMaxSize()
-            ) { page ->
-                when (tabs[page]) {
-                    MainTab.Home -> HomeScreen(
-                        onOpenPlayer = onOpenPlayer,
-                        onOpenCategory = onOpenCategory
-                    )
+            when (selectedTab) {
+                MainTab.Home -> HomeScreen(
+                    onOpenPlayer = onOpenPlayer,
+                    onOpenCategory = onOpenCategory
+                )
 
-                    MainTab.Download -> DownloadScreen(
-                        onOpenDownload = onOpenDownload,
-                        onOpenAudioInfo = onOpenAudioInfo,
-                        onOpenErrorScreen = onOpenErrorInfo
-                    )
+                MainTab.Download -> DownloadScreen(
+                    onOpenDownload = onOpenDownload,
+                    onOpenAudioInfo = onOpenAudioInfo,
+                    onOpenErrorScreen = onOpenErrorInfo
+                )
 
-                    MainTab.Category -> CategoryScreen(onOpenCategory = onOpenCategory)
-                    MainTab.Playlist -> PlaylistScreen(
-                        onOpenPlayer = onOpenPlayer,
-                        onOpenDownloadScreen = {
-                            scope.launch {
-                                pagerState.animateScrollToPage(MainTab.Download.ordinal)
-                            }
-                        },
-                        onOpenCategoryScreen = {
-                            scope.launch {
-                                pagerState.animateScrollToPage(MainTab.Category.ordinal)
-                            }
-                        }
-                    )
-                }
+                MainTab.Category -> CategoryScreen(onOpenCategory = onOpenCategory)
+                MainTab.Playlist -> PlaylistScreen(
+                    onOpenPlayer = onOpenPlayer,
+                    onOpenDownloadScreen = { selectedTab = MainTab.Download },
+                    onOpenCategoryScreen = { selectedTab = MainTab.Category }
+                )
             }
         }
     }

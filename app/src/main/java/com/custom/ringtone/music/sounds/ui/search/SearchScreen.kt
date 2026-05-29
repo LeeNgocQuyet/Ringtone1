@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -58,10 +59,12 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.paging.LoadState
+import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
 import com.custom.ringtone.music.sounds.R
 import com.custom.ringtone.music.sounds.components.BackNavigationIconButton
 import com.custom.ringtone.music.sounds.components.RingtoneItemRow
+import com.custom.ringtone.music.sounds.domain.Ringtone
 import com.custom.ringtone.music.sounds.ui.theme.AppTypography
 
 @Composable
@@ -72,67 +75,46 @@ fun SearchScreen(
     val viewModel: SearchScreenViewModel = hiltViewModel()
     val state by viewModel.uiState.collectAsState()
     val favoriteIds by viewModel.favoriteIds.collectAsState()
-    val pagingItems = viewModel.ringtones.collectAsLazyPagingItems()
-    val suggestionItems = viewModel.suggestions.collectAsLazyPagingItems()
-    val noResult = state.submittedQuery.isNotBlank() &&
-            pagingItems.loadState.refresh is LoadState.NotLoading &&
-            pagingItems.itemCount == 0
-    val shouldShowSuggestions = state.submittedQuery.isBlank() || noResult
-    val visibleItems = if (shouldShowSuggestions) suggestionItems else pagingItems
-    val shouldShowSearchResults = state.submittedQuery.isNotBlank() && !noResult
-    val sectionItems = if (shouldShowSearchResults) suggestionItems else visibleItems
-
-    val context = LocalContext.current
     val currentPlayingId by viewModel.currentPlayingId.collectAsState()
     val isPlaying by viewModel.isPlaying.collectAsState()
 
-    val player = remember {
-        ExoPlayer.Builder(context).build()
-    }
+    val searchItems = viewModel.ringtones.collectAsLazyPagingItems()
+    val suggestionItems = viewModel.suggestions.collectAsLazyPagingItems()
 
-    DisposableEffect(Unit) {
-        onDispose {
-            player.release()
-        }
-    }
+    val hasSubmittedQuery = state.submittedQuery.isNotBlank()
+    val searchIsEmpty = hasSubmittedQuery &&
+            searchItems.loadState.refresh is LoadState.NotLoading &&
+            searchItems.itemCount == 0
+
+    val showSearchResults = hasSubmittedQuery && !searchIsEmpty
+    val activeItems = if (showSearchResults) searchItems else suggestionItems
+
+    val context = LocalContext.current
+    val player = remember { ExoPlayer.Builder(context).build() }
+
     DisposableEffect(player) {
-
         val listener = object : Player.Listener {
-
             override fun onPlaybackStateChanged(playbackState: Int) {
-
-                if (playbackState == Player.STATE_ENDED) {
-
-                    viewModel.onPlaybackCompleted()
-                }
+                if (playbackState == Player.STATE_ENDED) viewModel.onPlaybackCompleted()
             }
         }
-
         player.addListener(listener)
-
         onDispose {
             player.removeListener(listener)
             player.release()
         }
     }
+
     LaunchedEffect(currentPlayingId, isPlaying) {
-
-        val ringtone = visibleItems.itemSnapshotList.items
+        val url = activeItems.itemSnapshotList.items
             .find { it.id == currentPlayingId }
-
-        val url = ringtone?.audioPath ?: return@LaunchedEffect
+            ?.audioPath ?: return@LaunchedEffect
 
         if (isPlaying) {
-
-            player.setMediaItem(
-                MediaItem.fromUri(url)
-            )
-
+            player.setMediaItem(MediaItem.fromUri(url))
             player.prepare()
             player.play()
-
         } else {
-
             player.pause()
         }
     }
@@ -164,89 +146,28 @@ fun SearchScreen(
                     )
                 }
             }
-            if (noResult) {
-                item {
-                    NoResultSearch()
-                }
+
+            if (searchIsEmpty) {
+                item { NoResultSearch() }
             }
 
-            if (shouldShowSearchResults) {
-                if (pagingItems.loadState.refresh is LoadState.Loading) {
-                    item {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(120.dp),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            CircularProgressIndicator(color = BackgroundBrand)
-                        }
-                    }
-                } else if (pagingItems.loadState.refresh is LoadState.Error) {
-                    val error = pagingItems.loadState.refresh as LoadState.Error
-                    item {
-                        Text(
-                            text = error.error.message ?: stringResource(R.string.unknown_error),
-                            modifier = Modifier.padding(top = 24.dp),
-                            style = AppTypography.bodyMedium.copy(color = ContentError)
-                        )
-                    }
-                } else if (pagingItems.itemCount == 0) {
-                    item {
-                        Text(
-                            text = stringResource(R.string.no_ringtones_found),
-                            modifier = Modifier.padding(top = 24.dp),
-                            style = AppTypography.bodyMedium.copy(color = ContentSubtlest)
-                        )
-                    }
-                } else {
-                    items(
-                        count = pagingItems.itemCount,
-                        key = { index -> "search-${pagingItems[index]?.id ?: index}" }
-                    ) { index ->
-                        val ringtone = pagingItems[index] ?: return@items
-                        val isFavorite = ringtone.id in favoriteIds
-                        RingtoneItemRow(
-                            ringtone = ringtone,
-                            isPlaying = isPlaying && currentPlayingId == ringtone.id,
-                            onPlayClick = {
-                                viewModel.togglePlaying(
-                                    ringtone.id
-                                )
-                            },
-                            onSetClick = {
-                                onOpenPlayer(ringtone.id)
-                            },
-                            onFavorite = {
-                                viewModel.toggleFavorite(ringtone)
-                            },
-                            isFavorite = isFavorite
-                        )
-                    }
-
-                    if (pagingItems.loadState.append is LoadState.Loading) {
-                        item {
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .height(64.dp),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                CircularProgressIndicator(
-                                    modifier = Modifier.size(28.dp),
-                                    color = BackgroundBrand
-                                )
-                            }
-                        }
-                    }
-                }
+            if (showSearchResults) {
+                pagingSection(
+                    items = searchItems,
+                    keyPrefix = "search",
+                    favoriteIds = favoriteIds,
+                    currentPlayingId = currentPlayingId,
+                    isPlaying = isPlaying,
+                    onPlayClick = viewModel::togglePlaying,
+                    onSetClick = onOpenPlayer,
+                    onFavorite = viewModel::toggleFavorite
+                )
             }
 
             item {
                 Spacer(modifier = Modifier.height(if (state.query.isBlank()) 18.dp else 4.dp))
                 Text(
-                    text = if (shouldShowSuggestions) stringResource(R.string.search_recommend)
-                    else stringResource(R.string.search_recommend),
+                    text = stringResource(R.string.search_recommend),
                     style = AppTypography.labelLarge.copy(
                         fontSize = 16.sp,
                         fontWeight = FontWeight.W700,
@@ -256,72 +177,82 @@ fun SearchScreen(
                 Spacer(modifier = Modifier.height(10.dp))
             }
 
-            if (sectionItems.loadState.refresh is LoadState.Loading) {
-                item {
+            pagingSection(
+                items = suggestionItems,
+                keyPrefix = "suggestion",
+                favoriteIds = favoriteIds,
+                currentPlayingId = currentPlayingId,
+                isPlaying = isPlaying,
+                onPlayClick = viewModel::togglePlaying,
+                onSetClick = onOpenPlayer,
+                onFavorite = viewModel::toggleFavorite
+            )
+        }
+    }
+}
+
+private fun LazyListScope.pagingSection(
+    items: LazyPagingItems<Ringtone>,
+    keyPrefix: String,
+    favoriteIds: Set<String>,
+    currentPlayingId: String?,
+    isPlaying: Boolean,
+    onPlayClick: (String) -> Unit,
+    onSetClick: (String) -> Unit,
+    onFavorite: (Ringtone) -> Unit,
+) {
+    when (val refresh = items.loadState.refresh) {
+        is LoadState.Loading -> {
+            item(key = "$keyPrefix-loading") {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(120.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    CircularProgressIndicator(color = BackgroundBrand)
+                }
+            }
+        }
+
+        is LoadState.Error -> {
+            item(key = "$keyPrefix-error") {
+                Text(
+                    text = refresh.error.message ?: stringResource(R.string.unknown_error),
+                    modifier = Modifier.padding(top = 24.dp),
+                    style = AppTypography.bodyMedium.copy(color = ContentError)
+                )
+            }
+        }
+
+        is LoadState.NotLoading -> {
+            items(
+                count = items.itemCount,
+                key = { index -> "$keyPrefix-${items[index]?.id ?: index}" }
+            ) { index ->
+                val ringtone = items[index] ?: return@items
+                RingtoneItemRow(
+                    ringtone = ringtone,
+                    isPlaying = isPlaying && currentPlayingId == ringtone.id,
+                    onPlayClick = { onPlayClick(ringtone.id) },
+                    onSetClick = { onSetClick(ringtone.id) },
+                    onFavorite = { onFavorite(ringtone) },
+                    isFavorite = ringtone.id in favoriteIds
+                )
+            }
+
+            if (items.loadState.append is LoadState.Loading) {
+                item(key = "$keyPrefix-append") {
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(120.dp),
+                            .height(64.dp),
                         contentAlignment = Alignment.Center
                     ) {
-                        CircularProgressIndicator(color = BackgroundBrand)
-                    }
-                }
-            } else if (sectionItems.loadState.refresh is LoadState.Error) {
-                val error = sectionItems.loadState.refresh as LoadState.Error
-                item {
-                    Text(
-                        text = error.error.message ?: stringResource(R.string.unknown_error),
-                        modifier = Modifier.padding(top = 24.dp),
-                        style = AppTypography.bodyMedium.copy(color = ContentError)
-                    )
-                }
-            } else if (sectionItems.itemCount == 0) {
-                item {
-                    Text(
-                        text = stringResource(R.string.no_ringtones_found),
-                        modifier = Modifier.padding(top = 24.dp),
-                        style = AppTypography.bodyMedium.copy(color = ContentSubtlest)
-                    )
-                }
-            } else {
-                items(
-                    count = sectionItems.itemCount,
-                    key = { index -> "section-${sectionItems[index]?.id ?: index}" }
-                ) { index ->
-                    val ringtone = sectionItems[index] ?: return@items
-                    val isFavorite = ringtone.id in favoriteIds
-                    RingtoneItemRow(
-                        ringtone = ringtone,
-                        isPlaying = isPlaying && currentPlayingId == ringtone.id,
-                        onPlayClick = {
-                            viewModel.togglePlaying(
-                                ringtone.id
-                            )
-                        },
-                        onSetClick = {
-                            onOpenPlayer(ringtone.id)
-                        },
-                        onFavorite = {
-                            viewModel.toggleFavorite(ringtone)
-                        },
-                        isFavorite = isFavorite
-                    )
-                }
-
-                if (sectionItems.loadState.append is LoadState.Loading) {
-                    item {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(64.dp),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            CircularProgressIndicator(
-                                modifier = Modifier.size(28.dp),
-                                color = BackgroundBrand
-                            )
-                        }
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(28.dp),
+                            color = BackgroundBrand
+                        )
                     }
                 }
             }
@@ -345,9 +276,7 @@ private fun SearchTopBar(
         verticalAlignment = Alignment.CenterVertically
     ) {
         BackNavigationIconButton(onClick = onBack)
-
         Spacer(modifier = Modifier.width(10.dp))
-
         SearchField(
             query = query,
             onQueryChange = onQueryChange,
@@ -367,21 +296,14 @@ private fun SearchField(
     modifier: Modifier = Modifier
 ) {
     val focusRequester = remember { FocusRequester() }
-
-    LaunchedEffect(Unit) {
-        focusRequester.requestFocus()
-    }
+    LaunchedEffect(Unit) { focusRequester.requestFocus() }
 
     BasicTextField(
         value = query,
         onValueChange = onQueryChange,
         singleLine = true,
-        keyboardOptions = KeyboardOptions.Default.copy(
-            imeAction = ImeAction.Search
-        ),
-        keyboardActions = KeyboardActions(onSearch = {
-            onSearch()
-        }),
+        keyboardOptions = KeyboardOptions.Default.copy(imeAction = ImeAction.Search),
+        keyboardActions = KeyboardActions(onSearch = { onSearch() }),
         textStyle = TextStyle(
             color = ContentDefault,
             fontSize = 14.sp,
@@ -396,7 +318,8 @@ private fun SearchField(
             Row(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(horizontal = 12.dp).height(34.dp),
+                    .padding(horizontal = 12.dp)
+                    .height(34.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(
@@ -420,7 +343,6 @@ private fun SearchField(
                 }
                 if (query.isNotBlank()) {
                     Spacer(modifier = Modifier.width(10.dp))
-
                     IconButton(
                         onClick = onClear,
                         modifier = Modifier
@@ -457,9 +379,7 @@ private fun SearchHistorySection(
                 color = ContentDefault
             )
         )
-
         Spacer(modifier = Modifier.height(12.dp))
-
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -477,11 +397,7 @@ private fun SearchHistorySection(
 }
 
 @Composable
-private fun HistoryChip(
-    text: String,
-    onClick: () -> Unit,
-    onRemove: () -> Unit
-) {
+private fun HistoryChip(text: String, onClick: () -> Unit, onRemove: () -> Unit) {
     Row(
         modifier = Modifier
             .height(30.dp)
@@ -512,7 +428,7 @@ private fun HistoryChip(
 }
 
 @Composable
-fun NoResultSearch(){
+fun NoResultSearch() {
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -521,15 +437,12 @@ fun NoResultSearch(){
         verticalArrangement = Arrangement.Center
     ) {
         Spacer(modifier = Modifier.height(28.dp))
-
         Image(
             painter = painterResource(R.drawable.bg_empty),
             contentDescription = null,
             modifier = Modifier.size(132.dp)
         )
-
         Spacer(modifier = Modifier.height(20.dp))
-
         Text(
             text = stringResource(R.string.no_results),
             modifier = Modifier.padding(horizontal = 32.dp),

@@ -10,20 +10,26 @@ import androidx.paging.PagingState
 import androidx.paging.cachedIn
 import com.custom.ringtone.music.sounds.data.datastore.DataStoreManager
 import com.custom.ringtone.music.sounds.data.remote.api.ApiService
+import com.custom.ringtone.music.sounds.data.repository.RingtonePagingSource
 import com.custom.ringtone.music.sounds.domain.Ringtone
 import com.custom.ringtone.music.sounds.domain.RingtoneRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+@OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
 @HiltViewModel
 class SearchScreenViewModel @Inject constructor(
     private val repository: RingtoneRepository,
@@ -32,235 +38,120 @@ class SearchScreenViewModel @Inject constructor(
 ) : ViewModel() {
 
     private val dataStoreManager = DataStoreManager(appContext)
+
     private val _uiState = MutableStateFlow(SearchScreenState())
     val uiState = _uiState.asStateFlow()
+
     private val _currentPlayingId = MutableStateFlow<String?>(null)
     val currentPlayingId = _currentPlayingId.asStateFlow()
+
     private val _isPlaying = MutableStateFlow(false)
     val isPlaying = _isPlaying.asStateFlow()
-    private val _activeSearchQuery = MutableStateFlow("")
-    private val noResultQueryPrefixes = mutableSetOf<String>()
+
+    private val _submittedQuery = MutableStateFlow("")
 
     val suggestions = Pager(
         config = PagingConfig(
             pageSize = 25,
-            enablePlaceholders = false
+            prefetchDistance = 5,
+            enablePlaceholders = false,
+            initialLoadSize = 25
         ),
-        pagingSourceFactory = {
-            SearchRingtonePagingSource(
-                api = api,
-                query = null,
-                allowEmptyQuery = true
-            )
-        }
+        pagingSourceFactory = { RingtonePagingSource(api, query = null) }
     ).flow.cachedIn(viewModelScope)
 
-    @OptIn(ExperimentalCoroutinesApi::class)
-    val ringtones = _activeSearchQuery
+    val ringtones = _submittedQuery
+        .debounce(300L)
+        .distinctUntilChanged()
         .flatMapLatest { query ->
             Pager(
                 config = PagingConfig(
                     pageSize = 25,
-                    enablePlaceholders = false
+                    prefetchDistance = 5,
+                    enablePlaceholders = false,
+                    initialLoadSize = 25
                 ),
-                pagingSourceFactory = {
-                    SearchRingtonePagingSource(
-                        api = api,
-                        query = query,
-                        allowEmptyQuery = false,
-                        shouldSkipQuery = ::hasNoResultPrefix,
-                        onNoResult = ::rememberNoResultQuery
-                    )
-                }
+                pagingSourceFactory = { RingtonePagingSource(api, query = query.ifBlank { null }) }
             ).flow
         }
         .cachedIn(viewModelScope)
 
-    val favoriteIds =
-        repository.observeFavorites()
-            .map { list -> list.map { it.id }.toSet() }
-            .stateIn(
-                viewModelScope,
-                SharingStarted.WhileSubscribed(5000),
-                emptySet()
-            )
+    val favoriteIds = repository.observeFavorites()
+        .map { list -> list.map { it.id }.toSet() }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = emptySet()
+        )
 
     init {
         viewModelScope.launch {
             dataStoreManager.searchHistoryFlow.collect { history ->
-                _uiState.value = _uiState.value.copy(history = history)
+                _uiState.update { it.copy(history = history) }
             }
         }
     }
 
+
     fun onQueryChange(query: String) {
-        _uiState.value = _uiState.value.copy(query = query)
+        _uiState.update { it.copy(query = query) }
     }
 
-    fun onClear(){
-        _uiState.value = _uiState.value.copy(
-            query = "",
-            submittedQuery = ""
-        )
-        _activeSearchQuery.value = ""
-    }
-
-    fun removeHistoryItem(value: String) {
-        val updatedHistory = _uiState.value.history.filterNot { it == value }
-        _uiState.value = _uiState.value.copy(history = updatedHistory)
-        viewModelScope.launch {
-            dataStoreManager.setSearchHistory(updatedHistory)
-        }
-    }
-
-    fun useHistoryItem(value: String) {
-        onQueryChange(value)
-        submitSearch()
-    }
-
-    fun toggleFavorite(ringtone: Ringtone) {
-        viewModelScope.launch {
-            repository.toggleFavorite(ringtone)
-        }
+    fun onClear() {
+        _uiState.update { it.copy(query = "", submittedQuery = "") }
+        _submittedQuery.value = ""
     }
 
     fun submitSearch() {
-        val currentQuery = _uiState.value.query.trim()
-        if (currentQuery.isNotBlank()) {
-            _activeSearchQuery.value = currentQuery
-            _uiState.value = _uiState.value.copy(submittedQuery = currentQuery)
+        val query = _uiState.value.query.trim()
+        if (query.isBlank()) return
 
-            val updatedHistory = buildList {
-                add(currentQuery)
-                addAll(_uiState.value.history.filterNot {
-                    it.equals(
-                        currentQuery,
-                        ignoreCase = true
-                    )
-                })
-            }.take(12)
-
-            _uiState.value = _uiState.value.copy(history = updatedHistory)
-            viewModelScope.launch {
-                dataStoreManager.setSearchHistory(updatedHistory)
-            }
-        }
+        _submittedQuery.value = query
+        _uiState.update { it.copy(submittedQuery = query) }
+        saveHistory(query)
     }
 
-    private fun hasNoResultPrefix(query: String): Boolean {
-        val normalizedQuery = query.normalizeSearchQuery()
-        return synchronized(noResultQueryPrefixes) {
-            noResultQueryPrefixes.any { prefix ->
-                normalizedQuery.startsWith(prefix)
-            }
-        }
+    fun useHistoryItem(value: String) {
+        _uiState.update { it.copy(query = value) }
+        _submittedQuery.value = value
+        _uiState.update { it.copy(submittedQuery = value) }
+        saveHistory(value)
     }
 
-    private fun rememberNoResultQuery(query: String) {
-        val normalizedQuery = query.normalizeSearchQuery()
-        if (normalizedQuery.isBlank()) {
-            return
-        }
-
-        synchronized(noResultQueryPrefixes) {
-            if (noResultQueryPrefixes.any { normalizedQuery.startsWith(it) }) {
-                return
-            }
-
-            noResultQueryPrefixes.removeAll { it.startsWith(normalizedQuery) }
-            noResultQueryPrefixes.add(normalizedQuery)
-        }
+    fun removeHistoryItem(value: String) {
+        val updated = _uiState.value.history.filter { it != value }
+        _uiState.update { it.copy(history = updated) }
+        viewModelScope.launch { dataStoreManager.setSearchHistory(updated) }
     }
 
     fun togglePlaying(ringtoneId: String) {
         if (_currentPlayingId.value == ringtoneId) {
-            _isPlaying.value = !_isPlaying.value
+            _isPlaying.update { !it }
         } else {
             _currentPlayingId.value = ringtoneId
             _isPlaying.value = true
         }
     }
-    fun onPlaybackCompleted(){
+
+    fun onPlaybackCompleted() {
         _isPlaying.value = false
     }
-}
 
-private class SearchRingtonePagingSource(
-    private val api: ApiService,
-    private val query: String?,
-    private val allowEmptyQuery: Boolean,
-    private val shouldSkipQuery: (String) -> Boolean = { false },
-    private val onNoResult: (String) -> Unit = {}
-) : PagingSource<Int, Ringtone>() {
-
-    override fun getRefreshKey(state: PagingState<Int, Ringtone>): Int? {
-        return state.anchorPosition?.let { anchorPosition ->
-            val anchorPage = state.closestPageToPosition(anchorPosition)
-            anchorPage?.prevKey?.plus(1) ?: anchorPage?.nextKey?.minus(1)
-        }
+    fun toggleFavorite(ringtone: Ringtone) {
+        viewModelScope.launch { repository.toggleFavorite(ringtone) }
     }
 
-    override suspend fun load(params: LoadParams<Int>): LoadResult<Int, Ringtone> {
-        val page = params.key ?: 1
-        val searchQuery = query?.trim().orEmpty()
 
-        return try {
-            if (!allowEmptyQuery && searchQuery.isBlank()) {
-                return LoadResult.Page(
-                    data = emptyList(),
-                    prevKey = null,
-                    nextKey = null
-                )
-            }
-
-            if (searchQuery.isNotBlank() && shouldSkipQuery(searchQuery)) {
-                return LoadResult.Page(
-                    data = emptyList(),
-                    prevKey = null,
-                    nextKey = null
-                )
-            }
-
-            val response = api.getRingtones(
-                page = page,
-                limit = params.loadSize,
-                search = searchQuery.takeIf { it.isNotBlank() }
-            )
-
-            if (!response.status) {
-                return LoadResult.Error(Throwable("API error: status=false"))
-            }
-
-            val data = response.data
-            if (page == 1 && searchQuery.isNotBlank() && data.isEmpty()) {
-                onNoResult(searchQuery)
-            }
-
-            LoadResult.Page(
-                data = data,
-                prevKey = if (page == 1) null else page - 1,
-                nextKey = if (data.isEmpty()) null else page + 1
-            )
-        } catch (e: Exception) {
-            if (page == 1 && searchQuery.isNotBlank() && e.isNullSearchResponse()) {
-                onNoResult(searchQuery)
-                return LoadResult.Page(
-                    data = emptyList(),
-                    prevKey = null,
-                    nextKey = null
-                )
-            }
-
-            LoadResult.Error(e)
-        }
+    private fun saveHistory(query: String) {
+        val updated = buildList {
+            add(query)
+            addAll(_uiState.value.history.filterNot { it.equals(query, ignoreCase = true) })
+        }.take(MAX_HISTORY_SIZE)
+        _uiState.update { it.copy(history = updated) }
+        viewModelScope.launch { dataStoreManager.setSearchHistory(updated) }
     }
-}
 
-private fun String.normalizeSearchQuery(): String {
-    return trim().lowercase()
-}
-
-private fun Throwable.isNullSearchResponse(): Boolean {
-    return this is NullPointerException &&
-            message?.contains("null", ignoreCase = true) == true
+    companion object {
+        private const val MAX_HISTORY_SIZE = 12
+    }
 }

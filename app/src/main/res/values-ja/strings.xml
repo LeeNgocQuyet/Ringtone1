@@ -1,0 +1,100 @@
+<resources>
+    <string name="app_name">Ringtone Music</string>
+    <string name="download_screen">ダウンロード</string>
+    <string name="download_tik_audio">Tikの音声をダウンロード</string>
+    <string name="paste_tik_link">Tik動画のリンクを貼り付けて、高品質な着信音を作成しましょう。</string>
+    <string name="paste_tik_link_here">Tik動画のリンクをここに貼り付け</string>
+    <string name="download_audio">音声をダウンロード</string>
+    <string name="download_clear">ダウンロードリンクをクリア</string>
+
+    <string name="link_unavailable">リンクが利用できません</string>
+    <string name="try_another_link">別のリンクを試す</string>
+    <string name="try_another_link_description">このリンクは非公開または削除されている可能性があります。別のリンクをお試しください。</string>
+    <string name="audio_preview">音声プレビュー</string>
+    <string name="set_ring_tone">着信音を設定</string>
+    <string name="alarm_title">アラーム</string>
+    <string name="notify_title">通知</string>
+    <string name="ringtone_title">着信音</string>
+    <string name="success_title">成功</string>
+    <string name="success_description">着信音が正常に設定されました。</string>
+    <string name="assign_usage_type">用途を選択</string>
+    <string name="ok">OK</string>
+    <string name="slogan">あなたのスマホ、あなたのスタイル</string>
+    <string name="onboarding_text">あなたの個性に合った新鮮な着信音を毎日更新。</string>
+    <string name="get_started">はじめる</string>
+    <string name="This_action_may_contain_ads">この操作には広告が含まれる場合があります</string>
+    <string name="top_ringtones">人気の着信音</string>
+    <string name="home_description">あなたのスマホ、あなたのスタイル</string>
+    <string name="set_button">設定</string>
+    <string name="play">再生</string>
+    <string name="enable_notifications">通知を有効にする</string>
+    <string name="enable_notifications_description">このアプリは正常に動作するために通知へのアクセスが必要です。</string>
+    <string name="connection_timeout">接続タイムアウト</string>
+    <string name="connection_timeout_description">サーバーの応答に時間がかかりすぎました。接続を確認して、もう一度お試しください。</string>
+    <string name="button_time_out">再試行</string>
+    <string name="audio_info_title">音声情報</string>
+    <string name="audio_info_video_title">動画タイトル</string>
+    <string name="audio_info_author">作者</string>
+    <string name="audio_info_music_title">音楽</string>
+    <string name="audio_info_duration_sec">再生時間</string>
+    <string name="audio_info_audio_url">音声URL</string>
+    <string name="cd_back">戻る</string>
+    <string name="downloading_audio_title">音声をダウンロード中</string>
+    <string name="downloading_audio_subtitle">音声をダウンロードしています…</string>
+    <string name="downloading_audio_description">リンクを処理して着信音を生成しています</string>
+    <string name="download_success_title">ダウンロード成功！</string>
+    <string name="download_success_description">着信音の準備ができました。</string>
+    <string name="continue_label">続ける</string>
+    <string name="download_failed">音声をダウンロードできませんでした</string>
+
+    <string name="downloads_tab">ダウンロード</string>
+    <string name="favorites_tab">お気に入り</string>
+    <string name="empty_title">ここは空です</string>
+    <string name="download_tab_description">TikTokから音声をダウンロードしてコレクションを作成しましょう。</string>
+    <string name="favorite_tab_description">新しい着信音を見つけてコレクションを充実させましょう。</string>
+    <string name="favorite_tab_button">着信音を探す</string>
+    <string name="download_tab_button">音声をダウンロード</string>
+
+    <string name="delete_ringtone">着信音を削除しますか？</string>
+    <string name="delete_ringtone_description">この操作は元に戻せず、ファイルは完全に削除されます。</string>
+    <string name="delete_confirm">削除</string>
+    <string name="delete_cancel">キャンセル</string>
+
+    <string name="no_results">結果がありません</string>
+    <string name="download_history">ダウンロード履歴</string>
+    <string name="downloading">ダウンロード中</string>
+
+    <string name="settings_title">設定</string>
+    <string name="settings_language">言語</string>
+    <string name="settings_rating_us">評価する</string>
+    <string name="settings_feedback">フィードバック</string>
+    <string name="settings_share_app">アプリを共有</string>
+    <string name="settings_term_of_use">利用規約</string>
+    <string name="settings_privacy_policy">プライバシーポリシー</string>
+    <string name="settings_select_language">言語を選択</string>
+    <string name="settings_app_version">アプリバージョン %1$s</string>
+    <string name="rating_dialog_title">楽しんでいますか？ 💖</string>
+    <string name="rating_dialog_description">ご意見をお聞かせください — 大変参考になります！</string>
+    <string name="rating_dialog_later">後で</string>
+    <string name="rating_dialog_rate">評価</string>
+    <string name="language_english">English</string>
+    <string name="language_vietnamese">Tiếng Việt</string>
+    <string name="close">閉じる</string>
+
+    <string name="audio_not_found">音声が見つかりません</string>
+    <string name="data_not_found">データが見つかりません</string>
+    <string name="unknown_error">不明なエラー</string>
+    <string name="invalid_ringtone_id">無効な着信音ID</string>
+    <string name="invalid_audio_url">無効な音声URL</string>
+    <string name="load_category_failed">カテゴリの読み込みに失敗しました</string>
+    <string name="category_list_is_empty">カテゴリリストが空です</string>
+    <string name="category_not_found">カテゴリが見つかりません</string>
+    <string name="data_null">データがnullです</string>
+
+    <string name="search_recommend">こちらもおすすめ</string>
+    <string name="search_result">検索結果</string>
+    <string name="no_ringtones_found">着信音が見つかりません</string>
+    <string name="search_ringtone">着信音を検索</string>
+    <string name="history">履歴</string>
+    <string name="cd_save_language">言語を保存</string>
+</resources>
