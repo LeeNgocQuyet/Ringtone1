@@ -1,0 +1,100 @@
+<resources>
+    <string name="app_name">Ringtone Music</string>
+    <string name="download_screen">Baixar</string>
+    <string name="download_tik_audio">Baixar áudio do Tik</string>
+    <string name="paste_tik_link">Cole o link do vídeo do Tik para criar toques de alta qualidade.</string>
+    <string name="paste_tik_link_here">Cole aqui o link do vídeo do Tik</string>
+    <string name="download_audio">Baixar áudio</string>
+    <string name="download_clear">Limpar link de download</string>
+
+    <string name="link_unavailable">Link indisponível</string>
+    <string name="try_another_link">Tentar outro link</string>
+    <string name="try_another_link_description">Este link pode ser privado ou ter sido excluído. Tente outro link.</string>
+    <string name="audio_preview">Prévia do áudio</string>
+    <string name="set_ring_tone">Definir toque</string>
+    <string name="alarm_title">Alarme</string>
+    <string name="notify_title">Notificação</string>
+    <string name="ringtone_title">Toque</string>
+    <string name="success_title">Sucesso</string>
+    <string name="success_description">O toque foi definido com sucesso.</string>
+    <string name="assign_usage_type">Atribuir tipo de uso</string>
+    <string name="ok">OK</string>
+    <string name="slogan">Seu celular, seu estilo</string>
+    <string name="onboarding_text">Toques novos que combinam com sua personalidade, atualizados diariamente.</string>
+    <string name="get_started">Começar</string>
+    <string name="This_action_may_contain_ads">Esta ação pode conter anúncios</string>
+    <string name="top_ringtones">Toques populares</string>
+    <string name="home_description">Seu celular, seu estilo</string>
+    <string name="set_button">Definir</string>
+    <string name="play">Reproduzir</string>
+    <string name="enable_notifications">Ativar notificações</string>
+    <string name="enable_notifications_description">Este app precisa de acesso às notificações para funcionar corretamente.</string>
+    <string name="connection_timeout">Tempo de conexão esgotado</string>
+    <string name="connection_timeout_description">O servidor demorou muito para responder. Verifique sua conexão e tente novamente.</string>
+    <string name="button_time_out">Tentar novamente</string>
+    <string name="audio_info_title">Informações do áudio</string>
+    <string name="audio_info_video_title">Título do vídeo</string>
+    <string name="audio_info_author">Autor</string>
+    <string name="audio_info_music_title">Música</string>
+    <string name="audio_info_duration_sec">Duração</string>
+    <string name="audio_info_audio_url">URL do áudio</string>
+    <string name="cd_back">Voltar</string>
+    <string name="downloading_audio_title">Baixando áudio</string>
+    <string name="downloading_audio_subtitle">Baixando áudio…</string>
+    <string name="downloading_audio_description">Processando link para gerar o toque</string>
+    <string name="download_success_title">Download concluído!</string>
+    <string name="download_success_description">Seu toque está pronto.</string>
+    <string name="continue_label">Continuar</string>
+    <string name="download_failed">Não foi possível baixar o áudio</string>
+
+    <string name="downloads_tab">Baixados</string>
+    <string name="favorites_tab">Favoritos</string>
+    <string name="empty_title">Nada por aqui</string>
+    <string name="download_tab_description">Baixe áudio do TikTok para montar sua coleção.</string>
+    <string name="favorite_tab_description">Descubra novos toques para montar sua coleção.</string>
+    <string name="favorite_tab_button">Explorar toques</string>
+    <string name="download_tab_button">Baixar áudio</string>
+
+    <string name="delete_ringtone">Excluir toque?</string>
+    <string name="delete_ringtone_description">Esta ação não pode ser desfeita e os arquivos serão excluídos permanentemente.</string>
+    <string name="delete_confirm">Excluir</string>
+    <string name="delete_cancel">Cancelar</string>
+
+    <string name="no_results">Nenhum resultado</string>
+    <string name="download_history">Histórico de downloads</string>
+    <string name="downloading">Baixando</string>
+
+    <string name="settings_title">Configurações</string>
+    <string name="settings_language">Idioma</string>
+    <string name="settings_rating_us">Avalie-nos</string>
+    <string name="settings_feedback">Comentários</string>
+    <string name="settings_share_app">Compartilhar app</string>
+    <string name="settings_term_of_use">Termos de uso</string>
+    <string name="settings_privacy_policy">Política de privacidade</string>
+    <string name="settings_select_language">Selecionar idioma</string>
+    <string name="settings_app_version">Versão do app %1$s</string>
+    <string name="rating_dialog_title">Está se divertindo? 💖</string>
+    <string name="rating_dialog_description">Conte o que você acha — isso significa muito para nós!</string>
+    <string name="rating_dialog_later">Depois</string>
+    <string name="rating_dialog_rate">Avaliar</string>
+    <string name="language_english">English</string>
+    <string name="language_vietnamese">Tiếng Việt</string>
+    <string name="close">Fechar</string>
+
+    <string name="audio_not_found">Áudio não encontrado</string>
+    <string name="data_not_found">Dados não encontrados</string>
+    <string name="unknown_error">Erro desconhecido</string>
+    <string name="invalid_ringtone_id">ID de toque inválido</string>
+    <string name="invalid_audio_url">URL de áudio inválida</string>
+    <string name="load_category_failed">Falha ao carregar categoria</string>
+    <string name="category_list_is_empty">A lista de categorias está vazia</string>
+    <string name="category_not_found">Categoria não encontrada</string>
+    <string name="data_null">Os dados são nulos</string>
+
+    <string name="search_recommend">Você pode gostar</string>
+    <string name="search_result">Resultado da pesquisa</string>
+    <string name="no_ringtones_found">Nenhum toque encontrado</string>
+    <string name="search_ringtone">Pesquisar toques</string>
+    <string name="history">Histórico</string>
+    <string name="cd_save_language">Salvar idioma</string>
+</resources>

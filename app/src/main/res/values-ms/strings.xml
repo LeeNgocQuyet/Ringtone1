@@ -1,0 +1,114 @@
+<resources>
+    <string name="app_name">Ringtone Music</string>
+
+    <string name="download_screen">Muat turun</string>
+    <string name="download_tik_audio">Muat turun audio Tik</string>
+    <string name="paste_tik_link">Tampal pautan video Tik untuk mencipta nada dering berkualiti tinggi.</string>
+    <string name="paste_tik_link_here">Tampal pautan video Tik di sini</string>
+    <string name="download_audio">Muat turun audio</string>
+    <string name="download_clear">Kosongkan pautan muat turun</string>
+
+    <string name="link_unavailable">Pautan Tidak Tersedia</string>
+    <string name="try_another_link">Cuba Pautan Lain</string>
+    <string name="try_another_link_description">Pautan ini mungkin peribadi atau telah dipadam. Sila cuba pautan lain.</string>
+
+    <string name="audio_preview">Pratonton Audio</string>
+    <string name="set_ring_tone">Tetapkan Nada Dering</string>
+
+    <string name="alarm_title">Penggera</string>
+    <string name="notify_title">Pemberitahuan</string>
+    <string name="ringtone_title">Nada Dering</string>
+
+    <string name="success_title">Berjaya</string>
+    <string name="success_description">Nada dering telah ditetapkan dengan jayanya.</string>
+    <string name="assign_usage_type">Tetapkan Jenis Penggunaan</string>
+    <string name="ok">OK</string>
+
+    <string name="slogan">Telefon Anda, Gaya Anda</string>
+    <string name="onboarding_text">Nada dering segar yang sepadan dengan personaliti anda, dikemas kini setiap hari.</string>
+    <string name="get_started">Mulakan</string>
+    <string name="This_action_may_contain_ads">Tindakan ini mungkin mengandungi iklan</string>
+
+    <string name="top_ringtones">Nada Dering Teratas</string>
+    <string name="home_description">Telefon anda, gaya anda</string>
+    <string name="set_button">Tetapkan</string>
+    <string name="play">Main</string>
+
+    <string name="enable_notifications">Dayakan Pemberitahuan</string>
+    <string name="enable_notifications_description">Apl ini memerlukan akses pemberitahuan untuk berfungsi dengan betul.</string>
+
+    <string name="connection_timeout">Sambungan Tamat Masa</string>
+    <string name="connection_timeout_description">Pelayan mengambil masa terlalu lama untuk membalas. Sila semak sambungan anda dan cuba lagi.</string>
+    <string name="button_time_out">Cuba Semula</string>
+
+    <string name="audio_info_title">Maklumat audio</string>
+    <string name="audio_info_video_title">Tajuk video</string>
+    <string name="audio_info_author">Pengarang</string>
+    <string name="audio_info_music_title">Muzik</string>
+    <string name="audio_info_duration_sec">Tempoh</string>
+    <string name="audio_info_audio_url">URL audio</string>
+
+    <string name="cd_back">Kembali</string>
+
+    <string name="downloading_audio_title">Memuat Turun Audio</string>
+    <string name="downloading_audio_subtitle">Memuat turun audio…</string>
+    <string name="downloading_audio_description">Memproses pautan untuk menjana nada dering</string>
+
+    <string name="download_success_title">Muat Turun Berjaya!</string>
+    <string name="download_success_description">Nada dering anda sudah sedia.</string>
+    <string name="continue_label">Teruskan</string>
+    <string name="download_failed">Tidak dapat memuat turun audio</string>
+
+    <string name="downloads_tab">Muat turun</string>
+    <string name="favorites_tab">Kegemaran</string>
+
+    <string name="empty_title">Kosong di sini</string>
+    <string name="download_tab_description">Muat turun audio dari TikTok untuk membina koleksi anda.</string>
+    <string name="favorite_tab_description">Temui nada baru untuk membina koleksi anda.</string>
+    <string name="favorite_tab_button">Terokai Nada Dering</string>
+    <string name="download_tab_button">Muat Turun Audio</string>
+
+    <string name="delete_ringtone">Padam Nada Dering?</string>
+    <string name="delete_ringtone_description">Tindakan ini tidak boleh dibatalkan dan fail akan dipadam secara kekal.</string>
+    <string name="delete_confirm">Padam</string>
+    <string name="delete_cancel">Batal</string>
+
+    <string name="no_results">Tiada hasil</string>
+
+    <string name="download_history">Sejarah Muat Turun</string>
+    <string name="downloading">Memuat turun</string>
+
+    <string name="settings_title">Tetapan</string>
+    <string name="settings_language">Bahasa</string>
+    <string name="settings_rating_us">Nilai Kami</string>
+    <string name="settings_feedback">Maklum Balas</string>
+    <string name="settings_share_app">Kongsi Apl</string>
+    <string name="settings_term_of_use">Terma Penggunaan</string>
+    <string name="settings_privacy_policy">Dasar Privasi</string>
+    <string name="settings_select_language">Pilih Bahasa</string>
+    <string name="settings_app_version">Versi Apl %1$s</string>
+    <string name="rating_dialog_title">Seronok menggunakan apl ini? 💖</string>
+    <string name="rating_dialog_description">Beritahu kami pendapat anda — ia sangat bermakna!</string>
+    <string name="rating_dialog_later">Kemudian</string>
+    <string name="rating_dialog_rate">Nilai</string>
+    <string name="language_english">English</string>
+    <string name="language_vietnamese">Tiếng Việt</string>
+    <string name="close">Tutup</string>
+
+    <string name="audio_not_found">Audio tidak dijumpai</string>
+    <string name="data_not_found">Data tidak dijumpai</string>
+    <string name="unknown_error">Ralat tidak diketahui</string>
+    <string name="invalid_ringtone_id">Id nada dering tidak sah</string>
+    <string name="invalid_audio_url">URL audio tidak sah</string>
+    <string name="load_category_failed">Gagal memuatkan kategori</string>
+    <string name="category_list_is_empty">Senarai kategori kosong</string>
+    <string name="category_not_found">Kategori tidak dijumpai</string>
+    <string name="data_null">Data adalah null</string>
+
+    <string name="search_recommend">Anda mungkin suka ini</string>
+    <string name="search_result">Hasil Carian</string>
+    <string name="no_ringtones_found">Tiada nada dering dijumpai</string>
+    <string name="search_ringtone">Cari nada dering</string>
+    <string name="history">Sejarah</string>
+    <string name="cd_save_language">Simpan bahasa</string>
+</resources>

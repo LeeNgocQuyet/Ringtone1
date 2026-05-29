@@ -1,0 +1,114 @@
+<resources>
+    <string name="app_name">Ringtone Music</string>
+
+    <string name="download_screen">ดาวน์โหลด</string>
+    <string name="download_tik_audio">ดาวน์โหลดเสียง Tik</string>
+    <string name="paste_tik_link">วางลิงก์วิดีโอ Tik เพื่อสร้างเสียงเรียกเข้าคุณภาพสูง</string>
+    <string name="paste_tik_link_here">วางลิงก์วิดีโอ Tik ที่นี่</string>
+    <string name="download_audio">ดาวน์โหลดเสียง</string>
+    <string name="download_clear">ล้างลิงก์ดาวน์โหลด</string>
+
+    <string name="link_unavailable">ลิงก์ไม่พร้อมใช้งาน</string>
+    <string name="try_another_link">ลองลิงก์อื่น</string>
+    <string name="try_another_link_description">ลิงก์นี้อาจเป็นส่วนตัวหรือถูกลบแล้ว กรุณาลองลิงก์อื่น</string>
+
+    <string name="audio_preview">ตัวอย่างเสียง</string>
+    <string name="set_ring_tone">ตั้งเสียงเรียกเข้า</string>
+
+    <string name="alarm_title">นาฬิกาปลุก</string>
+    <string name="notify_title">การแจ้งเตือน</string>
+    <string name="ringtone_title">เสียงเรียกเข้า</string>
+
+    <string name="success_title">สำเร็จ</string>
+    <string name="success_description">ตั้งเสียงเรียกเข้าเรียบร้อยแล้ว</string>
+    <string name="assign_usage_type">เลือกประเภทการใช้งาน</string>
+    <string name="ok">ตกลง</string>
+
+    <string name="slogan">โทรศัพท์ของคุณ สไตล์ของคุณ</string>
+    <string name="onboarding_text">เสียงเรียกเข้าใหม่ที่ตรงกับบุคลิกของคุณ อัปเดตทุกวัน</string>
+    <string name="get_started">เริ่มต้น</string>
+    <string name="This_action_may_contain_ads">การดำเนินการนี้อาจมีโฆษณา</string>
+
+    <string name="top_ringtones">เสียงเรียกเข้ายอดนิยม</string>
+    <string name="home_description">โทรศัพท์ของคุณ สไตล์ของคุณ</string>
+    <string name="set_button">ตั้ง</string>
+    <string name="play">เล่น</string>
+
+    <string name="enable_notifications">เปิดการแจ้งเตือน</string>
+    <string name="enable_notifications_description">แอปนี้ต้องการสิทธิ์การแจ้งเตือนเพื่อทำงานได้อย่างถูกต้อง</string>
+
+    <string name="connection_timeout">หมดเวลาการเชื่อมต่อ</string>
+    <string name="connection_timeout_description">เซิร์ฟเวอร์ใช้เวลาตอบนานเกินไป กรุณาตรวจสอบการเชื่อมต่อและลองอีกครั้ง</string>
+    <string name="button_time_out">ลองอีกครั้ง</string>
+
+    <string name="audio_info_title">ข้อมูลเสียง</string>
+    <string name="audio_info_video_title">ชื่อวิดีโอ</string>
+    <string name="audio_info_author">ผู้สร้าง</string>
+    <string name="audio_info_music_title">เพลง</string>
+    <string name="audio_info_duration_sec">ระยะเวลา</string>
+    <string name="audio_info_audio_url">URL เสียง</string>
+
+    <string name="cd_back">ย้อนกลับ</string>
+
+    <string name="downloading_audio_title">กำลังดาวน์โหลดเสียง</string>
+    <string name="downloading_audio_subtitle">กำลังดาวน์โหลดเสียง…</string>
+    <string name="downloading_audio_description">กำลังประมวลผลลิงก์เพื่อสร้างเสียงเรียกเข้า</string>
+
+    <string name="download_success_title">ดาวน์โหลดสำเร็จ!</string>
+    <string name="download_success_description">เสียงเรียกเข้าของคุณพร้อมแล้ว</string>
+    <string name="continue_label">ดำเนินการต่อ</string>
+    <string name="download_failed">ไม่สามารถดาวน์โหลดเสียงได้</string>
+
+    <string name="downloads_tab">ดาวน์โหลด</string>
+    <string name="favorites_tab">รายการโปรด</string>
+
+    <string name="empty_title">ว่างเปล่า</string>
+    <string name="download_tab_description">ดาวน์โหลดเสียงจาก TikTok เพื่อสร้างคอลเลกชันของคุณ</string>
+    <string name="favorite_tab_description">ค้นหาเสียงใหม่เพื่อสร้างคอลเลกชันของคุณ</string>
+    <string name="favorite_tab_button">สำรวจเสียงเรียกเข้า</string>
+    <string name="download_tab_button">ดาวน์โหลดเสียง</string>
+
+    <string name="delete_ringtone">ลบเสียงเรียกเข้า?</string>
+    <string name="delete_ringtone_description">การดำเนินการนี้ไม่สามารถยกเลิกได้และไฟล์จะถูกลบถาวร</string>
+    <string name="delete_confirm">ลบ</string>
+    <string name="delete_cancel">ยกเลิก</string>
+
+    <string name="no_results">ไม่มีผลลัพธ์</string>
+
+    <string name="download_history">ประวัติการดาวน์โหลด</string>
+    <string name="downloading">กำลังดาวน์โหลด</string>
+
+    <string name="settings_title">การตั้งค่า</string>
+    <string name="settings_language">ภาษา</string>
+    <string name="settings_rating_us">ให้คะแนนเรา</string>
+    <string name="settings_feedback">ข้อเสนอแนะ</string>
+    <string name="settings_share_app">แชร์แอป</string>
+    <string name="settings_term_of_use">ข้อกำหนดการใช้งาน</string>
+    <string name="settings_privacy_policy">นโยบายความเป็นส่วนตัว</string>
+    <string name="settings_select_language">เลือกภาษา</string>
+    <string name="settings_app_version">เวอร์ชันแอป %1$s</string>
+    <string name="rating_dialog_title">สนุกกับแอปไหม? 💖</string>
+    <string name="rating_dialog_description">บอกเราว่าคุณคิดอย่างไร — มีความหมายมากสำหรับเรา!</string>
+    <string name="rating_dialog_later">ไว้ทีหลัง</string>
+    <string name="rating_dialog_rate">ให้คะแนน</string>
+    <string name="language_english">English</string>
+    <string name="language_vietnamese">Tiếng Việt</string>
+    <string name="close">ปิด</string>
+
+    <string name="audio_not_found">ไม่พบเสียง</string>
+    <string name="data_not_found">ไม่พบข้อมูล</string>
+    <string name="unknown_error">ข้อผิดพลาดที่ไม่ทราบสาเหตุ</string>
+    <string name="invalid_ringtone_id">รหัสเสียงเรียกเข้าไม่ถูกต้อง</string>
+    <string name="invalid_audio_url">URL เสียงไม่ถูกต้อง</string>
+    <string name="load_category_failed">โหลดหมวดหมู่ไม่สำเร็จ</string>
+    <string name="category_list_is_empty">รายการหมวดหมู่ว่างเปล่า</string>
+    <string name="category_not_found">ไม่พบหมวดหมู่</string>
+    <string name="data_null">ข้อมูลเป็น null</string>
+
+    <string name="search_recommend">คุณอาจชอบสิ่งเหล่านี้</string>
+    <string name="search_result">ผลการค้นหา</string>
+    <string name="no_ringtones_found">ไม่พบเสียงเรียกเข้า</string>
+    <string name="search_ringtone">ค้นหาเสียงเรียกเข้า</string>
+    <string name="history">ประวัติ</string>
+    <string name="cd_save_language">บันทึกภาษา</string>
+</resources>

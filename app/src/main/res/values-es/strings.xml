@@ -1,0 +1,100 @@
+<resources>
+    <string name="app_name">Ringtone Music</string>
+    <string name="download_screen">Descargar</string>
+    <string name="download_tik_audio">Descargar audio de Tik</string>
+    <string name="paste_tik_link">Pega el enlace del video de Tik para crear tonos de alta calidad.</string>
+    <string name="paste_tik_link_here">Pega aquí el enlace del video de Tik</string>
+    <string name="download_audio">Descargar audio</string>
+    <string name="download_clear">Borrar enlace de descarga</string>
+
+    <string name="link_unavailable">Enlace no disponible</string>
+    <string name="try_another_link">Probar otro enlace</string>
+    <string name="try_another_link_description">Este enlace puede ser privado o haber sido eliminado. Prueba con otro enlace.</string>
+    <string name="audio_preview">Vista previa del audio</string>
+    <string name="set_ring_tone">Establecer tono</string>
+    <string name="alarm_title">Alarma</string>
+    <string name="notify_title">Notificación</string>
+    <string name="ringtone_title">Tono de llamada</string>
+    <string name="success_title">Éxito</string>
+    <string name="success_description">El tono de llamada se ha establecido correctamente.</string>
+    <string name="assign_usage_type">Asignar tipo de uso</string>
+    <string name="ok">OK</string>
+    <string name="slogan">Tu teléfono, tu estilo</string>
+    <string name="onboarding_text">Tonos nuevos que reflejan tu personalidad, actualizados a diario.</string>
+    <string name="get_started">Comenzar</string>
+    <string name="This_action_may_contain_ads">Esta acción puede contener anuncios</string>
+    <string name="top_ringtones">Tonos populares</string>
+    <string name="home_description">Tu teléfono, tu estilo</string>
+    <string name="set_button">Establecer</string>
+    <string name="play">Reproducir</string>
+    <string name="enable_notifications">Activar notificaciones</string>
+    <string name="enable_notifications_description">Esta app necesita acceso a las notificaciones para funcionar correctamente.</string>
+    <string name="connection_timeout">Tiempo de conexión agotado</string>
+    <string name="connection_timeout_description">El servidor tardó demasiado en responder. Comprueba tu conexión e inténtalo de nuevo.</string>
+    <string name="button_time_out">Reintentar</string>
+    <string name="audio_info_title">Información del audio</string>
+    <string name="audio_info_video_title">Título del video</string>
+    <string name="audio_info_author">Autor</string>
+    <string name="audio_info_music_title">Música</string>
+    <string name="audio_info_duration_sec">Duración</string>
+    <string name="audio_info_audio_url">URL del audio</string>
+    <string name="cd_back">Atrás</string>
+    <string name="downloading_audio_title">Descargando audio</string>
+    <string name="downloading_audio_subtitle">Descargando audio…</string>
+    <string name="downloading_audio_description">Procesando enlace para generar el tono</string>
+    <string name="download_success_title">¡Descarga completada!</string>
+    <string name="download_success_description">Tu tono de llamada está listo.</string>
+    <string name="continue_label">Continuar</string>
+    <string name="download_failed">No se pudo descargar el audio</string>
+
+    <string name="downloads_tab">Descargas</string>
+    <string name="favorites_tab">Favoritos</string>
+    <string name="empty_title">No hay contenido</string>
+    <string name="download_tab_description">Descarga audio de TikTok para crear tu colección.</string>
+    <string name="favorite_tab_description">Descubre nuevos tonos para crear tu colección.</string>
+    <string name="favorite_tab_button">Explorar tonos</string>
+    <string name="download_tab_button">Descargar audio</string>
+
+    <string name="delete_ringtone">¿Eliminar tono?</string>
+    <string name="delete_ringtone_description">Esta acción no se puede deshacer y los archivos se eliminarán permanentemente.</string>
+    <string name="delete_confirm">Eliminar</string>
+    <string name="delete_cancel">Cancelar</string>
+
+    <string name="no_results">Sin resultados</string>
+    <string name="download_history">Historial de descargas</string>
+    <string name="downloading">Descargando</string>
+
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_language">Idioma</string>
+    <string name="settings_rating_us">Califícanos</string>
+    <string name="settings_feedback">Comentarios</string>
+    <string name="settings_share_app">Compartir app</string>
+    <string name="settings_term_of_use">Términos de uso</string>
+    <string name="settings_privacy_policy">Política de privacidad</string>
+    <string name="settings_select_language">Seleccionar idioma</string>
+    <string name="settings_app_version">Versión de la app %1$s</string>
+    <string name="rating_dialog_title">¿Lo estás pasando genial? 💖</string>
+    <string name="rating_dialog_description">Cuéntanos qué te parece — ¡significa mucho para nosotros!</string>
+    <string name="rating_dialog_later">Más tarde</string>
+    <string name="rating_dialog_rate">Calificar</string>
+    <string name="language_english">English</string>
+    <string name="language_vietnamese">Tiếng Việt</string>
+    <string name="close">Cerrar</string>
+
+    <string name="audio_not_found">Audio no encontrado</string>
+    <string name="data_not_found">Datos no encontrados</string>
+    <string name="unknown_error">Error desconocido</string>
+    <string name="invalid_ringtone_id">ID de tono no válido</string>
+    <string name="invalid_audio_url">URL de audio no válida</string>
+    <string name="load_category_failed">Error al cargar la categoría</string>
+    <string name="category_list_is_empty">La lista de categorías está vacía</string>
+    <string name="category_not_found">Categoría no encontrada</string>
+    <string name="data_null">Los datos son nulos</string>
+
+    <string name="search_recommend">Te puede gustar</string>
+    <string name="search_result">Resultado de búsqueda</string>
+    <string name="no_ringtones_found">No se encontraron tonos</string>
+    <string name="search_ringtone">Buscar tonos</string>
+    <string name="history">Historial</string>
+    <string name="cd_save_language">Guardar idioma</string>
+</resources>

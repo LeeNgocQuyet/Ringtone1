@@ -1,0 +1,114 @@
+<resources>
+    <string name="app_name">Ringtone Music</string>
+
+    <string name="download_screen">Télécharger</string>
+    <string name="download_tik_audio">Télécharger l\'audio Tik</string>
+    <string name="paste_tik_link">Collez le lien de la vidéo Tik pour créer des sonneries de haute qualité.</string>
+    <string name="paste_tik_link_here">Collez le lien de la vidéo Tik ici</string>
+    <string name="download_audio">Télécharger l\'audio</string>
+    <string name="download_clear">Effacer le lien de téléchargement</string>
+
+    <string name="link_unavailable">Lien indisponible</string>
+    <string name="try_another_link">Essayer un autre lien</string>
+    <string name="try_another_link_description">Ce lien est peut-être privé ou supprimé. Veuillez essayer un autre lien.</string>
+
+    <string name="audio_preview">Aperçu audio</string>
+    <string name="set_ring_tone">Définir la sonnerie</string>
+
+    <string name="alarm_title">Alarme</string>
+    <string name="notify_title">Notification</string>
+    <string name="ringtone_title">Sonnerie</string>
+
+    <string name="success_title">Succès</string>
+    <string name="success_description">La sonnerie a été définie avec succès.</string>
+    <string name="assign_usage_type">Attribuer le type d\'utilisation</string>
+    <string name="ok">OK</string>
+
+    <string name="slogan">Votre téléphone, votre style</string>
+    <string name="onboarding_text">Des sonneries fraîches qui correspondent à votre personnalité, mises à jour chaque jour.</string>
+    <string name="get_started">Commencer</string>
+    <string name="This_action_may_contain_ads">Cette action peut contenir des publicités</string>
+
+    <string name="top_ringtones">Meilleures sonneries</string>
+    <string name="home_description">Votre téléphone, votre style</string>
+    <string name="set_button">Définir</string>
+    <string name="play">Lire</string>
+
+    <string name="enable_notifications">Activer les notifications</string>
+    <string name="enable_notifications_description">Cette application nécessite l\'accès aux notifications pour fonctionner correctement.</string>
+
+    <string name="connection_timeout">Délai de connexion dépassé</string>
+    <string name="connection_timeout_description">Le serveur a mis trop de temps à répondre. Veuillez vérifier votre connexion et réessayer.</string>
+    <string name="button_time_out">Réessayer</string>
+
+    <string name="audio_info_title">Infos audio</string>
+    <string name="audio_info_video_title">Titre de la vidéo</string>
+    <string name="audio_info_author">Auteur</string>
+    <string name="audio_info_music_title">Musique</string>
+    <string name="audio_info_duration_sec">Durée</string>
+    <string name="audio_info_audio_url">URL audio</string>
+
+    <string name="cd_back">Retour</string>
+
+    <string name="downloading_audio_title">Téléchargement de l\'audio</string>
+    <string name="downloading_audio_subtitle">Téléchargement de l\'audio…</string>
+    <string name="downloading_audio_description">Traitement du lien pour générer la sonnerie</string>
+
+    <string name="download_success_title">Téléchargement réussi !</string>
+    <string name="download_success_description">Votre sonnerie est prête.</string>
+    <string name="continue_label">Continuer</string>
+    <string name="download_failed">Impossible de télécharger l\'audio</string>
+
+    <string name="downloads_tab">Téléchargements</string>
+    <string name="favorites_tab">Favoris</string>
+
+    <string name="empty_title">Rien ici</string>
+    <string name="download_tab_description">Téléchargez l\'audio depuis TikTok pour constituer votre collection.</string>
+    <string name="favorite_tab_description">Découvrez de nouvelles sonneries pour constituer votre collection.</string>
+    <string name="favorite_tab_button">Explorer les sonneries</string>
+    <string name="download_tab_button">Télécharger l\'audio</string>
+
+    <string name="delete_ringtone">Supprimer la sonnerie ?</string>
+    <string name="delete_ringtone_description">Cette action est irréversible et les fichiers seront supprimés définitivement.</string>
+    <string name="delete_confirm">Supprimer</string>
+    <string name="delete_cancel">Annuler</string>
+
+    <string name="no_results">Aucun résultat</string>
+
+    <string name="download_history">Historique des téléchargements</string>
+    <string name="downloading">Téléchargement</string>
+
+    <string name="settings_title">Paramètres</string>
+    <string name="settings_language">Langue</string>
+    <string name="settings_rating_us">Noter l\'application</string>
+    <string name="settings_feedback">Commentaires</string>
+    <string name="settings_share_app">Partager l\'application</string>
+    <string name="settings_term_of_use">Conditions d\'utilisation</string>
+    <string name="settings_privacy_policy">Politique de confidentialité</string>
+    <string name="settings_select_language">Choisir la langue</string>
+    <string name="settings_app_version">Version de l\'application %1$s</string>
+    <string name="rating_dialog_title">Vous appréciez l\'application ? 💖</string>
+    <string name="rating_dialog_description">Dites-nous ce que vous en pensez — cela compte beaucoup pour nous !</string>
+    <string name="rating_dialog_later">Plus tard</string>
+    <string name="rating_dialog_rate">Noter</string>
+    <string name="language_english">English</string>
+    <string name="language_vietnamese">Tiếng Việt</string>
+    <string name="close">Fermer</string>
+
+    <string name="audio_not_found">Audio introuvable</string>
+    <string name="data_not_found">Données introuvables</string>
+    <string name="unknown_error">Erreur inconnue</string>
+    <string name="invalid_ringtone_id">Identifiant de sonnerie invalide</string>
+    <string name="invalid_audio_url">URL audio invalide</string>
+    <string name="load_category_failed">Échec du chargement de la catégorie</string>
+    <string name="category_list_is_empty">La liste des catégories est vide</string>
+    <string name="category_not_found">Catégorie introuvable</string>
+    <string name="data_null">Les données sont nulles</string>
+
+    <string name="search_recommend">Vous pourriez aimer</string>
+    <string name="search_result">Résultat de recherche</string>
+    <string name="no_ringtones_found">Aucune sonnerie trouvée</string>
+    <string name="search_ringtone">Rechercher des sonneries</string>
+    <string name="history">Historique</string>
+    <string name="cd_save_language">Enregistrer la langue</string>
+</resources>

@@ -1,0 +1,100 @@
+<resources>
+    <string name="app_name">Ringtone Music</string>
+    <string name="download_screen">İndir</string>
+    <string name="download_tik_audio">Tik sesini indir</string>
+    <string name="paste_tik_link">Yüksek kaliteli zil sesleri oluşturmak için Tik video bağlantısını yapıştırın.</string>
+    <string name="paste_tik_link_here">Tik video bağlantısını buraya yapıştırın</string>
+    <string name="download_audio">Sesi indir</string>
+    <string name="download_clear">İndirme bağlantısını temizle</string>
+
+    <string name="link_unavailable">Bağlantı kullanılamıyor</string>
+    <string name="try_another_link">Başka bir bağlantı dene</string>
+    <string name="try_another_link_description">Bu bağlantı gizli olabilir veya silinmiş olabilir. Lütfen başka bir bağlantı deneyin.</string>
+    <string name="audio_preview">Ses önizlemesi</string>
+    <string name="set_ring_tone">Zil sesi ayarla</string>
+    <string name="alarm_title">Alarm</string>
+    <string name="notify_title">Bildirim</string>
+    <string name="ringtone_title">Zil sesi</string>
+    <string name="success_title">Başarılı</string>
+    <string name="success_description">Zil sesi başarıyla ayarlandı.</string>
+    <string name="assign_usage_type">Kullanım türünü ata</string>
+    <string name="ok">OK</string>
+    <string name="slogan">Telefonun, tarzın</string>
+    <string name="onboarding_text">Kişiliğine uygun, her gün güncellenen yeni zil sesleri.</string>
+    <string name="get_started">Başla</string>
+    <string name="This_action_may_contain_ads">Bu işlem reklam içerebilir</string>
+    <string name="top_ringtones">Popüler zil sesleri</string>
+    <string name="home_description">Telefonun, tarzın</string>
+    <string name="set_button">Ayarla</string>
+    <string name="play">Oynat</string>
+    <string name="enable_notifications">Bildirimleri etkinleştir</string>
+    <string name="enable_notifications_description">Bu uygulamanın düzgün çalışması için bildirim erişimi gereklidir.</string>
+    <string name="connection_timeout">Bağlantı zaman aşımı</string>
+    <string name="connection_timeout_description">Sunucu yanıt vermek için çok uzun sürdü. Bağlantınızı kontrol edip tekrar deneyin.</string>
+    <string name="button_time_out">Yeniden dene</string>
+    <string name="audio_info_title">Ses bilgisi</string>
+    <string name="audio_info_video_title">Video başlığı</string>
+    <string name="audio_info_author">Yazar</string>
+    <string name="audio_info_music_title">Müzik</string>
+    <string name="audio_info_duration_sec">Süre</string>
+    <string name="audio_info_audio_url">Ses URL\'si</string>
+    <string name="cd_back">Geri</string>
+    <string name="downloading_audio_title">Ses indiriliyor</string>
+    <string name="downloading_audio_subtitle">Ses indiriliyor…</string>
+    <string name="downloading_audio_description">Zil sesi oluşturmak için bağlantı işleniyor</string>
+    <string name="download_success_title">İndirme başarılı!</string>
+    <string name="download_success_description">Zil sesiniz hazır.</string>
+    <string name="continue_label">Devam et</string>
+    <string name="download_failed">Ses indirilemedi</string>
+
+    <string name="downloads_tab">İndirilenler</string>
+    <string name="favorites_tab">Favoriler</string>
+    <string name="empty_title">Burada boş</string>
+    <string name="download_tab_description">Koleksiyonunuzu oluşturmak için TikTok\'tan ses indirin.</string>
+    <string name="favorite_tab_description">Koleksiyonunuzu oluşturmak için yeni zil sesleri keşfedin.</string>
+    <string name="favorite_tab_button">Zil seslerini keşfet</string>
+    <string name="download_tab_button">Sesi indir</string>
+
+    <string name="delete_ringtone">Zil sesi silinsin mi?</string>
+    <string name="delete_ringtone_description">Bu işlem geri alınamaz ve dosyalar kalıcı olarak silinir.</string>
+    <string name="delete_confirm">Sil</string>
+    <string name="delete_cancel">İptal</string>
+
+    <string name="no_results">Sonuç yok</string>
+    <string name="download_history">İndirme geçmişi</string>
+    <string name="downloading">İndiriliyor</string>
+
+    <string name="settings_title">Ayarlar</string>
+    <string name="settings_language">Dil</string>
+    <string name="settings_rating_us">Bizi değerlendir</string>
+    <string name="settings_feedback">Geri bildirim</string>
+    <string name="settings_share_app">Uygulamayı paylaş</string>
+    <string name="settings_term_of_use">Kullanım koşulları</string>
+    <string name="settings_privacy_policy">Gizlilik politikası</string>
+    <string name="settings_select_language">Dil seç</string>
+    <string name="settings_app_version">Uygulama sürümü %1$s</string>
+    <string name="rating_dialog_title">Harika vakit geçiriyor musun? 💖</string>
+    <string name="rating_dialog_description">Ne düşündüğünü söyle — bizim için çok değerli!</string>
+    <string name="rating_dialog_later">Sonra</string>
+    <string name="rating_dialog_rate">Değerlendir</string>
+    <string name="language_english">English</string>
+    <string name="language_vietnamese">Tiếng Việt</string>
+    <string name="close">Kapat</string>
+
+    <string name="audio_not_found">Ses bulunamadı</string>
+    <string name="data_not_found">Veri bulunamadı</string>
+    <string name="unknown_error">Bilinmeyen hata</string>
+    <string name="invalid_ringtone_id">Geçersiz zil sesi kimliği</string>
+    <string name="invalid_audio_url">Geçersiz ses URL\'si</string>
+    <string name="load_category_failed">Kategori yüklenemedi</string>
+    <string name="category_list_is_empty">Kategori listesi boş</string>
+    <string name="category_not_found">Kategori bulunamadı</string>
+    <string name="data_null">Veri boş</string>
+
+    <string name="search_recommend">Bunları beğenebilirsiniz</string>
+    <string name="search_result">Arama sonucu</string>
+    <string name="no_ringtones_found">Zil sesi bulunamadı</string>
+    <string name="search_ringtone">Zil sesi ara</string>
+    <string name="history">Geçmiş</string>
+    <string name="cd_save_language">Dili kaydet</string>
+</resources>

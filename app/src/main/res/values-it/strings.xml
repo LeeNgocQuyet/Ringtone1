@@ -1,0 +1,100 @@
+<resources>
+    <string name="app_name">Ringtone Music</string>
+    <string name="download_screen">Download</string>
+    <string name="download_tik_audio">Scarica audio Tik</string>
+    <string name="paste_tik_link">Incolla il link del video Tik per creare suonerie di alta qualità.</string>
+    <string name="paste_tik_link_here">Incolla qui il link del video Tik</string>
+    <string name="download_audio">Scarica audio</string>
+    <string name="download_clear">Cancella link di download</string>
+
+    <string name="link_unavailable">Link non disponibile</string>
+    <string name="try_another_link">Prova un altro link</string>
+    <string name="try_another_link_description">Questo link potrebbe essere privato o eliminato. Prova con un altro link.</string>
+    <string name="audio_preview">Anteprima audio</string>
+    <string name="set_ring_tone">Imposta suoneria</string>
+    <string name="alarm_title">Sveglia</string>
+    <string name="notify_title">Notifica</string>
+    <string name="ringtone_title">Suoneria</string>
+    <string name="success_title">Operazione riuscita</string>
+    <string name="success_description">La suoneria è stata impostata correttamente.</string>
+    <string name="assign_usage_type">Seleziona tipo di utilizzo</string>
+    <string name="ok">OK</string>
+    <string name="slogan">Il tuo telefono, il tuo stile</string>
+    <string name="onboarding_text">Suonerie fresche che rispecchiano la tua personalità, aggiornate ogni giorno.</string>
+    <string name="get_started">Inizia</string>
+    <string name="This_action_may_contain_ads">Questa azione potrebbe contenere annunci</string>
+    <string name="top_ringtones">Suonerie più popolari</string>
+    <string name="home_description">Il tuo telefono, il tuo stile</string>
+    <string name="set_button">Imposta</string>
+    <string name="play">Riproduci</string>
+    <string name="enable_notifications">Attiva notifiche</string>
+    <string name="enable_notifications_description">Questa app richiede l\'accesso alle notifiche per funzionare correttamente.</string>
+    <string name="connection_timeout">Timeout di connessione</string>
+    <string name="connection_timeout_description">Il server ha impiegato troppo tempo a rispondere. Controlla la connessione e riprova.</string>
+    <string name="button_time_out">Riprova</string>
+    <string name="audio_info_title">Info audio</string>
+    <string name="audio_info_video_title">Titolo video</string>
+    <string name="audio_info_author">Autore</string>
+    <string name="audio_info_music_title">Musica</string>
+    <string name="audio_info_duration_sec">Durata</string>
+    <string name="audio_info_audio_url">URL audio</string>
+    <string name="cd_back">Indietro</string>
+    <string name="downloading_audio_title">Download audio in corso</string>
+    <string name="downloading_audio_subtitle">Download audio in corso…</string>
+    <string name="downloading_audio_description">Elaborazione del link per generare la suoneria</string>
+    <string name="download_success_title">Download completato!</string>
+    <string name="download_success_description">La tua suoneria è pronta.</string>
+    <string name="continue_label">Continua</string>
+    <string name="download_failed">Impossibile scaricare l\'audio</string>
+
+    <string name="downloads_tab">Download</string>
+    <string name="favorites_tab">Preferiti</string>
+    <string name="empty_title">Nessun contenuto</string>
+    <string name="download_tab_description">Scarica audio da TikTok per creare la tua collezione.</string>
+    <string name="favorite_tab_description">Scopri nuove suonerie per arricchire la tua collezione.</string>
+    <string name="favorite_tab_button">Esplora suonerie</string>
+    <string name="download_tab_button">Scarica audio</string>
+
+    <string name="delete_ringtone">Eliminare la suoneria?</string>
+    <string name="delete_ringtone_description">Questa azione non può essere annullata e i file verranno eliminati definitivamente.</string>
+    <string name="delete_confirm">Elimina</string>
+    <string name="delete_cancel">Annulla</string>
+
+    <string name="no_results">Nessun risultato</string>
+    <string name="download_history">Cronologia download</string>
+    <string name="downloading">Download in corso</string>
+
+    <string name="settings_title">Impostazioni</string>
+    <string name="settings_language">Lingua</string>
+    <string name="settings_rating_us">Valutaci</string>
+    <string name="settings_feedback">Feedback</string>
+    <string name="settings_share_app">Condividi app</string>
+    <string name="settings_term_of_use">Termini di utilizzo</string>
+    <string name="settings_privacy_policy">Informativa sulla privacy</string>
+    <string name="settings_select_language">Seleziona lingua</string>
+    <string name="settings_app_version">Versione app %1$s</string>
+    <string name="rating_dialog_title">Ti stai divertendo? 💖</string>
+    <string name="rating_dialog_description">Dicci cosa ne pensi — per noi significa molto!</string>
+    <string name="rating_dialog_later">Più tardi</string>
+    <string name="rating_dialog_rate">Valuta</string>
+    <string name="language_english">English</string>
+    <string name="language_vietnamese">Tiếng Việt</string>
+    <string name="close">Chiudi</string>
+
+    <string name="audio_not_found">Audio non trovato</string>
+    <string name="data_not_found">Dati non trovati</string>
+    <string name="unknown_error">Errore sconosciuto</string>
+    <string name="invalid_ringtone_id">ID suoneria non valido</string>
+    <string name="invalid_audio_url">URL audio non valido</string>
+    <string name="load_category_failed">Impossibile caricare la categoria</string>
+    <string name="category_list_is_empty">L\'elenco delle categorie è vuoto</string>
+    <string name="category_not_found">Categoria non trovata</string>
+    <string name="data_null">Dati nulli</string>
+
+    <string name="search_recommend">Potrebbero piacerti</string>
+    <string name="search_result">Risultati di ricerca</string>
+    <string name="no_ringtones_found">Nessuna suoneria trovata</string>
+    <string name="search_ringtone">Cerca suonerie</string>
+    <string name="history">Cronologia</string>
+    <string name="cd_save_language">Salva lingua</string>
+</resources>
