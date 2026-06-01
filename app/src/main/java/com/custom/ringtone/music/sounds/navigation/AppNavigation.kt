@@ -27,10 +27,10 @@ import com.custom.ringtone.music.sounds.data.remote.dto.TikTokData
 import com.custom.ringtone.music.sounds.ui.audio_info.AudioErrorScreen
 import com.custom.ringtone.music.sounds.ui.audio_info.AudioDownloadScreen
 import com.custom.ringtone.music.sounds.ui.audio_info.AudioInfoScreen
-import com.custom.ringtone.music.sounds.ui.audio_preview.DownloadAudioPreviewScreen
 import com.custom.ringtone.music.sounds.ui.ringtone_preview.RingtoneAudioPreviewScreen
 import com.custom.ringtone.music.sounds.ui.category_list.CategoryListScreen
 import com.custom.ringtone.music.sounds.ui.category_list.CategoryListScreenViewModel
+import com.custom.ringtone.music.sounds.ui.download_audio_preview.DownloadAudioPreviewScreen
 import com.custom.ringtone.music.sounds.ui.main.MainScreen
 import com.google.gson.Gson
 import com.custom.ringtone.music.sounds.ui.onboarding.OnboardingScreen

@@ -59,17 +59,19 @@ class RingtoneAudioPreviewScreenViewModel @Inject constructor(
             _uiState.value = RingtoneAudioPreviewState.Loading
 
             val localAudio = repository.getDownloadedRingtoneById(audioId)
-
-            if (localAudio != null && !localAudio.filePath.isNullOrEmpty()) {
+            val ringtone = localAudio?.toDomain()
+            if (localAudio != null && !localAudio.filePath.isNullOrEmpty() && ringtone!= null) {
                 _uiState.value = RingtoneAudioPreviewState.Success(
                     data = localAudio.toDomain().toAudioPreview(
                         isDownloaded = true,
                         audioPathOverride = Uri.fromFile(File(localAudio.filePath)).toString()
-                    )
+                    ),
+                    ringtone = ringtone
                 )
             } else {
                 try {
                     val response = api.getRingtones(listIds = audioId)
+                    val ringtone = response.data.first()
                     if (response.status && response.data.isNotEmpty()) {
                         val remoteAudio = response.data.first()
                         if (remoteAudio.audioPath.isNullOrBlank()) {
@@ -79,7 +81,8 @@ class RingtoneAudioPreviewScreenViewModel @Inject constructor(
                         _uiState.value = RingtoneAudioPreviewState.Success(
                             data = remoteAudio.toAudioPreview(
                                 isDownloaded = false
-                            )
+                            ),
+                            ringtone = ringtone
                         )
                     } else {
                         _uiState.value = RingtoneAudioPreviewState.Error(R.string.data_not_found)
@@ -91,22 +94,16 @@ class RingtoneAudioPreviewScreenViewModel @Inject constructor(
         }
     }
 
-    fun toggleFavorite(ringtoneId: String) {
+    fun toggleFavorite() {
+        val currentState = _uiState.value
+        if (currentState !is RingtoneAudioPreviewState.Success) return
+
         viewModelScope.launch {
-            val ringtoneEntity = repository.getDownloadedRingtoneById(ringtoneId)
-
-            ringtoneEntity ?: return@launch
-
-            val ringtone = Ringtone(
-                id = ringtoneEntity.id,
-                categoryId = ringtoneEntity.category.toIntOrNull(),
-                name = ringtoneEntity.title,
-                duration = ringtoneEntity.duration,
-                audioPath = ringtoneEntity.audioUrl,
-                watchCount = ringtoneEntity.plays,
-                image = ringtoneEntity.coverUrl,
-            )
-
+            repository.toggleFavorite(currentState.ringtone)
+        }
+    }
+    fun toggleFavorite(ringtone: Ringtone) {
+        viewModelScope.launch {
             repository.toggleFavorite(ringtone)
         }
     }

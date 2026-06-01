@@ -320,7 +320,7 @@ fun AudioPreviewContent(
                         .size(40.dp)
                         .clip(CircleShape)
                         .background(Color.White.copy(alpha = 0.12f))
-                        .clickable { viewModel.toggleFavorite(data.ringtoneId) },
+                        .clickable { viewModel.toggleFavorite() },
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
