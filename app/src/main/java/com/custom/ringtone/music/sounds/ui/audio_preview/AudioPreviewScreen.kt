@@ -6,6 +6,7 @@ import java.io.File
 import android.net.Uri
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -224,7 +225,7 @@ fun DownloadAudioPreviewScreen(
                     contentAlignment = Alignment.Center
                 ) {
                     Image(
-                        painter = painterResource(R.drawable.bg_ringtone),
+                        painter = painterResource(R.drawable.bg_audio_preview),
                         contentDescription = null,
                         modifier = Modifier.size(280.dp)
                     )
@@ -248,14 +249,22 @@ fun DownloadAudioPreviewScreen(
                         )
                     }
 
-                    IconButton(onClick = {
-                        viewModel.toggleFavorite(ringtoneId)
-                    }) {
+                    Box(
+                        modifier = Modifier
+                            .size(40.dp)
+                            .clip(CircleShape)
+                            .background(Color.White.copy(alpha = 0.12f))
+                            .clickable { viewModel.toggleFavorite(ringtoneId) },
+                        contentAlignment = Alignment.Center
+                    ) {
                         Icon(
-                            painter = painterResource(if (isFavorite) R.drawable.ic_favorite_fullfill
-                            else R.drawable.ic_favorite),
+                            modifier = Modifier.size(20.dp),
+                            painter = painterResource(
+                                if (isFavorite) R.drawable.ic_favorite_fullfill
+                                else R.drawable.ic_favorite
+                            ),
                             contentDescription = null,
-                            tint = Color.Red
+                            tint = if (isFavorite) Color.Red else Color.White
                         )
                     }
                 }

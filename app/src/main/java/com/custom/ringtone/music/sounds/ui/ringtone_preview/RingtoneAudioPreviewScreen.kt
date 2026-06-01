@@ -4,6 +4,7 @@ import com.custom.ringtone.music.sounds.ui.theme.*
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -314,12 +315,20 @@ fun AudioPreviewContent(
                         )
                     )
                 }
-                IconButton(onClick = {
-                    viewModel.toggleFavorite(data.ringtoneId)
-                }) {
+                Box(
+                    modifier = Modifier
+                        .size(40.dp)
+                        .clip(CircleShape)
+                        .background(Color.White.copy(alpha = 0.12f))
+                        .clickable { viewModel.toggleFavorite(data.ringtoneId) },
+                    contentAlignment = Alignment.Center
+                ) {
                     Icon(
-                        painter = painterResource(if (isFavorite) R.drawable.ic_favorite_fullfill
-                        else R.drawable.ic_favorite),
+                        modifier = Modifier.size(20.dp),
+                        painter = painterResource(
+                            if (isFavorite) R.drawable.ic_favorite_fullfill
+                            else R.drawable.ic_favorite
+                        ),
                         contentDescription = null,
                         tint = if (isFavorite) Color.Red else Color.White
                     )
@@ -427,7 +436,7 @@ fun AudioPreviewContent(
             ) {
                 Text(
                     text = if (data.isDownloaded) stringResource(R.string.set_ring_tone) else stringResource(R.string.download_screen),
-                    color = Color.White,
+                    color = ContentOnSecondary,
                     fontWeight = FontWeight.Bold
                 )
             }
