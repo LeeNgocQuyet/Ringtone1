@@ -48,6 +48,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.window.Dialog
@@ -80,7 +81,7 @@ fun MainScreen(
     val settingsManager = remember { DataStoreManager(context) }
     val cardShownCount by settingsManager.notificationCardCountFlow.collectAsState(initial = -1)
     var hasHandledThisState by remember { mutableStateOf(false) }
-    var selectedTab by remember { mutableStateOf(MainTab.Home) }
+    var selectedTab by rememberSaveable { mutableStateOf(MainTab.Home) }
     val scope = rememberCoroutineScope()
     val activity = context as? Activity
     val permissionLauncher = rememberLauncherForActivityResult(

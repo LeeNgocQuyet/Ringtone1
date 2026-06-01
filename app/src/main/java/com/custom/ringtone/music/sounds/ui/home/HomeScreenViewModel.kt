@@ -115,6 +115,12 @@ class HomeViewModel @Inject constructor(
     fun onPlaybackCompleted(){
         _isPlaying.value = false
     }
+    //https://dwork.dmobin.studio/l/1630?view=7299&task_code=gc5zs8kau
+    fun stopPlayback() {
+        _isPlaying.value = false
+        _currentPlayingId.value = null
+        _playingAudioUrl.value = null
+    }
 
     fun toggleFavorite(
         ringtone: Ringtone
