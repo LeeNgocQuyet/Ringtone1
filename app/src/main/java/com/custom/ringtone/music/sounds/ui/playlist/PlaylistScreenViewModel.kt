@@ -53,6 +53,8 @@ class PlaylistScreenViewModel @Inject constructor(
 
     private val _currentPlayingId = MutableStateFlow<String?>(null)
     val currentPlayingId = _currentPlayingId.asStateFlow()
+    private val _playingAudioUrl = MutableStateFlow<String?>(null)
+    val playingAudioUrl = _playingAudioUrl.asStateFlow()
 
     private val _isPlaying = MutableStateFlow(false)
     val isPlaying = _isPlaying.asStateFlow()
@@ -69,14 +71,27 @@ class PlaylistScreenViewModel @Inject constructor(
             )
 
     fun selectTab(tab: PlaylistTab) {
+        if (selectedTab.value != tab) {
+            stopPlayback()
+        }
         selectedTab.value = tab
     }
+    //https://dwork.dmobin.studio/l/1630?view=7299&task_code=rhcq0zkdr
+    fun onPlaybackCompleted() {
+        _isPlaying.value = false
+    }
+    fun stopPlayback() {
+        _isPlaying.value = false
+        _currentPlayingId.value = null
+        _playingAudioUrl.value = null
+    }
 
-    fun togglePlaying(ringtoneId: String) {
-        if (_currentPlayingId.value == ringtoneId) {
+    fun togglePlaying(ringtone: Ringtone) {
+        if (_currentPlayingId.value == ringtone.id) {
             _isPlaying.value = !_isPlaying.value
         } else {
-            _currentPlayingId.value = ringtoneId
+            _currentPlayingId.value = ringtone.id
+            _playingAudioUrl.value = ringtone.audioPath
             _isPlaying.value = true
         }
     }
