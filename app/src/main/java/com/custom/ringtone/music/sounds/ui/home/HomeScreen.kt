@@ -52,7 +52,8 @@ import kotlinx.coroutines.launch
 fun HomeScreen(
     onOpenPlayer: (String) -> Unit,
     onOpenCategory: (String, String) -> Unit,
-    viewModel: HomeViewModel = hiltViewModel()
+    viewModel: HomeViewModel = hiltViewModel(),
+    isOnline: Boolean
 ) {
     val uiState by viewModel.homeState.collectAsState()
     val favoriteIds by viewModel.favoriteIds.collectAsState()
@@ -62,6 +63,12 @@ fun HomeScreen(
 
     val context = LocalContext.current
     val player = remember { ExoPlayer.Builder(context).build() }
+
+    LaunchedEffect(isOnline) {
+        if (isOnline && uiState is HomeState.Error) {
+            viewModel.reloadInternet()
+        }
+    }
 
     DisposableEffect(player) {
         val listener = object : Player.Listener {

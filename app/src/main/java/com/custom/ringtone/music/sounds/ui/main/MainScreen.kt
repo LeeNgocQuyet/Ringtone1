@@ -75,6 +75,7 @@ fun MainScreen(
     onOpenSetting: () -> Unit,
     onOpenAudioInfo: (TikTokData) -> Unit,
     onOpenErrorInfo: () -> Unit,
+    isOnline: Boolean
 ) {
     val context = LocalContext.current
     var showPermissionDialog by remember { mutableStateOf(false) }
@@ -217,7 +218,8 @@ fun MainScreen(
             when (selectedTab) {
                 MainTab.Home -> HomeScreen(
                     onOpenPlayer = onOpenPlayer,
-                    onOpenCategory = onOpenCategory
+                    onOpenCategory = onOpenCategory,
+                    isOnline = isOnline
                 )
 
                 MainTab.Download -> DownloadScreen(

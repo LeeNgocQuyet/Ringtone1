@@ -71,6 +71,11 @@ class HomeViewModel @Inject constructor(
         loadCategories()
     }
 
+    fun reloadInternet() {
+        _homeState.value = HomeState.Loading
+        loadCategories()
+    }
+
     private fun loadCategories() {
         viewModelScope.launch {
             try {

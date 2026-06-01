@@ -42,7 +42,7 @@ import com.custom.ringtone.music.sounds.ui.splash.SplashScreen
 private const val NavTransitionDurationMs = 300
 
 @Composable
-fun AppNavigation() {
+fun AppNavigation(isOnline: Boolean) {
     val backStack = rememberNavBackStack(SplashRoute)
 
     Box(
@@ -134,7 +134,8 @@ fun AppNavigation() {
                         onOpenAudioInfo = { data ->
                             backStack.add(AudioInfoRoute(Gson().toJson(data)))
                         },
-                        onOpenErrorInfo = { backStack.add(Routes.AudioErrorRoute) }
+                        onOpenErrorInfo = { backStack.add(Routes.AudioErrorRoute) },
+                        isOnline = isOnline
                     )
                 }
 

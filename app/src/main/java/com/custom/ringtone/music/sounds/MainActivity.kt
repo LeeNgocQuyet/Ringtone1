@@ -43,7 +43,7 @@ class MainActivity : ComponentActivity() {
                         .fillMaxSize()
                         .background(Color.Black)
                 ) {
-                    AppNavigation()
+                    AppNavigation(isOnline)
                     if (!isOnline) {
                         Dialog(
                             onDismissRequest = { }
