@@ -134,8 +134,7 @@ fun AppNavigation() {
                         onOpenAudioInfo = { data ->
                             backStack.add(AudioInfoRoute(Gson().toJson(data)))
                         },
-                        onOpenErrorInfo = { backStack.add(Routes.AudioErrorRoute) }
-                    )
+                        onOpenErrorInfo = { backStack.add(Routes.AudioErrorRoute) })
                 }
 
                 entry<Routes.SearchRoute> {

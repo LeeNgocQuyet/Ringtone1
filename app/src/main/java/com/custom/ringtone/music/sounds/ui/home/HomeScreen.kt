@@ -44,6 +44,7 @@ import com.custom.ringtone.music.sounds.components.RingtoneItemRow
 import com.custom.ringtone.music.sounds.domain.Category
 import com.custom.ringtone.music.sounds.domain.Ringtone
 import com.custom.ringtone.music.sounds.ui.theme.AppTypography
+import com.custom.ringtone.music.sounds.util.NetworkMonitor
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 
@@ -62,6 +63,15 @@ fun HomeScreen(
 
     val context = LocalContext.current
     val player = remember { ExoPlayer.Builder(context).build() }
+    val networkMonitor = remember {
+        NetworkMonitor(context.applicationContext)
+    }
+    val isOnline by networkMonitor.isOnline.collectAsState(initial = false)
+    LaunchedEffect(isOnline) {
+        if (isOnline && uiState is HomeState.Error) {
+            viewModel.reloadInternet()
+        }
+    }
 
     DisposableEffect(player) {
         val listener = object : Player.Listener {

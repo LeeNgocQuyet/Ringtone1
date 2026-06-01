@@ -217,8 +217,7 @@ fun MainScreen(
             when (selectedTab) {
                 MainTab.Home -> HomeScreen(
                     onOpenPlayer = onOpenPlayer,
-                    onOpenCategory = onOpenCategory
-                )
+                    onOpenCategory = onOpenCategory)
 
                 MainTab.Download -> DownloadScreen(
                     onOpenDownload = onOpenDownload,
