@@ -97,7 +97,7 @@ class HomeViewModel @Inject constructor(
                 )
 
             } catch (e: Exception) {
-                _homeState.value = HomeState.Error(e.message ?: R.string.unknown_error)
+                _homeState.value = HomeState.Error(R.string.unknown_error)
             }
         }
     }
