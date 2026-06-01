@@ -78,11 +78,21 @@ fun HomeScreen(
         }
     }
 
-    LaunchedEffect(playingAudioUrl, isPlaying) {
-        val url = playingAudioUrl ?: return@LaunchedEffect
-        if (isPlaying) {
+    LaunchedEffect(playingAudioUrl) {
+        val url = playingAudioUrl
+
+        if (url.isNullOrBlank()) {
+            player.stop()
+            player.clearMediaItems()
+        } else {
             player.setMediaItem(MediaItem.fromUri(url))
             player.prepare()
+        }
+    }
+    LaunchedEffect(isPlaying, playingAudioUrl) {
+        if (playingAudioUrl.isNullOrBlank()) return@LaunchedEffect
+
+        if (isPlaying) {
             player.play()
         } else {
             player.pause()
@@ -123,7 +133,9 @@ fun HomeScreen(
                     pageCount = { categories.size }
                 )
                 val scope = rememberCoroutineScope()
-
+                LaunchedEffect(state.selectedCategoryId){
+                    viewModel.stopPlayback()
+                }
                 LaunchedEffect(state.selectedCategoryId) {
                     val index = categories.indexOfFirst { it.id == state.selectedCategoryId }
                     if (index >= 0 && index != pagerState.currentPage) {
