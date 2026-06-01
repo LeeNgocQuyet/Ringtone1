@@ -296,7 +296,7 @@ fun AudioPreviewContent(
 
             Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                 Image(
-                    painter = painterResource(R.drawable.bg_ringtone),
+                    painter = painterResource(R.drawable.bg_audio_preview),
                     contentDescription = null,
                     modifier = Modifier.size(280.dp)
                 )
@@ -342,14 +342,29 @@ fun AudioPreviewContent(
                     activeTrackColor = BackgroundBrand,
                     inactiveTrackColor = BackgroundNeutral
                 ),
+                thumb = {
+                    Spacer(modifier = Modifier.size(0.dp))
+                },
+                track = { sliderState ->
+                    SliderDefaults.Track(
+                        sliderState = sliderState,
+                        modifier = Modifier.height(6.dp),
+                        colors = SliderDefaults.colors(
+                            activeTrackColor = BackgroundBrand,
+                            inactiveTrackColor = BackgroundNeutral
+                        ),
+                        drawStopIndicator = null,
+                        drawTick = { _, _ -> }
+                    )
+                },
                 onValueChange = {
                     val newPosition = (it * duration).toLong()
                     exoPlayer.seekTo(newPosition)
                     viewModel.seekTo(newPosition)
                 },
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth().height(6.dp)
             )
-
+            Spacer(Modifier.height(8.dp))
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween

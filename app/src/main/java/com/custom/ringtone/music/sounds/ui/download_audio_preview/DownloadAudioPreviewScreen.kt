@@ -28,6 +28,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -283,6 +284,21 @@ fun DownloadAudioPreviewScreen(
                         disabledActiveTrackColor = BackgroundBrand,
                         disabledInactiveTrackColor = BackgroundNeutral,
                     ),
+                    thumb = {
+                        Spacer(modifier = Modifier.size(0.dp))
+                    },
+                    track = { sliderState ->
+                        SliderDefaults.Track(
+                            sliderState = sliderState,
+                            modifier = Modifier.height(6.dp),
+                            colors = SliderDefaults.colors(
+                                activeTrackColor = BackgroundBrand,
+                                inactiveTrackColor = BackgroundNeutral
+                            ),
+                            drawStopIndicator = null,
+                            drawTick = { _, _ -> }
+                        )
+                    },
                     enabled = true,
                     onValueChange = {
                         val newPosition = (it * duration).toLong()
