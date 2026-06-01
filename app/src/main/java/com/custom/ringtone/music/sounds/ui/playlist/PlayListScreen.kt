@@ -23,10 +23,15 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -35,6 +40,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.media3.common.MediaItem
+import androidx.media3.common.Player
+import androidx.media3.exoplayer.ExoPlayer
 import com.custom.ringtone.music.sounds.R
 import com.custom.ringtone.music.sounds.components.RingtoneItemRow
 import com.custom.ringtone.music.sounds.ui.theme.AppTypography
@@ -57,6 +65,47 @@ fun PlaylistScreen(
         PlaylistTab.Downloads -> uiState.downloads.isEmpty()
         PlaylistTab.Favorites -> uiState.favorites.isEmpty()
     }
+    val playingAudioUrl by viewModel.playingAudioUrl.collectAsState()
+    val context = LocalContext.current
+    val player = remember { ExoPlayer.Builder(context).build() }
+    //https://dwork.dmobin.studio/l/1630?view=7299&task_code=rhcq0zkdr
+    DisposableEffect(player) {
+        val listener = object : Player.Listener {
+            override fun onPlaybackStateChanged(playbackState: Int) {
+                if (playbackState == Player.STATE_ENDED) {
+                    viewModel.onPlaybackCompleted()
+                }
+            }
+        }
+        player.addListener(listener)
+        onDispose {
+            player.removeListener(listener)
+            player.release()
+        }
+    }
+
+    LaunchedEffect(playingAudioUrl) {
+        val url = playingAudioUrl
+
+        if (url.isNullOrBlank()) {
+            player.stop()
+            player.clearMediaItems()
+        } else {
+            player.setMediaItem(MediaItem.fromUri(url))
+            player.prepare()
+        }
+    }
+
+    LaunchedEffect(isPlaying, playingAudioUrl) {
+        if (playingAudioUrl.isNullOrBlank()) return@LaunchedEffect
+
+        if (isPlaying) {
+            player.play()
+        } else {
+            player.pause()
+        }
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -107,7 +156,7 @@ fun PlaylistScreen(
                                 RingtoneItemRow(
                                     ringtone = download,
                                     onPlayClick = {
-                                        viewModel.togglePlaying(ringtoneId)
+                                        viewModel.togglePlaying(download)
                                     },
                                     isPlaying = currentPlayingId == ringtoneId && isPlaying,
                                     onSetClick = {
@@ -132,7 +181,7 @@ fun PlaylistScreen(
                                 RingtoneItemRow(
                                     ringtone = ringtone,
                                     onPlayClick = {
-                                        viewModel.togglePlaying(ringtoneId)
+                                        viewModel.togglePlaying(ringtone)
                                     },
                                     isPlaying = currentPlayingId == ringtoneId && isPlaying,
                                     onSetClick = {
