@@ -1,4 +1,4 @@
-package com.custom.ringtone.music.sounds.ui.audio_preview
+package com.custom.ringtone.music.sounds.ui.download_audio_preview
 
 import com.custom.ringtone.music.sounds.ui.theme.*
 
@@ -72,7 +72,7 @@ fun DownloadAudioPreviewScreen(
     ringtoneId: String,
     onBack: () -> Unit
 ) {
-    val viewModel: AudioPreviewScreenViewModel = hiltViewModel()
+    val viewModel: DownloadAudioPreviewScreenViewModel = hiltViewModel()
     val uiState by viewModel.uiState.collectAsState()
     val favoriteIds by viewModel.favoriteIds.collectAsState()
     val isFavorite = ringtoneId in favoriteIds
