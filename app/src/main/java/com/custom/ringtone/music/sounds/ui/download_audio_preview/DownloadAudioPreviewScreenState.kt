@@ -1,6 +1,6 @@
-package com.custom.ringtone.music.sounds.ui.audio_preview
+package com.custom.ringtone.music.sounds.ui.download_audio_preview
 
-data class AudioPreviewUiState(
+data class DownloadAudioPreviewUiState(
     val title: String = "",
     val audioPath: String = "",
     val duration: Long = 0L,

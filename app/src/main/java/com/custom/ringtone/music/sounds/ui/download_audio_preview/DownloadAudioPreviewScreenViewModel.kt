@@ -1,9 +1,8 @@
-package com.custom.ringtone.music.sounds.ui.audio_preview
+package com.custom.ringtone.music.sounds.ui.download_audio_preview
 
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.custom.ringtone.music.sounds.data.remote.api.ApiService
 import com.custom.ringtone.music.sounds.domain.Ringtone
 import com.custom.ringtone.music.sounds.domain.RingtoneRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -18,11 +17,11 @@ import com.custom.ringtone.music.sounds.util.SystemRingtoneHelper
 import javax.inject.Inject
 
 @HiltViewModel
-class AudioPreviewScreenViewModel @Inject constructor(
+class DownloadAudioPreviewScreenViewModel @Inject constructor(
     private val repository: RingtoneRepository
 ) : ViewModel() {
 
-    private val _uiState = MutableStateFlow(AudioPreviewUiState())
+    private val _uiState = MutableStateFlow(DownloadAudioPreviewUiState())
     val uiState = _uiState.asStateFlow()
 
     val favoriteIds =

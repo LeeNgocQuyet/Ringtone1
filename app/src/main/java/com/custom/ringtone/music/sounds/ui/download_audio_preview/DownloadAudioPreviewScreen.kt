@@ -1,4 +1,4 @@
-package com.custom.ringtone.music.sounds.ui.audio_preview
+package com.custom.ringtone.music.sounds.ui.download_audio_preview
 
 import com.custom.ringtone.music.sounds.ui.theme.*
 
@@ -6,6 +6,7 @@ import java.io.File
 import android.net.Uri
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -27,6 +28,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -71,7 +73,7 @@ fun DownloadAudioPreviewScreen(
     ringtoneId: String,
     onBack: () -> Unit
 ) {
-    val viewModel: AudioPreviewScreenViewModel = hiltViewModel()
+    val viewModel: DownloadAudioPreviewScreenViewModel = hiltViewModel()
     val uiState by viewModel.uiState.collectAsState()
     val favoriteIds by viewModel.favoriteIds.collectAsState()
     val isFavorite = ringtoneId in favoriteIds
@@ -224,7 +226,7 @@ fun DownloadAudioPreviewScreen(
                     contentAlignment = Alignment.Center
                 ) {
                     Image(
-                        painter = painterResource(R.drawable.bg_ringtone),
+                        painter = painterResource(R.drawable.bg_audio_preview),
                         contentDescription = null,
                         modifier = Modifier.size(280.dp)
                     )
@@ -248,14 +250,22 @@ fun DownloadAudioPreviewScreen(
                         )
                     }
 
-                    IconButton(onClick = {
-                        viewModel.toggleFavorite(ringtoneId)
-                    }) {
+                    Box(
+                        modifier = Modifier
+                            .size(40.dp)
+                            .clip(CircleShape)
+                            .background(Color.White.copy(alpha = 0.12f))
+                            .clickable { viewModel.toggleFavorite(ringtoneId) },
+                        contentAlignment = Alignment.Center
+                    ) {
                         Icon(
-                            painter = painterResource(if (isFavorite) R.drawable.ic_favorite_fullfill
-                            else R.drawable.ic_favorite),
+                            modifier = Modifier.size(20.dp),
+                            painter = painterResource(
+                                if (isFavorite) R.drawable.ic_favorite_fullfill
+                                else R.drawable.ic_favorite
+                            ),
                             contentDescription = null,
-                            tint = Color.Red
+                            tint = if (isFavorite) Color.Red else Color.White
                         )
                     }
                 }
@@ -274,6 +284,21 @@ fun DownloadAudioPreviewScreen(
                         disabledActiveTrackColor = BackgroundBrand,
                         disabledInactiveTrackColor = BackgroundNeutral,
                     ),
+                    thumb = {
+                        Spacer(modifier = Modifier.size(0.dp))
+                    },
+                    track = { sliderState ->
+                        SliderDefaults.Track(
+                            sliderState = sliderState,
+                            modifier = Modifier.height(6.dp),
+                            colors = SliderDefaults.colors(
+                                activeTrackColor = BackgroundBrand,
+                                inactiveTrackColor = BackgroundNeutral
+                            ),
+                            drawStopIndicator = null,
+                            drawTick = { _, _ -> }
+                        )
+                    },
                     enabled = true,
                     onValueChange = {
                         val newPosition = (it * duration).toLong()

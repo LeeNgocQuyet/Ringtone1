@@ -4,6 +4,7 @@ import com.custom.ringtone.music.sounds.ui.theme.*
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -295,7 +296,7 @@ fun AudioPreviewContent(
 
             Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                 Image(
-                    painter = painterResource(R.drawable.bg_ringtone),
+                    painter = painterResource(R.drawable.bg_audio_preview),
                     contentDescription = null,
                     modifier = Modifier.size(280.dp)
                 )
@@ -314,12 +315,20 @@ fun AudioPreviewContent(
                         )
                     )
                 }
-                IconButton(onClick = {
-                    viewModel.toggleFavorite(data.ringtoneId)
-                }) {
+                Box(
+                    modifier = Modifier
+                        .size(40.dp)
+                        .clip(CircleShape)
+                        .background(Color.White.copy(alpha = 0.12f))
+                        .clickable { viewModel.toggleFavorite() },
+                    contentAlignment = Alignment.Center
+                ) {
                     Icon(
-                        painter = painterResource(if (isFavorite) R.drawable.ic_favorite_fullfill
-                        else R.drawable.ic_favorite),
+                        modifier = Modifier.size(20.dp),
+                        painter = painterResource(
+                            if (isFavorite) R.drawable.ic_favorite_fullfill
+                            else R.drawable.ic_favorite
+                        ),
                         contentDescription = null,
                         tint = if (isFavorite) Color.Red else Color.White
                     )
@@ -333,14 +342,29 @@ fun AudioPreviewContent(
                     activeTrackColor = BackgroundBrand,
                     inactiveTrackColor = BackgroundNeutral
                 ),
+                thumb = {
+                    Spacer(modifier = Modifier.size(0.dp))
+                },
+                track = { sliderState ->
+                    SliderDefaults.Track(
+                        sliderState = sliderState,
+                        modifier = Modifier.height(6.dp),
+                        colors = SliderDefaults.colors(
+                            activeTrackColor = BackgroundBrand,
+                            inactiveTrackColor = BackgroundNeutral
+                        ),
+                        drawStopIndicator = null,
+                        drawTick = { _, _ -> }
+                    )
+                },
                 onValueChange = {
                     val newPosition = (it * duration).toLong()
                     exoPlayer.seekTo(newPosition)
                     viewModel.seekTo(newPosition)
                 },
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth().height(6.dp)
             )
-
+            Spacer(Modifier.height(8.dp))
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
@@ -427,7 +451,7 @@ fun AudioPreviewContent(
             ) {
                 Text(
                     text = if (data.isDownloaded) stringResource(R.string.set_ring_tone) else stringResource(R.string.download_screen),
-                    color = Color.White,
+                    color = ContentOnSecondary,
                     fontWeight = FontWeight.Bold
                 )
             }
