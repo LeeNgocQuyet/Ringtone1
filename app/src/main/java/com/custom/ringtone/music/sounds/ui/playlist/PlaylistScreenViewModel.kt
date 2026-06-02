@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.custom.ringtone.music.sounds.domain.Ringtone
 import com.custom.ringtone.music.sounds.domain.RingtoneRepository
+import com.custom.ringtone.music.sounds.util.AudioSource
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -24,6 +25,11 @@ class PlaylistScreenViewModel @Inject constructor(
     private val selectedTab = MutableStateFlow<PlaylistTab>(PlaylistTab.Downloads)
 
     private val downloadedRingtones = repository.observeDownloadedRingtones()
+        .map { downloads ->
+            downloads.filter { ringtone ->
+                ringtone.source == AudioSource.TIKTOK
+            }
+        }
         .catch {
             emit(emptyList())
         }

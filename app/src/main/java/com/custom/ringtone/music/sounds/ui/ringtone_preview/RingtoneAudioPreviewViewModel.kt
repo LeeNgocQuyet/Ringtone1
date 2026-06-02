@@ -136,7 +136,10 @@ class RingtoneAudioPreviewScreenViewModel @Inject constructor(
         viewModelScope.launch(Dispatchers.IO) {
             try {
                 val ringtoneEntity = repository.getDownloadedRingtoneById(ringtoneId)
-                deleteExternalCopies(appContext, ringtoneEntity?.filePath)
+                    ?: return@launch
+                if (ringtoneEntity.source != AudioSource.TIKTOK) return@launch
+
+                deleteExternalCopies(appContext, ringtoneEntity.filePath)
 
                 repository.deleteDownloadedRingtoneById(ringtoneId)
                 repository.removeFavorite(ringtoneId)

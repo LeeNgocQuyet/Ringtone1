@@ -221,7 +221,7 @@ fun MainScreen(
                     onOpenCategory = onOpenCategory)
 
                 MainTab.Download -> DownloadScreen(
-                    onOpenDownload = onOpenDownload,
+                    onOpenPlayer = onOpenPlayer,
                     onOpenAudioInfo = onOpenAudioInfo,
                     onOpenErrorScreen = onOpenErrorInfo,
                     onOpenDownloadHistory = onOpenDownloadHistory

@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.custom.ringtone.music.sounds.R
 import com.custom.ringtone.music.sounds.domain.Ringtone
 import com.custom.ringtone.music.sounds.domain.RingtoneRepository
+import com.custom.ringtone.music.sounds.util.AudioSource
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -14,6 +15,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import kotlin.collections.filter
 
 @HiltViewModel
 class DownloadHistoryScreenViewModel @Inject constructor(
@@ -21,6 +23,11 @@ class DownloadHistoryScreenViewModel @Inject constructor(
 ) : ViewModel() {
 
     val downloadHistoryState = repository.observeDownloadedRingtones()
+        .map { downloads ->
+            downloads.filter { ringtone ->
+                ringtone.source == AudioSource.TIKTOK
+            }
+        }
         .map<List<Ringtone>, DownloadHistoryState> { downloads ->
             DownloadHistoryState.Success(downloads)
         }

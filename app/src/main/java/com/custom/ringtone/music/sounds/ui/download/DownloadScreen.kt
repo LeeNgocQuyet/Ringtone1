@@ -61,7 +61,7 @@ import com.custom.ringtone.music.sounds.data.remote.dto.TikTokData
 @Composable
 fun DownloadScreen(
     viewModel: DownloadScreenViewModel = hiltViewModel<DownloadScreenViewModel>(),
-    onOpenDownload: (String) -> Unit,
+    onOpenPlayer: (String) -> Unit,
     onOpenAudioInfo: (TikTokData) -> Unit,
     onOpenErrorScreen: () -> Unit,
     onOpenDownloadHistory: () -> Unit
@@ -320,7 +320,7 @@ fun DownloadScreen(
                     viewModel.togglePlaying(ringtoneId)
                 },
                 onSetClick = {
-                    onOpenDownload(ringtoneId)
+                    onOpenPlayer(ringtoneId)
                 },
                 onFavorite = {
                     viewModel.toggleFavorite(ringtone)

@@ -183,9 +183,12 @@ fun AppNavigation() {
                     AudioDownloadScreen(
                         data = downloadData,
                         onContinue = {
-                            ringtoneId?.let {
+                            ringtoneId?.let { id ->
+                                while (backStack.lastOrNull() !is MainRoute) {
+                                    backStack.removeLastOrNull()
+                                }
                                 backStack.add(
-                                    Routes.AudioPreviewRoute(it)
+                                    Routes.RingtoneAudioPreviewRoute(id)
                                 )
                             }
                         },
@@ -232,7 +235,7 @@ fun AppNavigation() {
                 entry<Routes.DownloadHistoryRoute> {
                     DownloadHistoryScreen(
                         onBack = { backStack.removeLastOrNull() },
-                        onOpenPlayer = { backStack.add(Routes.AudioPreviewRoute(it)) },
+                        onOpenPlayer = { backStack.add(Routes.RingtoneAudioPreviewRoute(it)) },
                     )
                 }
             },
