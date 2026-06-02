@@ -10,13 +10,12 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells.*
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
@@ -32,7 +31,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -95,7 +93,6 @@ fun CategoryScreen(
 
                     CategoryItem(
                         title = category.name,
-                        amount = 0,
                         onClick = {
                             onOpenCategory(category.id.toString(),category.name)
                         }
@@ -112,7 +109,6 @@ fun CategoryScreen(
 @Composable
 fun CategoryItem(
     title: String,
-    amount: Int,
     onClick: () -> Unit
 ) {
 
@@ -127,11 +123,10 @@ fun CategoryItem(
                 )
             .border(
                 width = 1.dp,
-                brush = Brush.linearGradient(
+                brush = Brush.verticalGradient(
                     colors = listOf(
-                        ContentSecondary,
-                        ContentSecondary
-                            .copy(alpha = 0.4f)
+                        ContentSecondary.copy(alpha = 0f),
+                        ContentSecondary.copy(alpha = 1f)
                     )
                 ),
                 shape = RoundedCornerShape(20.dp)
@@ -140,26 +135,13 @@ fun CategoryItem(
                 onClick()
             }
     ) {
-
-        Column(
-            modifier = Modifier.fillMaxSize()
-        ) {
             Image(
                 painter = painterResource(R.drawable.bg_category_item),
                 contentDescription = null,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(170.dp),
-                contentScale = ContentScale.Crop
+                modifier = Modifier.align(Alignment.TopCenter).size(200.dp).padding(8.dp),
             )
-
-            Column(
-                modifier = Modifier
-                    .padding(horizontal = 14.dp)
-                    .padding(top = 10.dp)
-            ) {
-
                 Text(
+                    modifier = Modifier.align(Alignment.BottomStart).padding(start = 16.dp,top = 8.dp,bottom = 16.dp,end = 8.dp),
                     text = title,
                     style = AppTypography.labelLarge.copy(
                         fontSize = 16.sp,
@@ -167,18 +149,5 @@ fun CategoryItem(
                     ),
                     color = ContentDefault
                 )
-
-                Spacer(modifier = Modifier.height(4.dp))
-
-                Text(
-                    text = amount.toString(),
-                    style = AppTypography.bodyMedium.copy(
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.W500
-                    ),
-                    color = ContentSubtlest
-                )
-            }
-        }
     }
 }
