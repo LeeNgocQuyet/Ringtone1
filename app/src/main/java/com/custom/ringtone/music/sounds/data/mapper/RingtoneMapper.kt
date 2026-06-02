@@ -6,6 +6,7 @@ import com.custom.ringtone.music.sounds.data.local.entity.FavoriteEntity
 import com.custom.ringtone.music.sounds.data.local.entity.DownloadedRingtoneEntity
 import com.custom.ringtone.music.sounds.domain.Ringtone
 import com.custom.ringtone.music.sounds.domain.RingtoneAudioPreview
+import com.custom.ringtone.music.sounds.util.AudioSource
 import java.io.File
 
 
@@ -16,6 +17,7 @@ fun Ringtone.toFavoriteEntity(): FavoriteEntity {
         categoryId = categoryId ?: 0,
         duration = duration,
         audioUrl = audioPath ?: "",
+        source = source ?: AudioSource.RINGTONE,
     )
 }
 fun FavoriteEntity.toDomain(): Ringtone {
@@ -26,7 +28,8 @@ fun FavoriteEntity.toDomain(): Ringtone {
         audioPath = audioUrl,
         categoryId = categoryId,
         image = null,
-        watchCount = null
+        watchCount = null,
+        source = source,
     )
 }
 fun DownloadedRingtoneEntity.toDomain(): Ringtone {
@@ -37,7 +40,8 @@ fun DownloadedRingtoneEntity.toDomain(): Ringtone {
         audioPath = audioUrl,
         categoryId = null,
         image = coverUrl,
-        watchCount = plays
+        watchCount = plays,
+        source = source,
     )
 }
 
@@ -66,6 +70,7 @@ fun TikTokDownloadEntity.toDownloadedRingtoneEntity(): DownloadedRingtoneEntity 
         plays = 0,
         cachedAt = downloadedAt,
         filePath = filePath,
-        position = 0
+        position = 0,
+        source = AudioSource.TIKTOK,
     )
 }

@@ -1,6 +1,8 @@
 package com.custom.ringtone.music.sounds.data.local.entity
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
+import com.custom.ringtone.music.sounds.util.AudioSource
 
 @Entity(
     tableName = "ringtones",
@@ -18,4 +20,6 @@ data class DownloadedRingtoneEntity(
     val plays: Int,
     val cachedAt: Long,
     val filePath: String?,
+    @ColumnInfo(defaultValue = "'RINGTONE'")
+    val source: AudioSource = AudioSource.RINGTONE,
 )
