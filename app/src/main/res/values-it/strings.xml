@@ -32,6 +32,7 @@
     <string name="connection_timeout">Timeout di connessione</string>
     <string name="connection_timeout_description">Il server ha impiegato troppo tempo a rispondere. Controlla la connessione e riprova.</string>
     <string name="button_time_out">Riprova</string>
+    <string name="button_more">Altro</string>
     <string name="audio_info_title">Info audio</string>
     <string name="audio_info_video_title">Titolo video</string>
     <string name="audio_info_author">Autore</string>

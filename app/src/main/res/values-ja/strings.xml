@@ -32,6 +32,7 @@
     <string name="connection_timeout">接続タイムアウト</string>
     <string name="connection_timeout_description">サーバーの応答に時間がかかりすぎました。接続を確認して、もう一度お試しください。</string>
     <string name="button_time_out">再試行</string>
+    <string name="button_more">もっと見る</string>
     <string name="audio_info_title">音声情報</string>
     <string name="audio_info_video_title">動画タイトル</string>
     <string name="audio_info_author">作者</string>

@@ -61,6 +61,7 @@ import com.custom.ringtone.music.sounds.components.DeleteRingtoneDialog
 import com.custom.ringtone.music.sounds.components.SetRingtoneSuccessDialog
 import com.custom.ringtone.music.sounds.ui.theme.AppTypography
 import androidx.core.net.toUri
+import com.custom.ringtone.music.sounds.util.AudioSource
 import com.custom.ringtone.music.sounds.util.RingtoneType
 import com.custom.ringtone.music.sounds.util.canWriteSettings
 import com.custom.ringtone.music.sounds.util.formatDurationMillisecond
@@ -160,6 +161,7 @@ fun AudioPreviewContent(
     val data = state.data
     val favoriteIds by viewModel.favoriteIds.collectAsState()
     val isFavorite = data.ringtoneId in favoriteIds
+    val canDelete = state.ringtone.source == AudioSource.TIKTOK
     val duration = data.duration
     var showAssignDialog by remember { mutableStateOf(false) }
     var showSuccessDialog by remember { mutableStateOf(false) }
@@ -267,7 +269,7 @@ fun AudioPreviewContent(
                     BackNavigationIconButton(onClick = onBack)
                 },
                 actions = {
-                    if (data.isDownloaded) {
+                    if (canDelete) {
                         IconButton(onClick = {
                             showDeleteDialog = true
                         }) {

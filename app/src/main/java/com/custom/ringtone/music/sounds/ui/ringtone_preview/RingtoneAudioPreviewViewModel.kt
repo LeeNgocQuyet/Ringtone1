@@ -30,6 +30,7 @@ import java.io.File
 import javax.inject.Inject
 import androidx.core.net.toUri
 import com.custom.ringtone.music.sounds.R
+import com.custom.ringtone.music.sounds.util.AudioSource
 import com.custom.ringtone.music.sounds.util.RingtoneType
 import com.custom.ringtone.music.sounds.util.SystemRingtoneHelper
 
@@ -135,7 +136,10 @@ class RingtoneAudioPreviewScreenViewModel @Inject constructor(
         viewModelScope.launch(Dispatchers.IO) {
             try {
                 val ringtoneEntity = repository.getDownloadedRingtoneById(ringtoneId)
-                deleteExternalCopies(appContext, ringtoneEntity?.filePath)
+                    ?: return@launch
+                if (ringtoneEntity.source != AudioSource.TIKTOK) return@launch
+
+                deleteExternalCopies(appContext, ringtoneEntity.filePath)
 
                 repository.deleteDownloadedRingtoneById(ringtoneId)
                 repository.removeFavorite(ringtoneId)
@@ -263,8 +267,9 @@ class RingtoneAudioPreviewScreenViewModel @Inject constructor(
                     audioUrl = Uri.fromFile(File(file.absolutePath)).toString(),
                     plays = 0,
                     cachedAt = System.currentTimeMillis(),
-                    filePath = file.absolutePath
-                    )
+                    filePath = file.absolutePath,
+                    source = AudioSource.RINGTONE,
+                )
 
                 repository.saveDownloadedRingtone(ringtoneDomain)
 

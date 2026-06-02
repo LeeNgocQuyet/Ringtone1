@@ -1,5 +1,6 @@
 package com.custom.ringtone.music.sounds.domain
 
+import com.custom.ringtone.music.sounds.util.AudioSource
 import com.google.gson.annotations.SerializedName
 
 data class Ringtone(
@@ -12,5 +13,6 @@ data class Ringtone(
     @SerializedName("audio_path")
     val audioPath: String?,
     val image: String?,
-    val duration: Long
+    val duration: Long,
+    val source: AudioSource? = AudioSource.RINGTONE,
 )

@@ -32,6 +32,7 @@
     <string name="connection_timeout">Tempo de conexão esgotado</string>
     <string name="connection_timeout_description">O servidor demorou muito para responder. Verifique sua conexão e tente novamente.</string>
     <string name="button_time_out">Tentar novamente</string>
+    <string name="button_more">Mais</string>
     <string name="audio_info_title">Informações do áudio</string>
     <string name="audio_info_video_title">Título do vídeo</string>
     <string name="audio_info_author">Autor</string>

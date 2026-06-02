@@ -32,6 +32,7 @@
     <string name="connection_timeout">Connection Timeout</string>
     <string name="connection_timeout_description">The server took too long to respond. Please check your connection and try again.</string>
     <string name="button_time_out">Retry</string>
+    <string name="button_more">More</string>
     <string name="audio_info_title">Audio info</string>
     <string name="audio_info_video_title">Video title</string>
     <string name="audio_info_author">Author</string>

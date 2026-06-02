@@ -5,6 +5,7 @@ import com.custom.ringtone.music.sounds.ui.theme.*
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -60,9 +61,10 @@ import com.custom.ringtone.music.sounds.data.remote.dto.TikTokData
 @Composable
 fun DownloadScreen(
     viewModel: DownloadScreenViewModel = hiltViewModel<DownloadScreenViewModel>(),
-    onOpenDownload: (String) -> Unit,
+    onOpenPlayer: (String) -> Unit,
     onOpenAudioInfo: (TikTokData) -> Unit,
-    onOpenErrorScreen: () -> Unit
+    onOpenErrorScreen: () -> Unit,
+    onOpenDownloadHistory: () -> Unit
 ) {
     var link by remember { mutableStateOf("") }
     val context = LocalContext.current
@@ -297,10 +299,12 @@ fun DownloadScreen(
                         color = ContentDefault
                     )
                 )
+                Spacer(modifier = Modifier.width(20.dp))
+                MoreButton(onClick = onOpenDownloadHistory)
             }
                 }
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(4.dp))
         }
 
         items(
@@ -316,7 +320,7 @@ fun DownloadScreen(
                     viewModel.togglePlaying(ringtoneId)
                 },
                 onSetClick = {
-                    onOpenDownload(ringtoneId)
+                    onOpenPlayer(ringtoneId)
                 },
                 onFavorite = {
                     viewModel.toggleFavorite(ringtone)
@@ -328,5 +332,34 @@ fun DownloadScreen(
         item {
             Spacer(modifier = Modifier.height(16.dp))
         }
+    }
+}
+
+@Composable
+fun MoreButton(
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit = {}
+){
+    Row(
+        modifier = modifier
+            .clickable { onClick() },
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = stringResource(R.string.button_more),
+            style = AppTypography.labelMedium.copy(
+                fontSize = 14.sp,
+                fontWeight = FontWeight.W600,
+                color = ContentBrand
+            )
+        )
+        Spacer(modifier = Modifier.width(4.dp))
+
+        Icon(
+            painter = painterResource(R.drawable.ic_arrow_left_right),
+            contentDescription = stringResource(R.string.button_more),
+            tint = ContentBrand,
+            modifier = Modifier.size(16.dp)
+        )
     }
 }
