@@ -42,7 +42,9 @@ class CategoryListScreenViewModel @AssistedInject constructor(
     val ringtones: Flow<PagingData<Ringtone>> = Pager(
         config = PagingConfig(pageSize = 25, enablePlaceholders = false),
         pagingSourceFactory = {
-            RingtonePagingSource(api, categoryId = navKey.categoryId)
+            if (navKey.categoryId.isNotBlank())
+                RingtonePagingSource(api, categoryId = navKey.categoryId)
+            else RingtonePagingSource(api, null)
         }
     ).flow
         .cachedIn(viewModelScope)
