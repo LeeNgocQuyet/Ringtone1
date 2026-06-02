@@ -233,7 +233,7 @@ fun MainScreen(
                 MainTab.Playlist -> PlaylistScreen(
                     onOpenPlayer = onOpenPlayer,
                     onOpenDownloadScreen = { selectedTab = MainTab.Download },
-                    onOpenCategoryScreen = { selectedTab = MainTab.Category }
+                    onOpenHomeScreen = { selectedTab = MainTab.Home }
                 )
             }
         }
