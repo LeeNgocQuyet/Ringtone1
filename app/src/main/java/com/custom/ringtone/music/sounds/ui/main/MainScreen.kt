@@ -75,6 +75,7 @@ fun MainScreen(
     onOpenSetting: () -> Unit,
     onOpenAudioInfo: (TikTokData) -> Unit,
     onOpenErrorInfo: () -> Unit,
+    onOpenDownloadHistory: () -> Unit
 ) {
     val context = LocalContext.current
     var showPermissionDialog by remember { mutableStateOf(false) }
@@ -222,7 +223,8 @@ fun MainScreen(
                 MainTab.Download -> DownloadScreen(
                     onOpenDownload = onOpenDownload,
                     onOpenAudioInfo = onOpenAudioInfo,
-                    onOpenErrorScreen = onOpenErrorInfo
+                    onOpenErrorScreen = onOpenErrorInfo,
+                    onOpenDownloadHistory = onOpenDownloadHistory
                 )
 
                 MainTab.Category -> CategoryScreen(onOpenCategory = onOpenCategory)

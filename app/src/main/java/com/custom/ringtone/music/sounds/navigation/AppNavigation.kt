@@ -31,6 +31,7 @@ import com.custom.ringtone.music.sounds.ui.ringtone_preview.RingtoneAudioPreview
 import com.custom.ringtone.music.sounds.ui.category_list.CategoryListScreen
 import com.custom.ringtone.music.sounds.ui.category_list.CategoryListScreenViewModel
 import com.custom.ringtone.music.sounds.ui.download_audio_preview.DownloadAudioPreviewScreen
+import com.custom.ringtone.music.sounds.ui.download_history.DownloadHistoryScreen
 import com.custom.ringtone.music.sounds.ui.main.MainScreen
 import com.google.gson.Gson
 import com.custom.ringtone.music.sounds.ui.onboarding.OnboardingScreen
@@ -134,7 +135,9 @@ fun AppNavigation() {
                         onOpenAudioInfo = { data ->
                             backStack.add(AudioInfoRoute(Gson().toJson(data)))
                         },
-                        onOpenErrorInfo = { backStack.add(Routes.AudioErrorRoute) })
+                        onOpenErrorInfo = { backStack.add(Routes.AudioErrorRoute) },
+                        onOpenDownloadHistory = { backStack.add(Routes.DownloadHistoryRoute) }
+                    )
                 }
 
                 entry<Routes.SearchRoute> {
@@ -224,6 +227,12 @@ fun AppNavigation() {
                         viewModel = viewModel,
                         onBack = { backStack.removeLastOrNull() },
                         onOpenPlayer = { backStack.add(Routes.RingtoneAudioPreviewRoute(it)) },
+                    )
+                }
+                entry<Routes.DownloadHistoryRoute> {
+                    DownloadHistoryScreen(
+                        onBack = { backStack.removeLastOrNull() },
+                        onOpenPlayer = { backStack.add(Routes.AudioPreviewRoute(it)) },
                     )
                 }
             },
