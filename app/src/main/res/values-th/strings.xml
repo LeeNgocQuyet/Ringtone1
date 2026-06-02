@@ -1,5 +1,9 @@
 <resources>
     <string name="app_name">Ringtone Music</string>
+    <string name="main_tab_home">หน้าแรก</string>
+    <string name="main_tab_download">ดาวน์โหลด</string>
+    <string name="main_tab_category">หมวดหมู่</string>
+    <string name="main_tab_playlist">เพลย์ลิสต์</string>
 
     <string name="download_screen">ดาวน์โหลด</string>
     <string name="download_tik_audio">ดาวน์โหลดเสียง Tik</string>

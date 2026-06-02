@@ -1,5 +1,9 @@
 <resources>
     <string name="app_name">Ringtone Music</string>
+    <string name="main_tab_home">Ana Sayfa</string>
+    <string name="main_tab_download">İndir</string>
+    <string name="main_tab_category">Kategori</string>
+    <string name="main_tab_playlist">Çalma Listesi</string>
     <string name="download_screen">İndir</string>
     <string name="download_tik_audio">Tik sesini indir</string>
     <string name="paste_tik_link">Yüksek kaliteli zil sesleri oluşturmak için Tik video bağlantısını yapıştırın.</string>

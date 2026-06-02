@@ -1,5 +1,9 @@
 <resources>
     <string name="app_name">Ringtone Music</string>
+    <string name="main_tab_home">Inicio</string>
+    <string name="main_tab_download">Descargar</string>
+    <string name="main_tab_category">Categoría</string>
+    <string name="main_tab_playlist">Lista de reproducción</string>
     <string name="download_screen">Descargar</string>
     <string name="download_tik_audio">Descargar audio de Tik</string>
     <string name="paste_tik_link">Pega el enlace del video de Tik para crear tonos de alta calidad.</string>

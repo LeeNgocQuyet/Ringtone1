@@ -1,5 +1,9 @@
 <resources>
     <string name="app_name">Ringtone Music</string>
+    <string name="main_tab_home">ホーム</string>
+    <string name="main_tab_download">ダウンロード</string>
+    <string name="main_tab_category">カテゴリ</string>
+    <string name="main_tab_playlist">プレイリスト</string>
     <string name="download_screen">ダウンロード</string>
     <string name="download_tik_audio">Tikの音声をダウンロード</string>
     <string name="paste_tik_link">Tik動画のリンクを貼り付けて、高品質な着信音を作成しましょう。</string>
