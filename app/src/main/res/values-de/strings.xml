@@ -40,6 +40,7 @@
     <string name="connection_timeout">Verbindungszeitüberschreitung</string>
     <string name="connection_timeout_description">Der Server hat zu lange gebraucht, um zu antworten. Bitte überprüfen Sie Ihre Verbindung und versuchen Sie es erneut.</string>
     <string name="button_time_out">Erneut versuchen</string>
+    <string name="button_more">Mehr</string>
 
     <string name="audio_info_title">Audio-Info</string>
     <string name="audio_info_video_title">Videotitel</string>

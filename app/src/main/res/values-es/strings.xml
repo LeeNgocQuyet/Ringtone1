@@ -32,6 +32,7 @@
     <string name="connection_timeout">Tiempo de conexión agotado</string>
     <string name="connection_timeout_description">El servidor tardó demasiado en responder. Comprueba tu conexión e inténtalo de nuevo.</string>
     <string name="button_time_out">Reintentar</string>
+    <string name="button_more">Más</string>
     <string name="audio_info_title">Información del audio</string>
     <string name="audio_info_video_title">Título del video</string>
     <string name="audio_info_author">Autor</string>

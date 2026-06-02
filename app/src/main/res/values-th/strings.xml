@@ -40,6 +40,7 @@
     <string name="connection_timeout">หมดเวลาการเชื่อมต่อ</string>
     <string name="connection_timeout_description">เซิร์ฟเวอร์ใช้เวลาตอบนานเกินไป กรุณาตรวจสอบการเชื่อมต่อและลองอีกครั้ง</string>
     <string name="button_time_out">ลองอีกครั้ง</string>
+    <string name="button_more">เพิ่มเติม</string>
 
     <string name="audio_info_title">ข้อมูลเสียง</string>
     <string name="audio_info_video_title">ชื่อวิดีโอ</string>

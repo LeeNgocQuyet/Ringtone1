@@ -40,6 +40,7 @@
     <string name="connection_timeout">Hết thời gian kết nối</string>
     <string name="connection_timeout_description">Máy chủ phản hồi quá lâu. Vui lòng kiểm tra kết nối và thử lại.</string>
     <string name="button_time_out">Thử lại</string>
+    <string name="button_more">Xem thêm</string>
 
     <string name="audio_info_title">Thông tin âm thanh</string>
     <string name="audio_info_video_title">Tiêu đề video</string>

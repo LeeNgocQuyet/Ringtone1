@@ -40,6 +40,7 @@
     <string name="connection_timeout">Délai de connexion dépassé</string>
     <string name="connection_timeout_description">Le serveur a mis trop de temps à répondre. Veuillez vérifier votre connexion et réessayer.</string>
     <string name="button_time_out">Réessayer</string>
+    <string name="button_more">Plus</string>
 
     <string name="audio_info_title">Infos audio</string>
     <string name="audio_info_video_title">Titre de la vidéo</string>

@@ -32,6 +32,7 @@
     <string name="connection_timeout">Bağlantı zaman aşımı</string>
     <string name="connection_timeout_description">Sunucu yanıt vermek için çok uzun sürdü. Bağlantınızı kontrol edip tekrar deneyin.</string>
     <string name="button_time_out">Yeniden dene</string>
+    <string name="button_more">Daha fazla</string>
     <string name="audio_info_title">Ses bilgisi</string>
     <string name="audio_info_video_title">Video başlığı</string>
     <string name="audio_info_author">Yazar</string>

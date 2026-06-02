@@ -32,6 +32,7 @@
     <string name="connection_timeout">Waktu Koneksi Habis</string>
     <string name="connection_timeout_description">Server terlalu lama merespons. Periksa koneksi Anda dan coba lagi.</string>
     <string name="button_time_out">Coba Lagi</string>
+    <string name="button_more">Lainnya</string>
     <string name="audio_info_title">Info audio</string>
     <string name="audio_info_video_title">Judul video</string>
     <string name="audio_info_author">Penulis</string>
