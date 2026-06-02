@@ -312,6 +312,7 @@ fun FeaturedBannerSection(
     onOpenCategory: (String, String) -> Unit = { _, _ -> }
 ) {
     val playLabel = stringResource(R.string.play)
+    val topRingtonesLabel = stringResource(R.string.top_ringtones)
 
     Box(
         modifier = modifier
@@ -321,7 +322,7 @@ fun FeaturedBannerSection(
                 onClickLabel = playLabel,
                 role = Role.Button
             ) {
-                onOpenCategory("9", "Trending")
+                onOpenCategory("", topRingtonesLabel)
             }
     ) {
         Image(
