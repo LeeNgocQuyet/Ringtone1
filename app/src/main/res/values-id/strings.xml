@@ -1,5 +1,9 @@
 <resources>
     <string name="app_name">Ringtone Music</string>
+    <string name="main_tab_home">Beranda</string>
+    <string name="main_tab_download">Unduh</string>
+    <string name="main_tab_category">Kategori</string>
+    <string name="main_tab_playlist">Playlist</string>
     <string name="download_screen">Unduh</string>
     <string name="download_tik_audio">Unduh Audio Tik</string>
     <string name="paste_tik_link">Tempel tautan video Tik untuk membuat nada dering berkualitas tinggi.</string>

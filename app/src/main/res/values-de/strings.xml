@@ -1,5 +1,9 @@
 <resources>
     <string name="app_name">Ringtone Music</string>
+    <string name="main_tab_home">Startseite</string>
+    <string name="main_tab_download">Herunterladen</string>
+    <string name="main_tab_category">Kategorie</string>
+    <string name="main_tab_playlist">Wiedergabeliste</string>
 
     <string name="download_screen">Herunterladen</string>
     <string name="download_tik_audio">Tik-Audio herunterladen</string>

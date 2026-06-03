@@ -36,7 +36,10 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -53,7 +56,8 @@ fun RingtoneItemRow(
     onPlayClick: () -> Unit,
     onSetClick: () -> Unit,
     onFavorite: () -> Unit,
-    isFavorite: Boolean
+    isFavorite: Boolean,
+    highlightQuery: String = ""
 ) {
     val offsetX = remember { Animatable(0f) }
     Box(
@@ -127,13 +131,18 @@ fun RingtoneItemRow(
                     .weight(1f)
                     .padding(horizontal = 16.dp)
             ) {
+                val title = ringtone.name ?: "Unknown"
+                val titleColor = if (!isPlaying) ContentDefault else ContentBrand
                 Text(
-                    text = ringtone.name ?: "Unknown",
+                    text = highlightTitle(
+                        title = title,
+                        query = highlightQuery,
+                        highlightColor = ContentBrand
+                    ),
                     style = AppTypography.labelLarge.copy(
                         fontSize = 16.sp,
                         fontWeight = FontWeight.W600,
-                        color = if (!isPlaying) ContentDefault
-                        else ContentBrand
+                        color = titleColor
                     )
                 )
                 Text(
@@ -194,4 +203,34 @@ fun RingtoneItemRow(
             color = BorderBold.copy(alpha = 0.7f)
         )
     }
+}
+
+private fun highlightTitle(
+    title: String,
+    query: String,
+    highlightColor: Color
+) = buildAnnotatedString {
+    val trimmedQuery = query.trim()
+    if (trimmedQuery.isEmpty()) {
+        append(title)
+        return@buildAnnotatedString
+    }
+
+    var currentIndex = 0
+    while (currentIndex < title.length) {
+        val matchIndex = title.indexOf(
+            string = trimmedQuery,
+            startIndex = currentIndex,
+            ignoreCase = true
+        )
+        if (matchIndex == -1) break
+
+        append(title.substring(currentIndex, matchIndex))
+        withStyle(SpanStyle(color = highlightColor)) {
+            append(title.substring(matchIndex, matchIndex + trimmedQuery.length))
+        }
+        currentIndex = matchIndex + trimmedQuery.length
+    }
+
+    append(title.substring(currentIndex))
 }

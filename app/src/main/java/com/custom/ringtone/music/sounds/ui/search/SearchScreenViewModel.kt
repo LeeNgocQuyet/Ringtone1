@@ -5,8 +5,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.Pager
 import androidx.paging.PagingConfig
-import androidx.paging.PagingSource
-import androidx.paging.PagingState
 import androidx.paging.cachedIn
 import com.custom.ringtone.music.sounds.data.datastore.DataStoreManager
 import com.custom.ringtone.music.sounds.data.remote.api.ApiService
@@ -90,8 +88,17 @@ class SearchScreenViewModel @Inject constructor(
                 _uiState.update { it.copy(history = history) }
             }
         }
+        viewModelScope.launch {
+            uiState
+                .map { it.query.trim() }
+                .debounce(400L)
+                .distinctUntilChanged()
+                .collect { query ->
+                    _submittedQuery.value = query
+                    _uiState.update { it.copy(submittedQuery = query) }
+                }
+        }
     }
-
 
     fun onQueryChange(query: String) {
         _uiState.update { it.copy(query = query) }

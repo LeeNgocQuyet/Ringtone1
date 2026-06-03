@@ -52,7 +52,7 @@ import com.custom.ringtone.music.sounds.ui.theme.White
 fun PlaylistScreen(
     onOpenPlayer: (String) -> Unit,
     onOpenDownloadScreen: () -> Unit,
-    onOpenCategoryScreen: () -> Unit
+    onOpenHomeScreen: () -> Unit
 ) {
     val viewModel: PlaylistScreenViewModel = hiltViewModel()
 
@@ -135,7 +135,7 @@ fun PlaylistScreen(
                     onClick = if (uiState.selectedTab == PlaylistTab.Downloads) {
                         onOpenDownloadScreen
                     } else {
-                        onOpenCategoryScreen
+                        onOpenHomeScreen
                     }
                 )
             }

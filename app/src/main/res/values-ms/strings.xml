@@ -1,5 +1,9 @@
 <resources>
     <string name="app_name">Ringtone Music</string>
+    <string name="main_tab_home">Utama</string>
+    <string name="main_tab_download">Muat Turun</string>
+    <string name="main_tab_category">Kategori</string>
+    <string name="main_tab_playlist">Senarai Main</string>
 
     <string name="download_screen">Muat turun</string>
     <string name="download_tik_audio">Muat turun audio Tik</string>

@@ -160,7 +160,8 @@ fun SearchScreen(
                     isPlaying = isPlaying,
                     onPlayClick = viewModel::togglePlaying,
                     onSetClick = onOpenPlayer,
-                    onFavorite = viewModel::toggleFavorite
+                    onFavorite = viewModel::toggleFavorite,
+                    highlightQuery = state.submittedQuery
                 )
             }
 
@@ -200,6 +201,7 @@ private fun LazyListScope.pagingSection(
     onPlayClick: (String) -> Unit,
     onSetClick: (String) -> Unit,
     onFavorite: (Ringtone) -> Unit,
+    highlightQuery: String = "",
 ) {
     when (val refresh = items.loadState.refresh) {
         is LoadState.Loading -> {
@@ -237,7 +239,8 @@ private fun LazyListScope.pagingSection(
                     onPlayClick = { onPlayClick(ringtone.id) },
                     onSetClick = { onSetClick(ringtone.id) },
                     onFavorite = { onFavorite(ringtone) },
-                    isFavorite = ringtone.id in favoriteIds
+                    isFavorite = ringtone.id in favoriteIds,
+                    highlightQuery = highlightQuery
                 )
             }
 

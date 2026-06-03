@@ -163,7 +163,8 @@ fun MainScreen(
             )
             MainTopBar(
                 isSearchIcon = (selectedTab != MainTab.Home),
-                title = stringResource(id = R.string.app_name),
+                title = if (selectedTab == MainTab.Home) stringResource(R.string.app_name)
+                    else stringResource(id = selectedTab.titleRes),
                 onSearchClick = onOpenSearch,
                 onSettingsClick = onOpenSetting
             )
@@ -175,18 +176,19 @@ fun MainScreen(
                     .clip(RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp))
             ) {
                 MainTab.entries.forEach { entry ->
+                    val title = stringResource(id = entry.titleRes)
                     NavigationBarItem(
                         selected = selectedTab == entry,
                         onClick = { selectedTab = entry },
                         icon = {
                             Icon(
                                 painter = painterResource(id = entry.icon),
-                                contentDescription = entry.title
+                                contentDescription = title
                             )
                         },
                         label = {
                             Text(
-                                text = entry.title,
+                                text = title,
                                 style = AppTypography.bodyMedium.copy(
                                     fontSize = 12.sp,
                                     fontWeight = FontWeight.W600
@@ -231,7 +233,7 @@ fun MainScreen(
                 MainTab.Playlist -> PlaylistScreen(
                     onOpenPlayer = onOpenPlayer,
                     onOpenDownloadScreen = { selectedTab = MainTab.Download },
-                    onOpenCategoryScreen = { selectedTab = MainTab.Category }
+                    onOpenHomeScreen = { selectedTab = MainTab.Home }
                 )
             }
         }
