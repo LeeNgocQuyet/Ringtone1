@@ -37,6 +37,7 @@ import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.paging.LoadState
 import androidx.paging.compose.collectAsLazyPagingItems
+import com.custom.ringtone.music.sounds.R
 import com.custom.ringtone.music.sounds.components.BackNavigationIconButton
 import com.custom.ringtone.music.sounds.components.RingtoneItemRow
 import com.custom.ringtone.music.sounds.ui.theme.AppTypography
@@ -127,7 +128,7 @@ fun CategoryListScreen(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = refreshState.error.message ?: "Đã có lỗi xảy ra",
+                            text = R.string.unknown_error,
                             color = Color.White
                         )
                     }

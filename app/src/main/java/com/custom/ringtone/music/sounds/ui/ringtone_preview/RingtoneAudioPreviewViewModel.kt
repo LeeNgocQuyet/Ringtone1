@@ -89,7 +89,7 @@ class RingtoneAudioPreviewScreenViewModel @Inject constructor(
                         _uiState.value = RingtoneAudioPreviewState.Error(R.string.data_not_found)
                     }
                 } catch (e: Exception) {
-                    _uiState.value = RingtoneAudioPreviewState.Error(e.message ?: R.string.unknown_error)
+                    _uiState.value = RingtoneAudioPreviewState.Error(R.string.unknown_error)
                 }
             }
         }

@@ -220,7 +220,7 @@ private fun LazyListScope.pagingSection(
         is LoadState.Error -> {
             item(key = "$keyPrefix-error") {
                 Text(
-                    text = refresh.error.message ?: stringResource(R.string.unknown_error),
+                    text = stringResource(R.string.unknown_error),
                     modifier = Modifier.padding(top = 24.dp),
                     style = AppTypography.bodyMedium.copy(color = ContentError)
                 )

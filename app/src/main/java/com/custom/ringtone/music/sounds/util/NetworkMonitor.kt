@@ -18,39 +18,57 @@ class NetworkMonitor(
         context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
 
     val isOnline: Flow<Boolean> = callbackFlow {
+        val validatedNetworks = mutableSetOf<Network>()
 
-        fun sendCurrentState() {
-            trySend(isCurrentlyOnline())
+        fun isValidated(network: Network): Boolean {
+            val capabilities = connectivityManager.getNetworkCapabilities(network) ?: return false
+            return capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
+                    capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+        }
+
+        fun emitTrackedState() {
+            trySend(validatedNetworks.isNotEmpty())
         }
 
         val networkCallback = object : ConnectivityManager.NetworkCallback() {
 
             override fun onAvailable(network: Network) {
-                sendCurrentState()
+                if (isValidated(network)) {
+                    validatedNetworks.add(network)
+                } else {
+                    validatedNetworks.remove(network)
+                }
+                emitTrackedState()
             }
 
             override fun onLost(network: Network) {
-                sendCurrentState()
+                validatedNetworks.remove(network)
+                emitTrackedState()
             }
 
             override fun onCapabilitiesChanged(
                 network: Network,
                 networkCapabilities: NetworkCapabilities
             ) {
-                val isValidated =
+                val hasInternet =
                     networkCapabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
                             networkCapabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
 
-                trySend(isValidated)
+                if (hasInternet) {
+                    validatedNetworks.add(network)
+                } else {
+                    validatedNetworks.remove(network)
+                }
+
+                emitTrackedState()
             }
         }
+
+        trySend(isCurrentlyOnline())
 
         val request = NetworkRequest.Builder()
             .addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
             .build()
-
-        // Emit initial state
-        sendCurrentState()
 
         connectivityManager.registerNetworkCallback(request, networkCallback)
 

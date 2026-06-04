@@ -54,7 +54,7 @@ class CategoryScreenViewModel @Inject constructor(
             } catch (e: Exception) {
                 _categoryState.value =
                     CategoryState.Error(
-                        e.message ?: R.string.unknown_error
+                        R.string.unknown_error
                     )
             }
         }

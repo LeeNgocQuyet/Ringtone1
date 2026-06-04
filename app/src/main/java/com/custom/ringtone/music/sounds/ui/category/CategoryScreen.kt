@@ -52,7 +52,7 @@ fun CategoryScreen(
     LaunchedEffect(state) {
         when (state) {
             is CategoryState.Error -> {
-                val text = "Hello toast!"
+                val text = R.string.unknown_error
                 val duration = Toast.LENGTH_SHORT
 
                 Toast.makeText(context, text, duration).show()
