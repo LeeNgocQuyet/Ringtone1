@@ -27,11 +27,24 @@ class CategoryScreenViewModel @Inject constructor(
         _categoryState.value = CategoryState.Idle
     }
 
+    fun reloadInternet() {
+        if (_categoryState.value is CategoryState.Loading ||
+            _categoryState.value is CategoryState.Success
+        ) {
+            return
+        }
+
+        loadCategories()
+    }
+
     private fun loadCategories() {
+        if (_categoryState.value is CategoryState.Loading) return
+
+        _categoryState.value =
+            CategoryState.Loading
+
         viewModelScope.launch {
             try {
-                _categoryState.value =
-                    CategoryState.Loading
                 val categoryResponse =
                     api.getCategories()
 
@@ -54,7 +67,7 @@ class CategoryScreenViewModel @Inject constructor(
             } catch (e: Exception) {
                 _categoryState.value =
                     CategoryState.Error(
-                        e.message ?: R.string.unknown_error
+                        R.string.unknown_error
                     )
             }
         }

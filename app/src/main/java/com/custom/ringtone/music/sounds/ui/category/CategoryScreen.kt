@@ -26,6 +26,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -39,6 +40,7 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.custom.ringtone.music.sounds.R
 import com.custom.ringtone.music.sounds.ui.theme.AppTypography
+import com.custom.ringtone.music.sounds.util.NetworkMonitor
 
 @SuppressLint("ShowToast")
 @Composable
@@ -48,15 +50,24 @@ fun CategoryScreen(
 ) {
     val state by viewModel.categoryState.collectAsState()
     val context = LocalContext.current
+    val networkMonitor = remember {
+        NetworkMonitor(context.applicationContext)
+    }
+    val isOnline by networkMonitor.isOnline.collectAsState(initial = false)
+
+    LaunchedEffect(isOnline) {
+        if (isOnline && state !is CategoryState.Loading && state !is CategoryState.Success) {
+            viewModel.reloadInternet()
+        }
+    }
 
     LaunchedEffect(state) {
         when (state) {
             is CategoryState.Error -> {
-                val text = "Hello toast!"
+                val text = R.string.unknown_error
                 val duration = Toast.LENGTH_SHORT
 
                 Toast.makeText(context, text, duration).show()
-                viewModel.resetCategoryState()
             }
             else -> {
             }

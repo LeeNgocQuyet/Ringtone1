@@ -29,6 +29,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -37,6 +38,7 @@ import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.paging.LoadState
 import androidx.paging.compose.collectAsLazyPagingItems
+import com.custom.ringtone.music.sounds.R
 import com.custom.ringtone.music.sounds.components.BackNavigationIconButton
 import com.custom.ringtone.music.sounds.components.RingtoneItemRow
 import com.custom.ringtone.music.sounds.ui.theme.AppTypography
@@ -127,7 +129,7 @@ fun CategoryListScreen(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = refreshState.error.message ?: "Đã có lỗi xảy ra",
+                            text = stringResource(R.string.unknown_error),
                             color = Color.White
                         )
                     }

@@ -70,7 +70,7 @@ class DownloadScreenViewModel @Inject constructor(
                 }
 
             } catch (e: Exception) {
-                _audioState.value = AudioState.Error(e.message ?: R.string.unknown_error)
+                _audioState.value = AudioState.Error(R.string.unknown_error)
             }
         }
     }
