@@ -7,6 +7,7 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import org.json.JSONArray
 
@@ -17,6 +18,7 @@ class DataStoreManager(private val context: Context) {
         val ONBOARDING_SHOWN = booleanPreferencesKey("onboarding_shown")
         val NOTIFICATION_CARD_COUNT = intPreferencesKey("notification_card_count")
         val SEARCH_HISTORY = stringPreferencesKey("search_history")
+        val SELECTED_LANGUAGE = stringPreferencesKey("selected_language")
     }
 
     val onboardingShownFlow: Flow<Boolean> =
@@ -51,6 +53,16 @@ class DataStoreManager(private val context: Context) {
     suspend fun setSearchHistory(history: List<String>) {
         context.dataStore.edit { prefs ->
             prefs[PrefKeys.SEARCH_HISTORY] = JSONArray(history).toString()
+        }
+    }
+
+    suspend fun getSelectedLanguage(): String? {
+        return context.dataStore.data.first()[PrefKeys.SELECTED_LANGUAGE]
+    }
+
+    suspend fun setSelectedLanguage(languageCode: String) {
+        context.dataStore.edit { prefs ->
+            prefs[PrefKeys.SELECTED_LANGUAGE] = languageCode
         }
     }
 }

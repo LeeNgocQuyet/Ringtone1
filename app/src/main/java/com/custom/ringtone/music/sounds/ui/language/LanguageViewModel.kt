@@ -9,6 +9,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
@@ -26,6 +27,8 @@ class LanguageViewModel @Inject constructor(
     val availableLanguages: List<Language> = LanguageManager.getAvailableLanguages()
 
     fun changeLanguage(languageCode: String) {
-        LanguageManager.setLanguage(appContext, languageCode)
+        viewModelScope.launch {
+            LanguageManager.setLanguage(appContext, languageCode)
+        }
     }
 }

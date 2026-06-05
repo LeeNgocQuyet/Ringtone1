@@ -7,10 +7,12 @@ import android.os.LocaleList
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
 import com.custom.ringtone.music.sounds.R
+import com.custom.ringtone.music.sounds.data.datastore.DataStoreManager
 import com.custom.ringtone.music.sounds.ui.language.model.Language
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.runBlocking
 import java.util.Locale
 
 object LanguageManager {
@@ -23,7 +25,17 @@ object LanguageManager {
         return appLocale?.language ?: Locale.getDefault().language
     }
 
-    fun setLanguage(context: Context, languageCode: String) {
+    fun restoreSavedLanguage(context: Context) {
+        runBlocking {
+            val savedLanguage = DataStoreManager(context).getSelectedLanguage()
+            if (!savedLanguage.isNullOrBlank()) {
+                setLanguage(context, savedLanguage)
+            }
+        }
+    }
+
+    suspend fun setLanguage(context: Context, languageCode: String) {
+        DataStoreManager(context).setSelectedLanguage(languageCode)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             context.getSystemService(LocaleManager::class.java).applicationLocales =
                 LocaleList.forLanguageTags(languageCode)
@@ -32,7 +44,6 @@ object LanguageManager {
                 LocaleListCompat.forLanguageTags(languageCode)
             )
         }
-
         _currentLanguage.value = languageCode
     }
 
