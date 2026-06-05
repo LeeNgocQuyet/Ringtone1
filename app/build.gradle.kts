@@ -17,8 +17,8 @@ android {
         applicationId = "com.custom.ringtone.music.sounds"
         minSdk = 24
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.0"
+        versionCode = 3
+        versionName = "1.0.0"
 
         buildConfigField("String", "STORE_NAME", "\"Ringtones: Music Tune & Sounds\"")
         buildConfigField("String", "SUPPORT_EMAIL", "\"support@osteam.us\"")
