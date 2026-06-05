@@ -9,11 +9,14 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -47,6 +50,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.custom.ringtone.music.sounds.R
@@ -136,7 +140,7 @@ fun DownloadScreen(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(248.dp)
+                    .heightIn(max = 280.dp)
                     .border(
                         width = 1.dp,
                         brush = Brush.verticalGradient(
@@ -152,8 +156,7 @@ fun DownloadScreen(
                 Image(
                     painter = painterResource(R.drawable.bg_download_screen),
                     contentDescription = null,
-                    modifier = Modifier
-                        .fillMaxWidth(),
+                    modifier = Modifier.matchParentSize(),
                     contentScale = ContentScale.Crop,
                 )
                 Column(
@@ -178,6 +181,7 @@ fun DownloadScreen(
                             fontSize = 14.sp,
                             fontWeight = FontWeight.W500
                         ),
+                        textAlign = TextAlign.Center,
                         color = ContentSubtlest,
                     )
                     Spacer(modifier = Modifier.height(24.dp))
