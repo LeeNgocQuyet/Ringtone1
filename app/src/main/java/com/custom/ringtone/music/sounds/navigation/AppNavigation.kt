@@ -9,8 +9,11 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
+import androidx.navigationevent.compose.rememberNavigationEventDispatcherOwner
 import androidx.compose.ui.graphics.Color
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
@@ -45,12 +48,16 @@ private const val NavTransitionDurationMs = 300
 @Composable
 fun AppNavigation() {
     val backStack = rememberNavBackStack(SplashRoute)
+    val navigationEventDispatcherOwner = rememberNavigationEventDispatcherOwner(parent = null)
 
     Box(
         modifier = Modifier
             .fillMaxSize()
             .background(Color.Black),
     ) {
+        CompositionLocalProvider(
+            LocalNavigationEventDispatcherOwner provides navigationEventDispatcherOwner,
+        ) {
         NavDisplay(
             modifier = Modifier.fillMaxSize(),
             backStack = backStack,
@@ -240,5 +247,6 @@ fun AppNavigation() {
                 }
             },
         )
+        }
     }
 }
