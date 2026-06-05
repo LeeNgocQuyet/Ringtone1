@@ -18,13 +18,13 @@ import androidx.compose.ui.res.*
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.viewinterop.AndroidView
 import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.media3.common.MediaItem
 import android.util.Log
+import androidx.media3.common.MediaItem
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
-import androidx.media3.ui.compose.PlayerSurface
-import androidx.media3.ui.compose.SURFACE_TYPE_TEXTURE_VIEW
+import androidx.media3.ui.PlayerView
 import com.custom.ringtone.music.sounds.R
 import com.custom.ringtone.music.sounds.components.BackNavigationIconButton
 import com.custom.ringtone.music.sounds.data.remote.dto.TikTokData
@@ -54,7 +54,7 @@ fun AudioInfoScreen(
     }
 
     LaunchedEffect(data) {
-        val url = data.hdPlay ?: data.play
+        val url = data.play ?: data.wmPlay ?: data.hdPlay
         Log.d("AudioInfoScreen", "URL: $url")
         url?.let {
             player.setMediaItem(MediaItem.fromUri(it))
@@ -101,12 +101,20 @@ fun AudioInfoScreen(
                 contentAlignment = Alignment.Center
             ) {
 
-                PlayerSurface(
-                    player = player,
-                    surfaceType = SURFACE_TYPE_TEXTURE_VIEW,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .aspectRatio(9f / 16f)
+                AndroidView(
+                    modifier = Modifier.fillMaxWidth(),
+                    factory = { ctx ->
+                        PlayerView(ctx).apply {
+                            this.player = player
+                            useController = false
+                        }
+                    },
+                    update = { playerView ->
+                        playerView.player = player
+                    },
+                    onRelease = { playerView ->
+                        playerView.player = null
+                    }
                 )
 
 

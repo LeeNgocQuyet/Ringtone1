@@ -127,11 +127,11 @@ fun RingtoneAudioPreviewScreen(
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
 
                 CircularProgressIndicator(
-                progress = { data.downloadProgress / 100f },
+                    progress = { data.downloadProgress / 100f },
                     color = BackgroundBrand,
-                strokeWidth = ProgressIndicatorDefaults.CircularStrokeWidth,
-                trackColor = ProgressIndicatorDefaults.circularIndeterminateTrackColor,
-                strokeCap = ProgressIndicatorDefaults.CircularDeterminateStrokeCap,
+                    strokeWidth = ProgressIndicatorDefaults.CircularStrokeWidth,
+                    trackColor = ProgressIndicatorDefaults.circularIndeterminateTrackColor,
+                    strokeCap = ProgressIndicatorDefaults.CircularDeterminateStrokeCap,
                 )
 
                 Spacer(Modifier.height(8.dp))
@@ -243,6 +243,12 @@ fun AudioPreviewContent(
         val listener = object : Player.Listener {
             override fun onIsPlayingChanged(isPlaying: Boolean) {
                 viewModel.setPlaying(isPlaying)
+            }
+
+            override fun onPlaybackStateChanged(playbackState: Int) {
+                if (playbackState == Player.STATE_ENDED) {
+                    viewModel.setPlaying(false)
+                }
             }
         }
         exoPlayer.addListener(listener)
@@ -364,7 +370,9 @@ fun AudioPreviewContent(
                     exoPlayer.seekTo(newPosition)
                     viewModel.seekTo(newPosition)
                 },
-                modifier = Modifier.fillMaxWidth().height(6.dp)
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(6.dp)
             )
             Spacer(Modifier.height(8.dp))
             Row(
@@ -411,7 +419,17 @@ fun AudioPreviewContent(
                     contentAlignment = Alignment.Center
                 ) {
                     val icon = if (data.isPlaying) R.drawable.ic_pause else R.drawable.ic_play
-                    IconButton(onClick = { if (exoPlayer.isPlaying) exoPlayer.pause() else exoPlayer.play() }) {
+                    IconButton(onClick = {
+                        if (exoPlayer.isPlaying) {
+                            exoPlayer.pause()
+                        } else {
+                            if (exoPlayer.playbackState == Player.STATE_ENDED) {
+                                exoPlayer.seekTo(0)
+                                viewModel.seekTo(0)
+                            }
+                            exoPlayer.play()
+                        }
+                    }) {
                         Icon(
                             painter = painterResource(icon),
                             contentDescription = null,
@@ -444,7 +462,9 @@ fun AudioPreviewContent(
                         viewModel.downloadRingtone(context)
                     }
                 },
-                modifier = Modifier.fillMaxWidth().height(56.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(56.dp),
                 shape = RoundedCornerShape(28.dp),
                 enabled = !data.isDownloading,
                 colors = ButtonDefaults.buttonColors(
@@ -452,7 +472,9 @@ fun AudioPreviewContent(
                 )
             ) {
                 Text(
-                    text = if (data.isDownloaded) stringResource(R.string.set_ring_tone) else stringResource(R.string.download_screen),
+                    text = if (data.isDownloaded) stringResource(R.string.set_ring_tone) else stringResource(
+                        R.string.download_screen
+                    ),
                     color = ContentOnSecondary,
                     fontWeight = FontWeight.Bold
                 )

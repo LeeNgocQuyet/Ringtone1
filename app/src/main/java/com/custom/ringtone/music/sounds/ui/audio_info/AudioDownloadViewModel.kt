@@ -57,7 +57,7 @@ class AudioDownloadViewModel @Inject constructor(
                     artist = data.author?.nickname ?: "Unknown",
                     filePath = file.absolutePath,
                     downloadedAt = System.currentTimeMillis(),
-                    duration = data.duration ?: 0L
+                    duration = data.musicInfo?.duration ?: 0L
                 )
                 downloadedRingtoneDao.saveDownloadedRingtone(entity.toDownloadedRingtoneEntity())
                 Log.d("AudioDownloadViewModel", "Saved to database: $entity")

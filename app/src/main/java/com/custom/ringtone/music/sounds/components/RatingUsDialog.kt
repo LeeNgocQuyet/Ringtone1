@@ -45,10 +45,10 @@ import com.custom.ringtone.music.sounds.ui.theme.ContentSubtlest
 fun RatingUsDialog(
     onDismiss: () -> Unit,
     onRate: (Int) -> Unit,
-    initialRating: Int = 0
+    initialRating: Int = 4
 ) {
     var selectedRating by rememberSaveable {
-        mutableIntStateOf(initialRating.coerceIn(1, 5))
+        mutableIntStateOf(initialRating.coerceIn(0, 5))
     }
 
     Dialog(onDismissRequest = onDismiss) {
