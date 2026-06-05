@@ -23,7 +23,7 @@ import com.custom.ringtone.music.sounds.R
 import com.custom.ringtone.music.sounds.util.openFeedbackEmail
 import com.custom.ringtone.music.sounds.util.openPlayStoreListing
 import com.custom.ringtone.music.sounds.util.openPrivacyPolicy
-import com.custom.ringtone.music.sounds.util.openTermsOfUse
+// import com.custom.ringtone.music.sounds.util.openTermsOfUse
 import com.custom.ringtone.music.sounds.util.shareApp
 import com.custom.ringtone.music.sounds.components.BackNavigationIconButton
 import com.custom.ringtone.music.sounds.components.RatingUsDialog
@@ -105,11 +105,11 @@ fun SettingsScreen(
                     title = stringResource(R.string.settings_share_app),
                     onClick = { shareApp(context) }
                 )
-                SettingItem(
-                    painter = painterResource(R.drawable.ic_term_of_use),
-                    title = stringResource(R.string.settings_term_of_use),
-                    onClick = { openTermsOfUse(context) }
-                )
+                // SettingItem(
+                //     painter = painterResource(R.drawable.ic_term_of_use),
+                //     title = stringResource(R.string.settings_term_of_use),
+                //     onClick = { openTermsOfUse(context) }
+                // )
                 SettingItem(
                     painter = painterResource(R.drawable.ic_privacy_policy),
                     title = stringResource(R.string.settings_privacy_policy),
