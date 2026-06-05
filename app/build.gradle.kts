@@ -17,7 +17,7 @@ android {
         applicationId = "com.custom.ringtone.music.sounds"
         minSdk = 24
         targetSdk = 36
-        versionCode = 1
+        versionCode = 2
         versionName = "1.0"
 
         buildConfigField("String", "STORE_NAME", "\"Ringtones: Music Tune & Sounds\"")
@@ -63,6 +63,13 @@ android {
     androidResources {
         generateLocaleConfig = true
     }
+
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
+
 }
 
 dependencies {
