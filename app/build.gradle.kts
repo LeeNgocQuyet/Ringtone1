@@ -17,7 +17,7 @@ android {
         applicationId = "com.custom.ringtone.music.sounds"
         minSdk = 24
         targetSdk = 36
-        versionCode = 4
+        versionCode = 5
         versionName = "1.0.1"
 
         buildConfigField("String", "STORE_NAME", "\"Ringtones: Music Tune & Sounds\"")
