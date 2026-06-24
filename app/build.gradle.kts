@@ -18,19 +18,19 @@ android {
         minSdk = 24
         targetSdk = 36
         versionCode = 4
-        versionName = "1.0.0"
+        versionName = "1.0.1"
 
         buildConfigField("String", "STORE_NAME", "\"Ringtones: Music Tune & Sounds\"")
-        buildConfigField("String", "SUPPORT_EMAIL", "\"support@osteam.us\"")
+        buildConfigField("String", "SUPPORT_EMAIL", "\"CooperTuckerj0hb16l@gmail.com\"")
         buildConfigField(
             "String",
             "PRIVACY_POLICY_URL",
-            "\"https://sites.google.com/view/ringtones-policy/trang-chủ\""
+            "\"https://sites.google.com/view/bolivia-policy/home\""
         )
         buildConfigField(
             "String",
             "TERMS_URL",
-            "\"https://sites.google.com/view/ringtones-policy/trang-chủ\""
+            "\"https://sites.google.com/view/bolivia-policy/home\""
         )
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
